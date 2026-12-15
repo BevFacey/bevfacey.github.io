@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structured Programming 1</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <!-- Google Blockly Core, Blocks, Generators, and English Messages -->
+  <script src="https://unpkg.com/blockly@10.4.3/blockly_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@10.4.3/blocks_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@10.4.3/javascript_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@10.4.3/python_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@10.4.3/msg/en.js"></script>
+  <!-- QRious for fast canvas QR code generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    code,
+    pre,
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Ensure Blockly fills its container cleanly */
+    .blocklySvg {
+      background-color: #f8fafc !important;
+    }
+
+    .blocklyToolboxDiv {
+      background-color: #f1f5f9 !important;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    #blocklyDiv img,
+    #blocklyDiv svg {
+      max-width: none;
+    }
+
+    #blocklyDiv .blocklyFlyout[style*="display: none"]~.blocklyFlyoutScrollbar,
+    #blocklyDiv .blocklyFlyout[style*="display:none"]~.blocklyFlyoutScrollbar,
+    #blocklyDiv.flyout-closed .blocklyFlyoutScrollbar {
+      display: none !important;
+    }
+
+    /* Dark Mode Blockly Overrides */
+    html.dark .blocklySvg {
+      background-color: #0f172a !important;
+    }
+
+    html.dark .blocklyToolboxDiv {
+      background-color: #1e293b !important;
+      border-right: 1px solid #334155;
+      color: #e2e8f0;
+    }
+
+    html.dark .blocklyTreeLabel {
+      color: #e2e8f0;
+    }
+
+    html.dark .blocklyTreeRow:not(.blocklyTreeSelected):hover {
+      background-color: #334155 !important;
+    }
+
+    html.dark .blocklyFlyoutBackground {
+      fill: #1e293b;
+      fill-opacity: 0.95;
+    }
+
+    html.dark .blocklyScrollbarHandle {
+      fill: #475569;
+    }
+
+    html.dark #blocklyDiv pattern[id^="blocklyGridPattern"] line {
+      stroke: #1e293b !important;
+    }
+
+    html.dark .blocklyZoom image,
+    html.dark .blocklyTrash image {
+      filter: invert(0.85) brightness(1.1);
+    }
+
+    /* Syntax Highlighting Tokens (Light & Dark) */
+    .tok-keyword {
+      color: #7c3aed;
+      font-weight: 500;
+    }
+
+    .tok-constant {
+      color: #c2410c;
+      font-weight: 500;
+    }
+
+    .tok-builtin {
+      color: #0284c7;
+    }
+
+    .tok-function {
+      color: #2563eb;
+    }
+
+    .tok-string {
+      color: #15803d;
+    }
+
+    .tok-number {
+      color: #d97706;
+    }
+
+    .tok-operator {
+      color: #0f766e;
+    }
+
+    .tok-punctuation {
+      color: #64748b;
+    }
+
+    .tok-comment {
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    html.dark .tok-keyword {
+      color: #c084fc;
+    }
+
+    html.dark .tok-constant {
+      color: #fb923c;
+    }
+
+    html.dark .tok-builtin {
+      color: #38bdf8;
+    }
+
+    html.dark .tok-function {
+      color: #60a5fa;
+    }
+
+    html.dark .tok-string {
+      color: #4ade80;
+    }
+
+    html.dark .tok-number {
+      color: #fbbf24;
+    }
+
+    html.dark .tok-operator {
+      color: #2dd4bf;
+    }
+
+    html.dark .tok-punctuation {
+      color: #94a3b8;
+    }
+
+    html.dark .tok-comment {
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors">
+
+  <!-- Top Header Bar -->
+  <header
+    class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+    <div class="flex items-center gap-4">
+      <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">Structured Programming 1</h1>
+      <span id="progressPill"
+        class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+        0 of 9 complete
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <label for="studentEmail" class="sr-only">Email Address</label>
+      <input id="studentEmail" type="email" placeholder="Enter your email"
+        class="px-3 py-1.5 text-sm border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent w-56 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500" />
+      <button id="openTransferBtn" type="button"
+        class="px-3 py-1.5 text-sm font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+        Save or Load
+      </button>
+      <button id="openBadgeBtn" type="button"
+        class="px-3 py-1.5 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+        Completion Badge
+      </button>
+      <button id="themeToggleBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false"
+        title="Toggle dark mode"
+        class="px-2.5 py-1.5 text-sm font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition inline-flex items-center gap-1.5">
+        <svg id="themeIconMoon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+        </svg>
+        <svg id="themeIconSun" class="w-4 h-4 hidden text-amber-400" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m15.02 6.36l-.7-.7M6.34 6.34l-.7-.7m12.72 0l-.7.7M6.34 17.66l-.7.7M12 8a4 4 0 100 8 4 4 0 000-8z" />
+        </svg>
+        <span id="themeToggleLabel" class="text-xs font-semibold">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Three Column Learning Workspace -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:min-h-0 overflow-hidden">
+
+    <!-- Left Sidebar: Curriculum Units & Tasks -->
+    <aside
+      class="lg:col-span-3 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 lg:min-h-0 overflow-y-auto flex flex-col gap-5">
+      <div id="curriculumNav" class="space-y-5"></div>
+    </aside>
+
+    <!-- Center Column: Task Prompt & Workspace -->
+    <section
+      class="lg:col-span-5 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 min-h-[540px] lg:min-h-0">
+      <!-- Task Instructions Banner -->
+      <div
+        class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 p-4 flex flex-col gap-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <span id="taskUnitLabel"
+            class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Unit 1</span>
+          <span id="taskStatusBadge"
+            class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Open</span>
+        </div>
+        <h2 id="taskTitle" class="text-base font-bold text-slate-900 dark:text-slate-100">Lesson 1: Sequence and Output
+        </h2>
+        <p id="taskDescription" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          Print Hello World and print the sum of 7 plus 5. Connect the two print blocks in order.
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button id="runCodeBtn" type="button"
+              class="px-4 py-1.5 text-sm font-semibold bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition shadow-sm">
+              Run Code
+            </button>
+            <button id="resetBlocksBtn" type="button"
+              class="px-3 py-1.5 text-sm font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+              Reset
+            </button>
+          </div>
+
+          <!-- Workspace Mode Tabs -->
+          <div
+            class="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5">
+            <button id="tabDesignBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              Plan &amp; Design
+            </button>
+            <button id="tabBlocksBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition">
+              Blocks
+            </button>
+            <button id="tabDocsBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              Docs &amp; Debug
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Test Input Bar (for prompt-based tasks) -->
+        <div id="customInputBar" class="hidden pt-1 flex items-center gap-2">
+          <label for="customTestInputs" class="text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">Test
+            Inputs:</label>
+          <input id="customTestInputs" type="text" placeholder="e.g. 10, 20, 30, 40"
+            class="flex-1 px-2.5 py-1 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+      </div>
+
+      <!-- Tab 1: Algorithm Analysis, IPO Chart, Pseudocode & Flowchart -->
+      <div id="designPanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+      <!-- Tab 2: Blockly Injection Container -->
+      <div id="blocklyContainer" class="relative flex-1 w-full min-h-[420px] lg:min-h-0 overflow-hidden">
+        <div id="blocklyDiv" class="absolute inset-0"></div>
+      </div>
+
+      <!-- Tab 2 Alt: Interactive Concept / Analysis Lab (Non-Blockly Tasks) -->
+      <div id="interactivePanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+      <!-- Tab 3: Internal/External Documentation & Formal Debugging/Error Classification -->
+      <div id="docsDebugPanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
+    </section>
+
+    <!-- Right Column: Live Generated Code & Output Console -->
+    <section class="lg:col-span-4 flex flex-col bg-white dark:bg-slate-900 lg:min-h-0 overflow-y-auto">
+      <!-- Top Half: Live Code Viewer -->
+      <div class="flex-1 flex flex-col border-b border-slate-200 dark:border-slate-800 min-h-[250px] lg:min-h-0">
+        <div
+          class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Generated
+            Code</span>
+          <div
+            class="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+            <button id="langPythonBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition">
+              Python
+            </button>
+            <button id="langJsBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              JavaScript
+            </button>
+          </div>
+        </div>
+        <pre id="codePreview"
+          class="flex-1 p-4 text-xs text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-950 overflow-auto leading-relaxed"></pre>
+      </div>
+
+      <!-- Bottom Half: Program Output & Verification Feedback -->
+      <div class="flex-1 flex flex-col min-h-[260px] lg:min-h-0">
+        <div
+          class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Program
+            Output</span>
+          <button id="clearConsoleBtn" type="button"
+            class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+            Clear
+          </button>
+        </div>
+
+        <!-- Console Output Box -->
+        <div id="consoleOutput"
+          class="flex-1 p-4 font-mono text-sm bg-white dark:bg-slate-950 text-emerald-700 dark:text-emerald-400 overflow-auto space-y-1">
+          <div class="text-slate-500 dark:text-slate-400 text-xs">Click Run Code to see output.</div>
+        </div>
+
+        <!-- Verification Feedback Box -->
+        <div id="checkFeedback"
+          class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Check
+            Result</div>
+          <p id="checkMessage" class="text-sm text-slate-700 dark:text-slate-300">Run your blocks to check your answer.
+          </p>
+          <div id="checkDetails"
+            class="mt-2 hidden text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 space-y-1 text-slate-700 dark:text-slate-200">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal 1: Save or Load Progress (File + QR Code + Link) -->
+  <div id="transferModal"
+    class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/70 hidden items-center justify-center p-4 z-50">
+    <div
+      class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Save or Load Progress</h3>
+        <button id="closeTransferBtn" type="button"
+          class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 px-2 py-1">Close</button>
+      </div>
+
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        Your work saves automatically in this browser. Use a file or QR code to move your progress to another device.
+      </p>
+
+      <!-- File Export and Import -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="downloadSaveBtn" type="button"
+          class="px-4 py-2.5 text-sm font-semibold bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition text-center">
+          Download Save File
+        </button>
+        <label
+          class="px-4 py-2.5 text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition text-center cursor-pointer">
+          Upload Save File
+          <input id="uploadSaveInput" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+
+      <!-- QR Code and Transfer Link -->
+      <div class="border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-col sm:flex-row items-center gap-4">
+        <canvas id="transferQrCanvas"
+          class="border border-slate-200 dark:border-slate-700 rounded-xl p-2 bg-white shrink-0"></canvas>
+        <div class="space-y-2 flex-1 text-center sm:text-left">
+          <div class="text-sm font-semibold text-slate-900 dark:text-slate-100">QR Code Transfer</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">
+            Scan this QR code on another device or copy the transfer link below.
+          </p>
+          <button id="copyLinkBtn" type="button"
+            class="px-3.5 py-2 text-xs font-semibold bg-slate-900 dark:bg-slate-700 text-white rounded-lg hover:bg-slate-800 dark:hover:bg-slate-600 transition">
+            Copy Transfer Link
+          </button>
+          <div id="transferNotice" class="text-xs font-medium text-emerald-700 dark:text-emerald-400 hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Verifiable Completion Badge (PNG) -->
+  <div id="badgeModal"
+    class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/70 hidden items-center justify-center p-4 z-50">
+    <div
+      class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Verifiable Completion Badge</h3>
+        <button id="closeBadgeBtn" type="button"
+          class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 px-2 py-1">Close</button>
+      </div>
+
+      <div id="badgeLockAlert"
+        class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm">
+        Complete all tasks and enter your email to unlock your official badge. Preview shown below.
+      </div>
+
+      <div
+        class="flex justify-center bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 overflow-auto">
+        <canvas id="badgeCanvas" width="760" height="420"
+          class="rounded-lg shadow-md max-w-full h-auto bg-white"></canvas>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <span id="badgeVerifySummary" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span>
+        <button id="downloadBadgeBtn" type="button"
+          class="px-5 py-2.5 text-sm font-semibold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition disabled:opacity-40 disabled:cursor-not-allowed">
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       GOOGLE FORMS LOGGING CONFIGURATION (PLACEHOLDERS)
+       Create a Google Form with four Short Answer fields: Email, Task, Status, and Verification Code.
+       Open the live form, inspect the page source, and copy the form action URL ending in formResponse.
+       Replace these constants with your Google Form action URL and entry IDs.
+       ========================================================================== */
+    const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/YOUR_FORM_ID_PLACEHOLDER/formResponse";
+    const ENTRY_EMAIL = "entry.100000001";
+    const ENTRY_TASK = "entry.100000002";
+    const ENTRY_STATUS = "entry.100000003";
+    const ENTRY_CODE_HASH = "entry.100000004";
+    const BADGE_SALT = "AB_CTS_CSE1110";
+
+    /* ==========================================================================
+       STRUCTURED PROGRAMMING 1 CURRICULUM
+       ========================================================================== */
+    const CURRICULUM = [
+      {
+        unit: "Unit 1: Data Types, Constants & IPO",
+        tasks: [
+          {
+            id: "u1_l1",
+            type: "Lesson",
+            title: "Lesson 1: Sequence and Output",
+            description: "Print Hello World on the first line and print the sum of 7 plus 5 on the second line. Run your blocks to verify.",
+            purpose: "Demonstrate sequential execution: statements run strictly top-to-bottom, evaluating arithmetic before printing.",
+            ipo: {
+              input: ["Literal text 'Hello World'", "Numbers 7 and 5"],
+              process: ["Display greeting", "Compute 7 + 5"],
+              output: ["Hello World", "12"]
+            },
+            pseudocode: [
+              "OUTPUT 'Hello World'",
+              "SET sum = 7 + 5",
+              "OUTPUT sum"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "io", text: "Print 'Hello World'" },
+              { type: "process", text: "Compute 7 + 5" },
+              { type: "io", text: "Print 12" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["Hello World", "12"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <block type="text_print" x="30" y="30">
+                <value name="TEXT">
+                  <shadow type="text"><field name="TEXT">Hello World</field></shadow>
+                </value>
+                <next>
+                  <block type="text_print">
+                    <value name="TEXT">
+                      <block type="math_arithmetic">
+                        <field name="OP">ADD</field>
+                        <value name="A"><shadow type="math_number"><field name="NUM">7</field></shadow></value>
+                        <value name="B"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u1_l2",
+            type: "Lesson",
+            title: "Lesson 2: Data Types & Constants",
+            description: "Use a Constant (TAX_RATE as Real 0.05) and typed Variables for Integer (itemCount = 4), Character (gradeCode = 'A'), and String (itemName = 'Notebook'), then print all 4 values in order.",
+            purpose: "Distinguish primitive data types (Integer, Real/Float, Character, String) and enforce immutable constants alongside mutable variables.",
+            ipo: {
+              input: ["Constant TAX_RATE (Real: 0.05)", "itemCount (Integer: 4)", "gradeCode (Character: 'A')", "itemName (String: 'Notebook')"],
+              process: ["Validate each primitive type and lock TAX_RATE as constant"],
+              output: ["0.05", "4", "A", "Notebook"]
+            },
+            pseudocode: [
+              "CONST TAX_RATE : Real = 0.05",
+              "VAR itemCount : Integer = 4",
+              "VAR gradeCode : Character = 'A'",
+              "VAR itemName : String = 'Notebook'",
+              "OUTPUT TAX_RATE, itemCount, gradeCode, itemName"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "process", text: "Declare CONST TAX_RATE : float = 0.05" },
+              { type: "process", text: "Declare typed vars: int, char, str" },
+              { type: "io", text: "Print all 4 values in order" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["0.05", "4", "A", "Notebook"],
+            requireBlocks: ["declare_constant", "declare_typed_var", "text_print"],
+            requireTypes: ["int", "float", "char", "str"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables>
+                <variable>itemCount</variable>
+                <variable>gradeCode</variable>
+                <variable>itemName</variable>
+              </variables>
+              <block type="declare_constant" x="30" y="30">
+                <field name="NAME">TAX_RATE</field>
+                <field name="TYPE">float</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">0.05</field></shadow></value>
+                <next>
+                  <block type="declare_typed_var">
+                    <field name="VAR">itemCount</field>
+                    <field name="TYPE">int</field>
+                    <value name="VALUE"><shadow type="math_number"><field name="NUM">4</field></shadow></value>
+                  </block>
+                </next>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u1_c1",
+            type: "Challenge",
+            title: "Challenge 1: Rectangle Area",
+            description: "Create variables width (set to 8) and height (set to 5). Multiply them and print the area.",
+            purpose: "Compute the area of a rectangle from two stored integer dimensions.",
+            ipo: {
+              input: ["width = 8", "height = 5"],
+              process: ["area = width * height"],
+              output: ["40"]
+            },
+            pseudocode: [
+              "SET width = 8",
+              "SET height = 5",
+              "OUTPUT width * height"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "process", text: "width = 8; height = 5" },
+              { type: "process", text: "area = width * height" },
+              { type: "io", text: "Print area (40)" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["40"],
+            requireBlocks: ["variables_set", "math_arithmetic"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables>
+                <variable>width</variable>
+                <variable>height</variable>
+              </variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">width</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">8</field></shadow></value>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u1_c2",
+            type: "Challenge",
+            title: "Challenge 2: Receipt Total",
+            description: "Store price as 15 and tax as 3 in variables. Add them together and print the total 18.",
+            purpose: "Sum a base item price and tax amount to display the final receipt total.",
+            ipo: {
+              input: ["price = 15", "tax = 3"],
+              process: ["total = price + tax"],
+              output: ["18"]
+            },
+            pseudocode: [
+              "SET price = 15",
+              "SET tax = 3",
+              "OUTPUT price + tax"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "process", text: "price = 15; tax = 3" },
+              { type: "process", text: "total = price + tax" },
+              { type: "io", text: "Print total (18)" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["18"],
+            requireBlocks: ["variables_set", "math_arithmetic"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables>
+                <variable>price</variable>
+                <variable>tax</variable>
+              </variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">price</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">15</field></shadow></value>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u1_l3",
+            type: "Lesson",
+            title: "Lesson 3: Internal & External Docs",
+            description: "Add at least 2 '# comment' blocks (Documentation category) explaining the perimeter calculation, AND complete the Program Summary & User Guide in the Docs & Debug tab. Run Code to verify.",
+            purpose: "Practice writing internal code comments explaining why steps occur and external user-facing documentation summarizing program behavior.",
+            ipo: {
+              input: ["length = 6", "width = 4", "Internal comments & External documentation"],
+              process: ["Compute perimeter = 2 * (length + width)"],
+              output: ["20"]
+            },
+            pseudocode: [
+              "# Store rectangle dimensions",
+              "SET length = 6, width = 4",
+              "# Sum sides and double for full perimeter",
+              "OUTPUT 2 * (length + width)"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "process", text: "# Document inputs: length = 6, width = 4" },
+              { type: "process", text: "# Document formula: 2 * (length + width)" },
+              { type: "io", text: "Print 20 + External User Guide" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["20"],
+            requireBlocks: ["code_comment", "text_print"],
+            requireMinComments: 2,
+            requireExternalDocs: true,
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables>
+                <variable>length</variable>
+                <variable>width</variable>
+              </variables>
+              <block type="code_comment" x="30" y="30">
+                <field name="TEXT">Initialize rectangle dimensions</field>
+                <next>
+                  <block type="variables_set">
+                    <field name="VAR">length</field>
+                    <value name="VALUE"><shadow type="math_number"><field name="NUM">6</field></shadow></value>
+                    <next>
+                      <block type="variables_set">
+                        <field name="VAR">width</field>
+                        <value name="VALUE"><shadow type="math_number"><field name="NUM">4</field></shadow></value>
+                        <next>
+                          <block type="text_print">
+                            <value name="TEXT">
+                              <block type="math_arithmetic">
+                                <field name="OP">MULTIPLY</field>
+                                <value name="A"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+                                <value name="B">
+                                  <block type="math_arithmetic">
+                                    <field name="OP">ADD</field>
+                                    <value name="A"><block type="variables_get"><field name="VAR">length</field></block></value>
+                                    <value name="B"><block type="variables_get"><field name="VAR">width</field></block></value>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </xml>`
+          }
+        ]
+      },
+      {
+        unit: "Unit 2: Foundations & Design",
+        tasks: [
+          {
+            id: "u0_l1",
+            type: "Lesson",
+            mode: "interactive",
+            activityType: "dev_env",
+            title: "Lesson 4: Development Environment",
+            description: "Identify and describe the core components of a programming development environment (Editor, Compiler, Interpreter, Linker, Debugger) and trace the build pipeline.",
+            purpose: "Understand how source code moves from a human-readable editor through translation and linking to execution and debugging.",
+            ipo: {
+              input: ["Source code written by the programmer", "External libraries / modules"],
+              process: ["Edit code, translate via compiler or interpreter, link object modules, and inspect execution in a debugger"],
+              output: ["Executable program or live interpreted output", "Diagnostic / error messages"]
+            },
+            pseudocode: [
+              "1. Write source code in a Source Code Editor",
+              "2. Translate source code (Compiler -> object code, OR Interpreter -> run line by line)",
+              "3. Link object code + libraries into an executable (Linker)",
+              "4. Test and inspect execution using a Debugger & Console"
+            ],
+            flowchart: [
+              { type: "start", text: "Start: Source Code" },
+              { type: "process", text: "Editor: Write & format code" },
+              { type: "decision", text: "Compiled or Interpreted?" },
+              { type: "process", text: "Compiler + Linker -> Executable  |  Interpreter -> Direct Run" },
+              { type: "io", text: "Debugger & Console Output" },
+              { type: "end", text: "End" }
+            ]
+          },
+          {
+            id: "u0_l2",
+            type: "Lesson",
+            mode: "interactive",
+            activityType: "algo_design",
+            title: "Lesson 5: Algorithm Analysis & Design",
+            description: "Analyze an existing algorithm in plain language, trace its output before coding, and plan a structured Input/Processing/Output (IPO) chart, pseudocode, and flowchart.",
+            purpose: "Explain what an existing algorithm accomplishes before translating it into code, and plan inputs, processing rules, and outputs cleanly.",
+            ipo: {
+              input: ["price (Real)", "quantity (Integer)"],
+              process: ["subtotal = price * quantity", "If subtotal >= 50, subtract $5 discount; otherwise keep subtotal"],
+              output: ["finalTotal (Real)"]
+            },
+            pseudocode: [
+              "INPUT price, quantity",
+              "SET subtotal = price * quantity",
+              "IF subtotal >= 50 THEN",
+              "  SET finalTotal = subtotal - 5",
+              "ELSE",
+              "  SET finalTotal = subtotal",
+              "OUTPUT finalTotal"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "io", text: "Input: price, quantity" },
+              { type: "process", text: "subtotal = price * quantity" },
+              { type: "decision", text: "Is subtotal >= 50?" },
+              { type: "process", text: "Yes: finalTotal = subtotal - 5  |  No: finalTotal = subtotal" },
+              { type: "io", text: "Output: finalTotal" },
+              { type: "end", text: "End" }
+            ]
+          }
+        ]
+      },
+      {
+        unit: "Unit 3: Decisions & Debugging",
+        tasks: [
+          {
+            id: "u2_l1",
+            type: "Lesson",
+            title: "Lesson 6: If and Else",
+            description: "Variable score is set to 65. Use an if else block to print Pass when score is at least 50 or Fail otherwise.",
+            purpose: "Branch execution between two mutually exclusive outcomes based on a boolean comparison.",
+            ipo: {
+              input: ["score = 65"],
+              process: ["Compare score >= 50"],
+              output: ["Pass (if >= 50) or Fail (if < 50)"]
+            },
+            pseudocode: [
+              "SET score = 65",
+              "IF score >= 50 THEN",
+              "  OUTPUT 'Pass'",
+              "ELSE",
+              "  OUTPUT 'Fail'"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "process", text: "score = 65" },
+              { type: "decision", text: "score >= 50?" },
+              { type: "io", text: "True: Print 'Pass'  |  False: Print 'Fail'" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["Pass"],
+            requireBlocks: ["controls_if"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables><variable>score</variable></variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">score</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">65</field></shadow></value>
+                <next>
+                  <block type="controls_if">
+                    <mutation else="1"></mutation>
+                    <value name="IF0">
+                      <block type="logic_compare">
+                        <field name="OP">GTE</field>
+                        <value name="A"><block type="variables_get"><field name="VAR">score</field></block></value>
+                        <value name="B"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="text_print"><value name="TEXT"><shadow type="text"><field name="TEXT">Pass</field></shadow></value></block>
+                    </statement>
+                    <statement name="ELSE">
+                      <block type="text_print"><value name="TEXT"><shadow type="text"><field name="TEXT">Fail</field></shadow></value></block>
+                    </statement>
+                  </block>
+                </next>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u2_c1",
+            type: "Challenge",
+            title: "Challenge 3: Temperature Check",
+            description: "Set variable temp to 32. If temp is greater than 30 print Hot, else print Normal.",
+            purpose: "Classify a temperature reading against a threshold value.",
+            ipo: {
+              input: ["temp = 32"],
+              process: ["Compare temp > 30"],
+              output: ["Hot"]
+            },
+            pseudocode: [
+              "SET temp = 32",
+              "IF temp > 30 THEN OUTPUT 'Hot' ELSE OUTPUT 'Normal'"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "process", text: "temp = 32" },
+              { type: "decision", text: "temp > 30?" },
+              { type: "io", text: "True: 'Hot'  |  False: 'Normal'" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["Hot"],
+            requireBlocks: ["controls_if", "logic_compare"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables><variable>temp</variable></variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">temp</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">32</field></shadow></value>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u2_c2",
+            type: "Challenge",
+            title: "Challenge 4: Even or Odd",
+            description: "Set variable num to 14. Check if remainder of num divided by 2 equals 0, then print Even or Odd.",
+            purpose: "Determine integer parity using the modulo (remainder) operator.",
+            ipo: {
+              input: ["num = 14"],
+              process: ["Check (num % 2) == 0"],
+              output: ["Even"]
+            },
+            pseudocode: [
+              "SET num = 14",
+              "IF num % 2 == 0 THEN OUTPUT 'Even' ELSE OUTPUT 'Odd'"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "process", text: "num = 14" },
+              { type: "decision", text: "(num % 2) == 0?" },
+              { type: "io", text: "True: 'Even'  |  False: 'Odd'" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["Even"],
+            requireBlocks: ["controls_if", "math_modulo"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables><variable>num</variable></variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">num</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">14</field></shadow></value>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u2_c3",
+            type: "Challenge",
+            title: "Challenge 5: Debug & Classify Errors",
+            description: "Boundary test: a score of 50 must print Pass (at least 50). Run the starter blocks to observe the Logic Error, classify the 3 error types in Docs & Debug, then fix the operator and re-run.",
+            purpose: "Distinguish Syntax, Run-Time, and Logic errors using structured boundary test data and correct a flawed comparison.",
+            ipo: {
+              input: ["score = 50 (boundary test)"],
+              process: ["Check score >= 50 (currently buggy: score > 50)"],
+              output: ["Pass"]
+            },
+            pseudocode: [
+              "SET score = 50",
+              "// Fix logic error: > should be >=",
+              "IF score >= 50 THEN OUTPUT 'Pass' ELSE OUTPUT 'Fail'"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "process", text: "score = 50 (Boundary Test)" },
+              { type: "decision", text: "Fix: score >= 50?" },
+              { type: "io", text: "True: 'Pass'  |  False: 'Fail'" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["Pass"],
+            requireBlocks: ["controls_if", "logic_compare"],
+            requireDebugQuiz: true,
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables><variable>score</variable></variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">score</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+                <next>
+                  <block type="controls_if">
+                    <mutation else="1"></mutation>
+                    <value name="IF0">
+                      <block type="logic_compare">
+                        <field name="OP">GT</field>
+                        <value name="A"><block type="variables_get"><field name="VAR">score</field></block></value>
+                        <value name="B"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="text_print"><value name="TEXT"><shadow type="text"><field name="TEXT">Pass</field></shadow></value></block>
+                    </statement>
+                    <statement name="ELSE">
+                      <block type="text_print"><value name="TEXT"><shadow type="text"><field name="TEXT">Fail</field></shadow></value></block>
+                    </statement>
+                  </block>
+                </next>
+              </block>
+            </xml>`
+          }
+        ]
+      },
+      {
+        unit: "Unit 4: Loops, Accumulators & Extrema",
+        tasks: [
+          {
+            id: "u3_l1",
+            type: "Lesson",
+            title: "Lesson 7: Repeat Loops",
+            description: "Use a count loop from 1 to 5 by 1 to print each number on its own line.",
+            purpose: "Iterate across a fixed numeric range using a loop counter variable.",
+            ipo: {
+              input: ["Loop bounds: 1 to 5, step 1"],
+              process: ["Repeat body for i = 1, 2, 3, 4, 5"],
+              output: ["1", "2", "3", "4", "5"]
+            },
+            pseudocode: [
+              "FOR i FROM 1 TO 5 STEP 1",
+              "  OUTPUT i"
+            ],
+            flowchart: [
+              { type: "start", text: "Start (i = 1)" },
+              { type: "decision", text: "i <= 5?" },
+              { type: "io", text: "Print i, then i = i + 1" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["1", "2", "3", "4", "5"],
+            requireBlocks: ["controls_for"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables><variable>i</variable></variables>
+              <block type="controls_for" x="30" y="30">
+                <field name="VAR">i</field>
+                <value name="FROM"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+                <value name="TO"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+                <value name="BY"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+                <statement name="DO">
+                  <block type="text_print">
+                    <value name="TEXT"><block type="variables_get"><field name="VAR">i</field></block></value>
+                  </block>
+                </statement>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u3_c1",
+            type: "Challenge",
+            title: "Challenge 6: Countdown",
+            description: "Use a loop to print 5, 4, 3, 2, 1 in order, then print Go after the loop finishes.",
+            purpose: "Count backward through a loop and execute a final statement once the loop terminates.",
+            ipo: {
+              input: ["Start = 5, End = 1"],
+              process: ["Decrement counter from 5 down to 1"],
+              output: ["5", "4", "3", "2", "1", "Go"]
+            },
+            pseudocode: [
+              "FOR count FROM 5 DOWNTO 1 STEP 1",
+              "  OUTPUT count",
+              "OUTPUT 'Go'"
+            ],
+            flowchart: [
+              { type: "start", text: "Start (count = 5)" },
+              { type: "decision", text: "count >= 1?" },
+              { type: "io", text: "Print count, decrement count" },
+              { type: "io", text: "After loop: Print 'Go'" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["5", "4", "3", "2", "1", "Go"],
+            requireBlocks: ["controls_for"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables><variable>count</variable></variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">count</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u3_c2",
+            type: "Challenge",
+            title: "Challenge 7: Sum One to Ten",
+            description: "Set total to 0. Use a loop from 1 to 10 to add each number to total, then print 55.",
+            purpose: "Use an accumulator variable initialized to 0 to sum a sequence of values.",
+            ipo: {
+              input: ["Range 1 to 10"],
+              process: ["total = 0; add each n in 1..10 to total"],
+              output: ["55"]
+            },
+            pseudocode: [
+              "SET total = 0",
+              "FOR n FROM 1 TO 10",
+              "  SET total = total + n",
+              "OUTPUT total"
+            ],
+            flowchart: [
+              { type: "start", text: "Start (total = 0)" },
+              { type: "decision", text: "n from 1 to 10?" },
+              { type: "process", text: "total = total + n" },
+              { type: "io", text: "After loop: Print total (55)" },
+              { type: "end", text: "End" }
+            ],
+            expectedOutput: ["55"],
+            requireBlocks: ["controls_for", "variables_set"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables>
+                <variable>total</variable>
+                <variable>n</variable>
+              </variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">total</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u3_c3",
+            type: "Challenge",
+            title: "Challenge 8: Mean of Inputs",
+            description: "Set total to 0. Use a loop 4 times to read 4 numbers with 'prompt for number', add each to total, then compute and print the mean (total / 4). Verified across 3 structured test sets.",
+            purpose: "Compute an arithmetic mean (average) across a set of user inputs using an accumulator loop.",
+            ipo: {
+              input: ["4 numeric inputs from user"],
+              process: ["Initialize total = 0", "Loop 4 times: read num, add to total", "mean = total / 4"],
+              output: ["mean (average)"]
+            },
+            pseudocode: [
+              "SET total = 0",
+              "REPEAT 4 TIMES",
+              "  INPUT num",
+              "  SET total = total + num",
+              "SET mean = total / 4",
+              "OUTPUT mean"
+            ],
+            flowchart: [
+              { type: "start", text: "Start (total = 0)" },
+              { type: "decision", text: "Repeat 4 times" },
+              { type: "io", text: "Read num -> total = total + num" },
+              { type: "process", text: "mean = total / 4" },
+              { type: "io", text: "Print mean" },
+              { type: "end", text: "End" }
+            ],
+            testCases: [
+              { label: "Test 1 (Even tens)", inputs: ["10", "20", "30", "40"], expectedOutput: ["25"] },
+              { label: "Test 2 (Odd steps)", inputs: ["5", "15", "25", "35"], expectedOutput: ["20"] },
+              { label: "Test 3 (Mixed ints)", inputs: ["12", "8", "10", "14"], expectedOutput: ["11"] }
+            ],
+            requireBlocks: ["variables_set", "math_arithmetic", "text_prompt_ext"],
+            requireAnyBlock: ["controls_for", "controls_repeat_ext", "controls_whileUntil"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables>
+                <variable>total</variable>
+                <variable>num</variable>
+                <variable>mean</variable>
+              </variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">total</field>
+                <value name="VALUE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+              </block>
+            </xml>`
+          },
+          {
+            id: "u3_c4",
+            type: "Challenge",
+            title: "Challenge 9: Minimum & Maximum",
+            description: "The first input initializes minVal and maxVal. Use a loop 4 times to read the next 4 numbers into num, update minVal if num < minVal and maxVal if num > maxVal, then print minVal and maxVal.",
+            purpose: "Track minimum and maximum extremum values across a stream of inputs without storing an entire list.",
+            ipo: {
+              input: ["5 numeric inputs"],
+              process: ["Initialize minVal and maxVal from first input", "Loop 4 times: read num; if num < minVal update minVal; if num > maxVal update maxVal"],
+              output: ["minVal (line 1)", "maxVal (line 2)"]
+            },
+            pseudocode: [
+              "INPUT minVal",
+              "SET maxVal = minVal",
+              "REPEAT 4 TIMES",
+              "  INPUT num",
+              "  IF num < minVal THEN SET minVal = num",
+              "  IF num > maxVal THEN SET maxVal = num",
+              "OUTPUT minVal, maxVal"
+            ],
+            flowchart: [
+              { type: "start", text: "Start: minVal = maxVal = first input" },
+              { type: "decision", text: "Repeat 4 times: read num" },
+              { type: "process", text: "If num < minVal -> update minVal; If num > maxVal -> update maxVal" },
+              { type: "io", text: "Print minVal, then Print maxVal" },
+              { type: "end", text: "End" }
+            ],
+            testCases: [
+              { label: "Test 1 (Standard)", inputs: ["14", "3", "27", "9", "18"], expectedOutput: ["3", "27"] },
+              { label: "Test 2 (High max)", inputs: ["50", "12", "8", "99", "41"], expectedOutput: ["8", "99"] },
+              { label: "Test 3 (Negatives)", inputs: ["-5", "0", "12", "-12", "7"], expectedOutput: ["-12", "12"] }
+            ],
+            requireBlocks: ["controls_if", "logic_compare", "text_prompt_ext"],
+            requireAnyBlock: ["controls_for", "controls_repeat_ext", "controls_whileUntil"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables>
+                <variable>minVal</variable>
+                <variable>maxVal</variable>
+                <variable>num</variable>
+              </variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">minVal</field>
+                <value name="VALUE">
+                  <block type="text_prompt_ext">
+                    <mutation type="NUMBER"></mutation>
+                    <field name="TYPE">NUMBER</field>
+                    <value name="TEXT"><shadow type="text"><field name="TEXT">Enter number</field></shadow></value>
+                  </block>
+                </value>
+                <next>
+                  <block type="variables_set">
+                    <field name="VAR">maxVal</field>
+                    <value name="VALUE"><block type="variables_get"><field name="VAR">minVal</field></block></value>
+                  </block>
+                </next>
+              </block>
+            </xml>`
+          }
+        ]
+      }
+    ];
+
+    const ALL_TASKS = CURRICULUM.flatMap(u => u.tasks.map(t => ({ ...t, unit: u.unit })));
+
+    /* ==========================================================================
+       CLEAN STRUCTURED PROGRAMMING TOOLBOX (XML)
+       ========================================================================== */
+    const TOOLBOX_XML = `
+      <xml id="toolbox" style="display: none">
+        <category name="Output and Text" colour="#16a34a">
+          <block type="text_print">
+            <value name="TEXT"><shadow type="text"><field name="TEXT">Hello</field></shadow></value>
+          </block>
+          <block type="text"><field name="TEXT"></field></block>
+          <block type="text_join"></block>
+          <block type="text_prompt_ext">
+            <mutation type="NUMBER"></mutation>
+            <field name="TYPE">NUMBER</field>
+            <value name="TEXT"><shadow type="text"><field name="TEXT">Enter number</field></shadow></value>
+          </block>
+          <block type="text_prompt_ext">
+            <mutation type="TEXT"></mutation>
+            <field name="TYPE">TEXT</field>
+            <value name="TEXT"><shadow type="text"><field name="TEXT">Enter text</field></shadow></value>
+          </block>
+        </category>
+        <category name="Types &amp; Constants" colour="#b45309">
+          <block type="declare_constant">
+            <field name="NAME">TAX_RATE</field>
+            <field name="TYPE">float</field>
+            <value name="VALUE"><shadow type="math_number"><field name="NUM">0.05</field></shadow></value>
+          </block>
+          <block type="get_constant">
+            <field name="NAME">TAX_RATE</field>
+          </block>
+          <block type="declare_typed_var">
+            <field name="TYPE">int</field>
+            <value name="VALUE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+          </block>
+          <block type="type_cast">
+            <field name="TYPE">int</field>
+            <value name="VALUE"><shadow type="text"><field name="TEXT">10</field></shadow></value>
+          </block>
+        </category>
+        <category name="Variables" colour="#d97706" custom="VARIABLE"></category>
+        <category name="Math" colour="#2563eb">
+          <block type="math_number"><field name="NUM">0</field></block>
+          <block type="math_arithmetic">
+            <value name="A"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+          </block>
+          <block type="math_modulo">
+            <value name="DIVIDEND"><shadow type="math_number"><field name="NUM">10</field></shadow></value>
+            <value name="DIVISOR"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+          </block>
+          <block type="math_change">
+            <value name="DELTA"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+          </block>
+        </category>
+        <category name="Decisions" colour="#0284c7">
+          <block type="controls_if"></block>
+          <block type="controls_if"><mutation else="1"></mutation></block>
+          <block type="logic_compare"></block>
+          <block type="logic_operation"></block>
+          <block type="logic_boolean"></block>
+        </category>
+        <category name="Loops" colour="#7c3aed">
+          <block type="controls_repeat_ext">
+            <value name="TIMES"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+          </block>
+          <block type="controls_for">
+            <value name="FROM"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+            <value name="TO"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+            <value name="BY"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+          </block>
+          <block type="controls_whileUntil"></block>
+        </category>
+        <category name="Documentation" colour="#475569">
+          <block type="code_comment">
+            <field name="TEXT">Explain what this step does and why</field>
+          </block>
+        </category>
+      </xml>
+    `;
+
+    /* ==========================================================================
+       APPLICATION STATE & LOCAL STORAGE
+       ========================================================================== */
+    const STORAGE_KEY = "sp1_blockly_progress_v1";
+
+    let state = {
+      email: "",
+      currentTaskId: ALL_TASKS[0].id,
+      completed: [],
+      workspaces: {},
+      docs: {},
+      activityAnswers: {},
+      testLogs: {},
+      codeLang: "python",
+      darkMode: false,
+      completionDate: null
+    };
+
+    function applyTheme() {
+      const isDark = Boolean(state.darkMode);
+      document.documentElement.classList.toggle("dark", isDark);
+
+      const toggleBtn = document.getElementById("themeToggleBtn");
+      const moonIcon = document.getElementById("themeIconMoon");
+      const sunIcon = document.getElementById("themeIconSun");
+      const label = document.getElementById("themeToggleLabel");
+
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-pressed", String(isDark));
+        toggleBtn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+      }
+      if (moonIcon) moonIcon.classList.toggle("hidden", isDark);
+      if (sunIcon) sunIcon.classList.toggle("hidden", !isDark);
+      if (label) label.textContent = isDark ? "Light" : "Dark";
+    }
+
+    function updateLangButtons() {
+      const pyBtn = document.getElementById("langPythonBtn");
+      const jsBtn = document.getElementById("langJsBtn");
+      if (!pyBtn || !jsBtn) return;
+
+      const activeCls = "px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition";
+      const inactiveCls = "px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+
+      if (state.codeLang === "python") {
+        pyBtn.className = activeCls;
+        jsBtn.className = inactiveCls;
+      } else {
+        jsBtn.className = activeCls;
+        pyBtn.className = inactiveCls;
+      }
+    }
+
+    let workspace = null;
+    let isLoadingTask = false;
+
+    function loadState() {
+      // First check URL hash for QR or transfer link state
+      if (window.location.hash && window.location.hash.startsWith("#state=")) {
+        try {
+          const encoded = window.location.hash.slice(7);
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+          if (decoded && Array.isArray(decoded.completed)) {
+            state.email = decoded.email || "";
+            state.completed = decoded.completed || [];
+            state.workspaces = decoded.workspaces || {};
+            state.completionDate = decoded.completionDate || null;
+            saveState();
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            return;
+          }
+        } catch (err) {
+          console.warn("Invalid hash state ignored.");
+        }
+      }
+
+      // Otherwise load from localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (err) {
+        console.warn("Could not read localStorage.");
+      }
+
+      state.docs = state.docs || {};
+      state.activityAnswers = state.activityAnswers || {};
+      state.testLogs = state.testLogs || {};
+      if (!ALL_TASKS.some(t => t.id === state.currentTaskId)) {
+        state.currentTaskId = ALL_TASKS[0].id;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Could not write localStorage.");
+      }
+      updateProgressUI();
+    }
+
+    /* ==========================================================================
+       DETERMINISTIC VERIFICATION HASH (EMAIL + COMPLETION + SALT)
+       ========================================================================== */
+    function computeVerificationCode(email, completedIds, dateStr) {
+      const cleanEmail = (email || "student").trim().toLowerCase();
+      const sortedTasks = [...completedIds].sort().join(",");
+      const payload = `${cleanEmail}|${sortedTasks}|${dateStr || ""}|${BADGE_SALT}`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < payload.length; i++) {
+        const c = payload.charCodeAt(i);
+        h1 ^= c;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (c + i);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      const partA = (h1 >>> 0).toString(16).toUpperCase().padStart(8, "0");
+      const partB = (h2 >>> 0).toString(16).toUpperCase().padStart(8, "0");
+      return `${partA}${partB}`.slice(0, 12);
+    }
+
+    /* ==========================================================================
+       GOOGLE FORM SILENT BACKGROUND LOGGER
+       ========================================================================== */
+    function logToGoogleForm(taskTitle, statusLabel) {
+      if (!GOOGLE_FORM_ACTION_URL || GOOGLE_FORM_ACTION_URL.includes("YOUR_FORM_ID_PLACEHOLDER")) {
+        return;
+      }
+      try {
+        const formData = new URLSearchParams();
+        const emailVal = state.email.trim() || "anonymous";
+        const codeHash = computeVerificationCode(emailVal, state.completed, state.completionDate || new Date().toISOString().slice(0, 10));
+        formData.append(ENTRY_EMAIL, emailVal);
+        formData.append(ENTRY_TASK, taskTitle);
+        formData.append(ENTRY_STATUS, statusLabel);
+        formData.append(ENTRY_CODE_HASH, codeHash);
+
+        fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData.toString()
+        }).catch(() => { });
+      } catch (err) {
+        // Silent failure if offline
+      }
+    }
+
+    /* ==========================================================================
+       BLOCKLY INITIALIZATION & TASK SWITCHING
+       ========================================================================== */
+    let blocklyResizeRaf = null;
+    function resizeBlockly() {
+      if (!workspace) return;
+      if (blocklyResizeRaf !== null) {
+        cancelAnimationFrame(blocklyResizeRaf);
+      }
+      blocklyResizeRaf = requestAnimationFrame(() => {
+        blocklyResizeRaf = null;
+        if (workspace) Blockly.svgResize(workspace);
+      });
+    }
+
+    function syncFlyoutScrollbar() {
+      const blocklyDiv = document.getElementById("blocklyDiv");
+      if (!blocklyDiv || !workspace) return;
+      const toolbox = typeof workspace.getToolbox === "function" ? workspace.getToolbox() : null;
+      const flyout = toolbox && typeof toolbox.getFlyout === "function"
+        ? toolbox.getFlyout()
+        : (typeof workspace.getFlyout === "function" ? workspace.getFlyout() : null);
+      const flyoutEl = blocklyDiv.querySelector(".blocklyFlyout");
+      const elVisible = flyoutEl ? getComputedStyle(flyoutEl).display !== "none" : false;
+      const apiVisible = flyout && typeof flyout.isVisible === "function" ? flyout.isVisible() : elVisible;
+      blocklyDiv.classList.toggle("flyout-closed", !(apiVisible && elVisible));
+    }
+
+    let isExecutingRun = false;
+    let activeCenterTab = "blocks";
+
+    function registerCustomBlocks() {
+      if (Blockly.Blocks["code_comment"]) return;
+
+      const pyOrderNone = (python.Order && python.Order.NONE !== undefined) ? python.Order.NONE : 99;
+      const pyOrderAtomic = (python.Order && python.Order.ATOMIC !== undefined) ? python.Order.ATOMIC : 0;
+      const jsOrderNone = (javascript.Order && javascript.Order.NONE !== undefined) ? javascript.Order.NONE : 99;
+      const jsOrderAtomic = (javascript.Order && javascript.Order.ATOMIC !== undefined) ? javascript.Order.ATOMIC : 0;
+
+      Blockly.Blocks["code_comment"] = {
+        init: function () {
+          this.appendDummyInput()
+            .appendField("# comment")
+            .appendField(new Blockly.FieldTextInput("Explain why this step runs"), "TEXT");
+          this.setPreviousStatement(true, null);
+          this.setNextStatement(true, null);
+          this.setColour("#475569");
+          this.setTooltip("Internal documentation comment explaining algorithm logic.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["code_comment"] = function (block) {
+        const text = (block.getFieldValue("TEXT") || "").replace(/\n/g, " ");
+        return `# ${text}\n`;
+      };
+
+      javascript.javascriptGenerator.forBlock["code_comment"] = function (block) {
+        const text = (block.getFieldValue("TEXT") || "").replace(/\n/g, " ");
+        return `// ${text}\n`;
+      };
+
+      Blockly.Blocks["declare_constant"] = {
+        init: function () {
+          this.appendValueInput("VALUE")
+            .appendField("const")
+            .appendField(new Blockly.FieldTextInput("TAX_RATE"), "NAME")
+            .appendField(":")
+            .appendField(new Blockly.FieldDropdown([
+              ["Integer (int)", "int"],
+              ["Real (float)", "float"],
+              ["Character (char)", "char"],
+              ["String (str)", "str"]
+            ]), "TYPE")
+            .appendField("=");
+          this.setPreviousStatement(true, null);
+          this.setNextStatement(true, null);
+          this.setColour("#b45309");
+          this.setTooltip("Declare an immutable typed constant.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["declare_constant"] = function (block) {
+        const rawName = (block.getFieldValue("NAME") || "CONST_VAL").trim().replace(/[^A-Za-z0-9_]/g, "_").toUpperCase();
+        const dtype = block.getFieldValue("TYPE");
+        const val = python.pythonGenerator.valueToCode(block, "VALUE", pyOrderNone) || "0";
+        return `${rawName} = ${val}  # constant (${dtype})\n`;
+      };
+
+      javascript.javascriptGenerator.forBlock["declare_constant"] = function (block) {
+        const rawName = (block.getFieldValue("NAME") || "CONST_VAL").trim().replace(/[^A-Za-z0-9_]/g, "_").toUpperCase();
+        const dtype = block.getFieldValue("TYPE");
+        const val = javascript.javascriptGenerator.valueToCode(block, "VALUE", jsOrderNone) || "0";
+        if (isExecutingRun) {
+          return `var ${rawName} = window.__sp1CheckType(${JSON.stringify(rawName)}, ${JSON.stringify(dtype)}, ${val}, true);\n`;
+        }
+        return `const ${rawName} = ${val}; // ${dtype}\n`;
+      };
+
+      Blockly.Blocks["get_constant"] = {
+        init: function () {
+          this.appendDummyInput()
+            .appendField("const")
+            .appendField(new Blockly.FieldTextInput("TAX_RATE"), "NAME");
+          this.setOutput(true, null);
+          this.setColour("#b45309");
+          this.setTooltip("Read the value of a declared constant.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["get_constant"] = function (block) {
+        const rawName = (block.getFieldValue("NAME") || "CONST_VAL").trim().replace(/[^A-Za-z0-9_]/g, "_").toUpperCase();
+        return [rawName, pyOrderAtomic];
+      };
+
+      javascript.javascriptGenerator.forBlock["get_constant"] = function (block) {
+        const rawName = (block.getFieldValue("NAME") || "CONST_VAL").trim().replace(/[^A-Za-z0-9_]/g, "_").toUpperCase();
+        return [rawName, jsOrderAtomic];
+      };
+
+      Blockly.Blocks["declare_typed_var"] = {
+        init: function () {
+          this.appendValueInput("VALUE")
+            .appendField("var")
+            .appendField(new Blockly.FieldVariable("item"), "VAR")
+            .appendField(":")
+            .appendField(new Blockly.FieldDropdown([
+              ["Integer (int)", "int"],
+              ["Real (float)", "float"],
+              ["Character (char)", "char"],
+              ["String (str)", "str"]
+            ]), "TYPE")
+            .appendField("=");
+          this.setPreviousStatement(true, null);
+          this.setNextStatement(true, null);
+          this.setColour("#d97706");
+          this.setTooltip("Declare a variable with an explicit primitive data type.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["declare_typed_var"] = function (block) {
+        const varName = python.pythonGenerator.getVariableName(block.getFieldValue("VAR"));
+        const dtype = block.getFieldValue("TYPE");
+        const val = python.pythonGenerator.valueToCode(block, "VALUE", pyOrderNone) || "0";
+        const pyType = dtype === "char" ? "str  # char" : dtype;
+        return `${varName}: ${pyType} = ${val}\n`;
+      };
+
+      javascript.javascriptGenerator.forBlock["declare_typed_var"] = function (block) {
+        const varName = javascript.javascriptGenerator.getVariableName(block.getFieldValue("VAR"));
+        const dtype = block.getFieldValue("TYPE");
+        const val = javascript.javascriptGenerator.valueToCode(block, "VALUE", jsOrderNone) || "0";
+        if (isExecutingRun) {
+          return `${varName} = window.__sp1CheckType(${JSON.stringify(varName)}, ${JSON.stringify(dtype)}, ${val}, false);\n`;
+        }
+        return `let ${varName} = ${val}; // ${dtype}\n`;
+      };
+
+      Blockly.Blocks["type_cast"] = {
+        init: function () {
+          this.appendValueInput("VALUE")
+            .appendField("to")
+            .appendField(new Blockly.FieldDropdown([
+              ["Integer (int)", "int"],
+              ["Real (float)", "float"],
+              ["String (str)", "str"]
+            ]), "TYPE");
+          this.setOutput(true, null);
+          this.setColour("#2563eb");
+          this.setTooltip("Convert a value to Integer, Real (float), or String.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["type_cast"] = function (block) {
+        const dtype = block.getFieldValue("TYPE");
+        const val = python.pythonGenerator.valueToCode(block, "VALUE", pyOrderNone) || "0";
+        return [`${dtype}(${val})`, pyOrderAtomic];
+      };
+
+      javascript.javascriptGenerator.forBlock["type_cast"] = function (block) {
+        const dtype = block.getFieldValue("TYPE");
+        const val = javascript.javascriptGenerator.valueToCode(block, "VALUE", jsOrderNone) || "0";
+        if (dtype === "int") return [`parseInt(${val}, 10)`, jsOrderAtomic];
+        if (dtype === "float") return [`Number(${val})`, jsOrderAtomic];
+        return [`String(${val})`, jsOrderAtomic];
+      };
+
+      const origVarSet = javascript.javascriptGenerator.forBlock["variables_set"];
+      if (origVarSet) {
+        javascript.javascriptGenerator.forBlock["variables_set"] = function (block, generator) {
+          const code = origVarSet.call(this, block, generator);
+          if (!isExecutingRun) return code;
+          const varName = generator.getVariableName(block.getFieldValue("VAR"));
+          return code + `window.__sp1AssertMutable(${JSON.stringify(varName)}, ${varName});\n`;
+        };
+      }
+    }
+
+    function initBlockly() {
+      registerCustomBlocks();
+      const container = document.createElement("div");
+      container.innerHTML = TOOLBOX_XML;
+      document.body.appendChild(container.firstElementChild);
+
+      workspace = Blockly.inject("blocklyDiv", {
+        toolbox: document.getElementById("toolbox"),
+        media: "https://unpkg.com/blockly@10.4.3/media/",
+        scrollbars: true,
+        trashcan: true,
+        comments: true,
+        grid: {
+          spacing: 20,
+          length: 3,
+          colour: "#e2e8f0",
+          snap: true
+        },
+        zoom: {
+          controls: true,
+          wheel: false,
+          startScale: 0.95,
+          maxScale: 1.5,
+          minScale: 0.6
+        }
+      });
+
+      workspace.addChangeListener(() => {
+        syncFlyoutScrollbar();
+        requestAnimationFrame(syncFlyoutScrollbar);
+        if (isLoadingTask) return;
+        updateGeneratedCode();
+        saveCurrentWorkspaceXml();
+      });
+
+      const flyoutEl = document.querySelector("#blocklyDiv .blocklyFlyout");
+      if (flyoutEl && typeof MutationObserver !== "undefined") {
+        const flyoutObserver = new MutationObserver(() => syncFlyoutScrollbar());
+        flyoutObserver.observe(flyoutEl, { attributes: true, attributeFilter: ["style", "class", "display"] });
+      }
+      syncFlyoutScrollbar();
+
+      const blocklyContainer = document.getElementById("blocklyContainer");
+      if (blocklyContainer && typeof ResizeObserver !== "undefined") {
+        const observer = new ResizeObserver(() => resizeBlockly());
+        observer.observe(blocklyContainer);
+      }
+
+      window.addEventListener("resize", resizeBlockly);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(resizeBlockly);
+      }
+      resizeBlockly();
+    }
+
+    function saveCurrentWorkspaceXml() {
+      if (!workspace) return;
+      const xmlDom = Blockly.Xml.workspaceToDom(workspace);
+      const xmlText = Blockly.Xml.domToText(xmlDom);
+      state.workspaces[state.currentTaskId] = xmlText;
+      saveState();
+    }
+
+    function setCenterTab(tabName) {
+      activeCenterTab = tabName;
+      const task = ALL_TASKS.find(t => t.id === state.currentTaskId) || ALL_TASKS[0];
+      const isInteractive = task.mode === "interactive";
+
+      const designPanel = document.getElementById("designPanel");
+      const blocklyContainer = document.getElementById("blocklyContainer");
+      const interactivePanel = document.getElementById("interactivePanel");
+      const docsDebugPanel = document.getElementById("docsDebugPanel");
+
+      designPanel.classList.toggle("hidden", tabName !== "design");
+      docsDebugPanel.classList.toggle("hidden", tabName !== "docs");
+
+      if (tabName === "blocks") {
+        blocklyContainer.classList.toggle("hidden", isInteractive);
+        interactivePanel.classList.toggle("hidden", !isInteractive);
+        if (!isInteractive) {
+          resizeBlockly();
+          syncFlyoutScrollbar();
+        }
+      } else {
+        blocklyContainer.classList.add("hidden");
+        interactivePanel.classList.add("hidden");
+      }
+
+      const activeCls = "px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition";
+      const inactiveCls = "px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+
+      const tabDesignBtn = document.getElementById("tabDesignBtn");
+      const tabBlocksBtn = document.getElementById("tabBlocksBtn");
+      const tabDocsBtn = document.getElementById("tabDocsBtn");
+
+      tabDesignBtn.className = tabName === "design" ? activeCls : inactiveCls;
+      tabBlocksBtn.className = tabName === "blocks" ? activeCls : inactiveCls;
+      tabDocsBtn.className = tabName === "docs" ? activeCls : inactiveCls;
+      tabBlocksBtn.textContent = isInteractive ? "Activity" : "Blocks";
+    }
+
+    function renderDesignPanel(task) {
+      const panel = document.getElementById("designPanel");
+      if (!panel) return;
+
+      const ipo = task.ipo || { input: [], process: [], output: [] };
+      const pseudocode = task.pseudocode || [];
+      const flowchart = task.flowchart || [];
+
+      const flowHtml = flowchart.map((node, idx) => {
+        let badge = "PROCESS";
+        let boxCls = "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 rounded-lg";
+        let badgeCls = "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300";
+
+        if (node.type === "start" || node.type === "end") {
+          badge = node.type === "start" ? "START" : "END";
+          boxCls = "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 rounded-full";
+          badgeCls = "bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300";
+        } else if (node.type === "io") {
+          badge = "I/O";
+          boxCls = "bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800 rounded-lg -skew-x-6";
+          badgeCls = "bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 skew-x-6";
+        } else if (node.type === "decision") {
+          badge = "DECISION";
+          boxCls = "bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800 rounded-xl";
+          badgeCls = "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300";
+        }
+
+        const innerSkew = node.type === "io" ? "skew-x-6" : "";
+        const arrow = idx < flowchart.length - 1
+          ? `<div class="flex justify-center py-1 text-slate-400 dark:text-slate-500 text-xs font-bold">&#8595;</div>`
+          : "";
+
+        return `
+          <div class="border px-3 py-2 text-xs flex items-center gap-2 ${boxCls}">
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${badgeCls}">${badge}</span>
+            <span class="text-slate-800 dark:text-slate-200 font-medium ${innerSkew}">${escapeHtml(node.text)}</span>
+          </div>
+          ${arrow}
+        `;
+      }).join("");
+
+      panel.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Plain-Language Purpose &amp; Analysis</h3>
+            <button type="button" id="designGoBlocksBtn"
+              class="px-2.5 py-1 text-xs font-semibold bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+              ${task.mode === "interactive" ? "Open Activity" : "Open Blocks"}
+            </button>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(task.purpose || task.description)}</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Formal IPO Chart (Input / Processing / Output)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Input</div>
+              <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
+                ${ipo.input.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Processing</div>
+              <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
+                ${ipo.process.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Output</div>
+              <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
+                ${ipo.output.map(o => `<li>${escapeHtml(o)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pseudocode</h3>
+            <pre class="text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-slate-800 dark:text-slate-200 overflow-x-auto leading-relaxed">${escapeHtml(pseudocode.join("\n"))}</pre>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Flowchart</h3>
+            <div class="space-y-0.5">${flowHtml}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("designGoBlocksBtn")?.addEventListener("click", () => setCenterTab("blocks"));
+    }
+
+    function renderInteractivePanel(task) {
+      const panel = document.getElementById("interactivePanel");
+      if (!panel) return;
+      if (task.mode !== "interactive") {
+        panel.innerHTML = "";
+        return;
+      }
+
+      const saved = state.activityAnswers[task.id] || {};
+
+      if (task.activityType === "dev_env") {
+        const roles = [
+          { key: "editor", label: "1. Writing and formatting human-readable source code with syntax highlighting" },
+          { key: "compiler", label: "2. Translating an entire program into machine/object code before execution" },
+          { key: "interpreter", label: "3. Translating and running source code line-by-line at runtime" },
+          { key: "linker", label: "4. Combining compiled object files and external libraries into one executable" },
+          { key: "debugger", label: "5. Stepping through code, inspecting variables, and diagnosing errors" }
+        ];
+        const options = ["", "Source Code Editor", "Compiler", "Interpreter", "Linker", "Debugger"];
+
+        panel.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Standard Programming Environment Pipeline</h3>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Source Code Editor</span>
+              <span class="text-slate-400">&#8594;</span>
+              <span class="px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-200">Compiler / Interpreter</span>
+              <span class="text-slate-400">&#8594;</span>
+              <span class="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200">Linker</span>
+              <span class="text-slate-400">&#8594;</span>
+              <span class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200">Debugger &amp; Console</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Compiled languages (like C/C++) use a <strong>Compiler</strong> to create object files and a <strong>Linker</strong> to bundle libraries into an executable. Interpreted languages (like Python and browser JavaScript) use an <strong>Interpreter</strong> to execute code directly.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Match Each Component to Its Role</h3>
+            <div class="space-y-2.5">
+              ${roles.map(r => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <span class="text-xs text-slate-700 dark:text-slate-200 font-medium">${r.label}</span>
+                  <select data-act-key="${r.key}"
+                    class="act-input px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 shrink-0">
+                    ${options.map(opt => `<option value="${opt}" ${saved[r.key] === opt ? "selected" : ""}>${opt || "-- Select component --"}</option>`).join("")}
+                  </select>
+                </div>
+              `).join("")}
+            </div>
+            <div class="pt-1 text-xs text-slate-500 dark:text-slate-400">
+              Click <strong>Check Answer</strong> above once all 5 components are matched.
+            </div>
+          </div>
+        `;
+      } else if (task.activityType === "algo_design") {
+        panel.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Analyze This Algorithm Before Coding</h3>
+            <pre class="text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-slate-800 dark:text-slate-200 leading-relaxed">INPUT price, quantity
+SET subtotal = price * quantity
+IF subtotal >= 50 THEN
+  SET finalTotal = subtotal - 5
+ELSE
+  SET finalTotal = subtotal
+OUTPUT finalTotal</pre>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Step 1: Plain-Language Purpose &amp; Trace</h3>
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">What task does this algorithm perform?</span>
+              <select data-act-key="purpose"
+                class="act-input w-full px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                <option value="">-- Choose best plain-language description --</option>
+                <option value="avg" ${saved.purpose === "avg" ? "selected" : ""}>Calculates the average price across multiple items</option>
+                <option value="discount" ${saved.purpose === "discount" ? "selected" : ""}>Calculates a purchase subtotal and applies a $5 discount when subtotal is $50 or more</option>
+                <option value="tax" ${saved.purpose === "discount" ? "" : (saved.purpose === "tax" ? "selected" : "")}>Adds a $5 tax to every purchase regardless of price</option>
+              </select>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block text-xs space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Trace 1: price = 20, quantity = 3 &#8594; Output?</span>
+                <input type="text" data-act-key="trace1" value="${escapeHtml(saved.trace1 || "")}" placeholder="Enter output number"
+                  class="act-input w-full px-2.5 py-1.5 text-xs font-mono rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" />
+              </label>
+              <label class="block text-xs space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Trace 2: price = 10, quantity = 2 &#8594; Output?</span>
+                <input type="text" data-act-key="trace2" value="${escapeHtml(saved.trace2 || "")}" placeholder="Enter output number"
+                  class="act-input w-full px-2.5 py-1.5 text-xs font-mono rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" />
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Step 2: Complete the IPO Chart</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <label class="block space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Input</span>
+                <select data-act-key="ipoIn"
+                  class="act-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                  <option value="">-- Select --</option>
+                  <option value="pq" ${saved.ipoIn === "pq" ? "selected" : ""}>price, quantity</option>
+                  <option value="ft" ${saved.ipoIn === "ft" ? "selected" : ""}>finalTotal</option>
+                </select>
+              </label>
+              <label class="block space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Processing</span>
+                <select data-act-key="ipoProc"
+                  class="act-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                  <option value="">-- Select --</option>
+                  <option value="mult_disc" ${saved.ipoProc === "mult_disc" ? "selected" : ""}>Multiply price * quantity; subtract 5 if &gt;= 50</option>
+                  <option value="add_only" ${saved.ipoProc === "add_only" ? "selected" : ""}>Add price + quantity only</option>
+                </select>
+              </label>
+              <label class="block space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Output</span>
+                <select data-act-key="ipoOut"
+                  class="act-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                  <option value="">-- Select --</option>
+                  <option value="finalTotal" ${saved.ipoOut === "finalTotal" ? "selected" : ""}>finalTotal</option>
+                  <option value="price" ${saved.ipoOut === "price" ? "selected" : ""}>price</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        `;
+      }
+
+      panel.querySelectorAll(".act-input").forEach(el => {
+        const handler = (e) => {
+          const key = e.target.getAttribute("data-act-key");
+          if (!state.activityAnswers[task.id]) state.activityAnswers[task.id] = {};
+          state.activityAnswers[task.id][key] = e.target.value;
+          saveState();
+        };
+        el.addEventListener("change", handler);
+        el.addEventListener("input", handler);
+      });
+    }
+
+    function getCommentBlockCount() {
+      if (!workspace) return 0;
+      return workspace.getAllBlocks(false).filter(b => b.type === "code_comment").length;
+    }
+
+    function renderDocsDebugPanel(task) {
+      const panel = document.getElementById("docsDebugPanel");
+      if (!panel) return;
+
+      const docEntry = state.docs[task.id] || { summary: "", userGuide: "" };
+      const commentCount = getCommentBlockCount();
+      const debugAnswers = state.activityAnswers["u2_c3_quiz"] || {};
+      const logs = state.testLogs[task.id] || [];
+
+      const errorClassifierSection = task.requireDebugQuiz ? `
+        <div class="bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800 rounded-xl p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Error Classification Activity</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300">Classify each bug below as a <strong>Syntax Error</strong>, <strong>Run-Time Error</strong>, or <strong>Logic Error</strong>:</p>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <div class="font-mono text-slate-800 dark:text-slate-200">1) const MAX = 10;  MAX = 20; <span class="text-slate-500">// crashes when executed</span></div>
+              <select data-quiz-key="q1" class="quiz-select px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                <option value="">-- Classify Error --</option>
+                <option value="syntax" ${debugAnswers.q1 === "syntax" ? "selected" : ""}>Syntax Error</option>
+                <option value="runtime" ${debugAnswers.q1 === "runtime" ? "selected" : ""}>Run-Time Error</option>
+                <option value="logic" ${debugAnswers.q1 === "logic" ? "selected" : ""}>Logic Error</option>
+              </select>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <div class="font-mono text-slate-800 dark:text-slate-200">2) x = 5 + ; <span class="text-slate-500">// missing expression prevents parsing</span></div>
+              <select data-quiz-key="q2" class="quiz-select px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                <option value="">-- Classify Error --</option>
+                <option value="syntax" ${debugAnswers.q2 === "syntax" ? "selected" : ""}>Syntax Error</option>
+                <option value="runtime" ${debugAnswers.q2 === "runtime" ? "selected" : ""}>Run-Time Error</option>
+                <option value="logic" ${debugAnswers.q2 === "logic" ? "selected" : ""}>Logic Error</option>
+              </select>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+              <div class="font-mono text-slate-800 dark:text-slate-200">3) if score &gt; 50 (should be &gt;= 50) <span class="text-slate-500">// runs, prints Fail for 50</span></div>
+              <select data-quiz-key="q3" class="quiz-select px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                <option value="">-- Classify Error --</option>
+                <option value="syntax" ${debugAnswers.q3 === "syntax" ? "selected" : ""}>Syntax Error</option>
+                <option value="runtime" ${debugAnswers.q3 === "runtime" ? "selected" : ""}>Run-Time Error</option>
+                <option value="logic" ${debugAnswers.q3 === "logic" ? "selected" : ""}>Logic Error</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      ` : "";
+
+      const rowsHtml = logs.length > 0
+        ? logs.map(r => {
+          const badgeCls = r.classification === "Pass"
+            ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
+            : r.classification === "Logic Error"
+              ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300"
+              : "bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300";
+          return `
+            <tr class="border-t border-slate-200 dark:border-slate-800">
+              <td class="py-1.5 pr-2 font-medium">${escapeHtml(r.label)}</td>
+              <td class="py-1.5 pr-2 font-mono">${escapeHtml(r.inputs)}</td>
+              <td class="py-1.5 pr-2 font-mono">${escapeHtml(r.expected)}</td>
+              <td class="py-1.5 pr-2 font-mono">${escapeHtml(r.actual)}</td>
+              <td class="py-1.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badgeCls}">${escapeHtml(r.classification)}</span></td>
+            </tr>
+          `;
+        }).join("")
+        : `<tr><td colspan="5" class="py-3 text-center text-slate-500 dark:text-slate-400">Run your program to populate structured test results.</td></tr>`;
+
+      panel.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Internal &amp; External Documentation</h3>
+            ${task.mode !== "interactive" ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"># comments: ${commentCount}</span>` : ""}
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">
+            <strong>Internal docs:</strong> Use <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800"># comment</code> blocks inside your code to explain <em>why</em> logic works.
+            <strong>External docs:</strong> Summarize the program and write a user guide below.
+          </p>
+          <div class="space-y-2.5">
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">External Program Summary</span>
+              <textarea id="docSummaryInput" rows="2" placeholder="Describe the program purpose, inputs, and expected outputs..."
+                class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600">${escapeHtml(docEntry.summary || "")}</textarea>
+            </label>
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">External User Guide</span>
+              <textarea id="docUserGuideInput" rows="2" placeholder="Step-by-step instructions for running and interpreting this program..."
+                class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600">${escapeHtml(docEntry.userGuide || "")}</textarea>
+            </label>
+          </div>
+        </div>
+
+        ${errorClassifierSection}
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Error Classification &amp; Structured Test Data</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+            <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
+              <div class="font-bold text-rose-800 dark:text-rose-300">Syntax Error</div>
+              <div class="text-rose-700 dark:text-rose-200">Invalid code structure or incomplete expression preventing parsing.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900">
+              <div class="font-bold text-orange-800 dark:text-orange-300">Run-Time Error</div>
+              <div class="text-orange-700 dark:text-orange-200">Crashes during execution (type mismatch, constant reassignment, infinite loop).</div>
+            </div>
+            <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+              <div class="font-bold text-amber-800 dark:text-amber-300">Logic Error</div>
+              <div class="text-amber-700 dark:text-amber-200">Runs without crashing, but produces wrong output for valid test data.</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
+              <thead>
+                <tr class="text-[11px] uppercase text-slate-500 dark:text-slate-400">
+                  <th class="pb-1.5 pr-2">Case</th>
+                  <th class="pb-1.5 pr-2">Inputs</th>
+                  <th class="pb-1.5 pr-2">Expected</th>
+                  <th class="pb-1.5 pr-2">Actual</th>
+                  <th class="pb-1.5">Classification</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const sumEl = document.getElementById("docSummaryInput");
+      const guideEl = document.getElementById("docUserGuideInput");
+      const saveDocs = () => {
+        state.docs[task.id] = {
+          summary: sumEl ? sumEl.value : "",
+          userGuide: guideEl ? guideEl.value : ""
+        };
+        saveState();
+      };
+      if (sumEl) sumEl.addEventListener("input", saveDocs);
+      if (guideEl) guideEl.addEventListener("input", saveDocs);
+
+      panel.querySelectorAll(".quiz-select").forEach(sel => {
+        sel.addEventListener("change", (e) => {
+          if (!state.activityAnswers["u2_c3_quiz"]) state.activityAnswers["u2_c3_quiz"] = {};
+          state.activityAnswers["u2_c3_quiz"][e.target.getAttribute("data-quiz-key")] = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    function loadTask(taskId) {
+      const task = ALL_TASKS.find(t => t.id === taskId) || ALL_TASKS[0];
+      state.currentTaskId = task.id;
+      saveState();
+
+      document.getElementById("taskUnitLabel").textContent = task.unit;
+      document.getElementById("taskTitle").textContent = task.title;
+      document.getElementById("taskDescription").textContent = task.description;
+
+      const isDone = state.completed.includes(task.id);
+      const statusBadge = document.getElementById("taskStatusBadge");
+      statusBadge.textContent = isDone ? "Done" : "Open";
+      statusBadge.className = isDone
+        ? "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
+        : "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+
+      const isInteractive = task.mode === "interactive";
+      document.getElementById("runCodeBtn").textContent = isInteractive ? "Check Answer" : "Run Code";
+      document.getElementById("resetBlocksBtn").textContent = isInteractive ? "Reset Activity" : "Reset Blocks";
+
+      const customInputBar = document.getElementById("customInputBar");
+      const customInputEl = document.getElementById("customTestInputs");
+      if (!isInteractive && task.testCases && task.testCases.length > 0) {
+        customInputBar.classList.remove("hidden");
+        customInputEl.value = task.testCases[0].inputs.join(", ");
+      } else {
+        customInputBar.classList.add("hidden");
+        customInputEl.value = "";
+      }
+
+      if (!isInteractive) {
+        isLoadingTask = true;
+        workspace.clear();
+        const xmlString = state.workspaces[task.id] || task.starterXml || `<xml xmlns="https://developers.google.com/blockly/xml"></xml>`;
+        try {
+          const xmlDom = Blockly.utils.xml.textToDom(xmlString);
+          Blockly.Xml.domToWorkspace(xmlDom, workspace);
+        } catch (err) {
+          console.error("Failed to parse workspace XML:", err);
+        }
+        isLoadingTask = false;
+      }
+
+      // Reset console and check panels
+      document.getElementById("consoleOutput").innerHTML = isInteractive
+        ? `<div class="text-slate-500 dark:text-slate-400 text-xs">Complete the activity and click Check Answer.</div>`
+        : `<div class="text-slate-500 dark:text-slate-400 text-xs">Click Run Code to see output.</div>`;
+      const checkDetails = document.getElementById("checkDetails");
+      checkDetails.classList.add("hidden");
+      checkDetails.innerHTML = "";
+      document.getElementById("checkMessage").textContent = isDone
+        ? "Task completed. You can test or review anytime."
+        : (isInteractive ? "Complete the activity and click Check Answer." : "Run your blocks to check your answer.");
+      document.getElementById("checkMessage").className = isDone
+        ? "text-sm font-medium text-emerald-700 dark:text-emerald-400"
+        : "text-sm text-slate-700 dark:text-slate-300";
+
+      renderDesignPanel(task);
+      renderInteractivePanel(task);
+      renderDocsDebugPanel(task);
+      setCenterTab("blocks");
+      updateGeneratedCode();
+      renderCurriculumNav();
+      if (!isInteractive) {
+        Blockly.svgResize(workspace);
+        resizeBlockly();
+        syncFlyoutScrollbar();
+      }
+    }
+
+    const PY_KEYWORDS = new Set([
+      "and", "as", "assert", "async", "await", "break", "class", "continue",
+      "def", "del", "elif", "else", "except", "finally", "for", "from",
+      "global", "if", "import", "in", "is", "lambda", "nonlocal", "not",
+      "or", "pass", "raise", "return", "try", "while", "with", "yield"
+    ]);
+    const PY_CONSTANTS = new Set(["True", "False", "None"]);
+    const PY_BUILTINS = new Set([
+      "abs", "all", "any", "bool", "dict", "enumerate", "float", "input",
+      "int", "len", "list", "max", "min", "print", "range", "round",
+      "set", "str", "sum", "tuple", "type", "zip"
+    ]);
+
+    const JS_KEYWORDS = new Set([
+      "async", "await", "break", "case", "catch", "class", "const", "continue",
+      "debugger", "default", "delete", "do", "else", "export", "extends",
+      "finally", "for", "function", "if", "import", "in", "instanceof", "let",
+      "new", "of", "return", "super", "switch", "this", "throw", "try",
+      "typeof", "var", "void", "while", "with", "yield"
+    ]);
+    const JS_CONSTANTS = new Set(["true", "false", "null", "undefined", "NaN", "Infinity"]);
+    const JS_BUILTINS = new Set([
+      "alert", "Array", "Boolean", "console", "document", "isNaN", "JSON",
+      "Math", "Number", "Object", "parseFloat", "parseInt", "prompt", "String", "window"
+    ]);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function highlightCode(code, lang) {
+      const isPython = lang === "python";
+      const tokenRegex = isPython
+        ? /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b0[xXoObB][0-9a-fA-F_]+\b|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)|(==|!=|<=|>=|\*\*|\/\/|[+\-*/%=<>!&|^~]+)|([()\[\]{},.:;])/g
+        : /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\b0[xXoObB][0-9a-fA-F_]+\b|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|(\b[A-Za-z_$][A-Za-z0-9_$]*\b)|(===|!==|==|!=|<=|>=|&&|\|\||\+\+|--|=>|[+\-*/%=<>!&|^~?:]+)|([()\[\]{},.;])/g;
+
+      let result = "";
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(code)) !== null) {
+        if (match.index > lastIndex) {
+          result += escapeHtml(code.slice(lastIndex, match.index));
+        }
+
+        const [full, comment, str, num, ident, op, punct] = match;
+        let cls = "";
+
+        if (comment) {
+          cls = "tok-comment";
+        } else if (str) {
+          cls = "tok-string";
+        } else if (num) {
+          cls = "tok-number";
+        } else if (ident) {
+          if (isPython) {
+            if (PY_KEYWORDS.has(ident)) cls = "tok-keyword";
+            else if (PY_CONSTANTS.has(ident)) cls = "tok-constant";
+            else if (PY_BUILTINS.has(ident)) cls = "tok-builtin";
+            else if (code[tokenRegex.lastIndex] === "(") cls = "tok-function";
+          } else {
+            if (JS_KEYWORDS.has(ident)) cls = "tok-keyword";
+            else if (JS_CONSTANTS.has(ident)) cls = "tok-constant";
+            else if (JS_BUILTINS.has(ident)) cls = "tok-builtin";
+            else if (code[tokenRegex.lastIndex] === "(") cls = "tok-function";
+          }
+        } else if (op) {
+          cls = "tok-operator";
+        } else if (punct) {
+          cls = "tok-punctuation";
+        }
+
+        const safe = escapeHtml(full);
+        result += cls ? `<span class="${cls}">${safe}</span>` : safe;
+        lastIndex = tokenRegex.lastIndex;
+      }
+
+      if (lastIndex < code.length) {
+        result += escapeHtml(code.slice(lastIndex));
+      }
+
+      return result;
+    }
+
+    function updateGeneratedCode() {
+      const task = ALL_TASKS.find(t => t.id === state.currentTaskId);
+      if (task && task.mode === "interactive") {
+        let sample = "";
+        if (task.activityType === "dev_env") {
+          sample = state.codeLang === "python"
+            ? "# Python uses an Interpreter (line-by-line execution)\n# Source Code Editor -> Interpreter -> Console Output\nprint('Environment ready')"
+            : "// Compiled vs Interpreted Build Pipeline\n// Editor -> Compiler -> Linker -> Executable\n// Browser JS runs in an Interpreter/JIT Engine\nconsole.log('Environment ready');";
+        } else if (task.activityType === "algo_design") {
+          sample = state.codeLang === "python"
+            ? "# Reference Algorithm (translated from Pseudocode)\nprice = float(input('Price: '))\nquantity = int(input('Qty: '))\nsubtotal = price * quantity\nif subtotal >= 50:\n  final_total = subtotal - 5\nelse:\n  final_total = subtotal\nprint(final_total)"
+            : "// Reference Algorithm (translated from Pseudocode)\nlet price = Number(window.prompt('Price:'));\nlet quantity = parseInt(window.prompt('Qty:'), 10);\nlet subtotal = price * quantity;\nlet finalTotal = subtotal >= 50 ? subtotal - 5 : subtotal;\nwindow.alert(finalTotal);";
+        }
+        document.getElementById("codePreview").innerHTML = highlightCode(sample, state.codeLang);
+        return;
+      }
+
+      if (!workspace) return;
+      let code = "";
+      const emptyPlaceholder = state.codeLang === "python"
+        ? "# Drag blocks into the workspace"
+        : "// Drag blocks into the workspace";
+
+      try {
+        isExecutingRun = false;
+        if (state.codeLang === "python") {
+          code = python.pythonGenerator.workspaceToCode(workspace);
+        } else {
+          code = javascript.javascriptGenerator.workspaceToCode(workspace);
+        }
+      } catch (err) {
+        code = state.codeLang === "python"
+          ? "# Unable to generate code"
+          : "// Unable to generate code";
+      }
+
+      const displayCode = code.trim() || emptyPlaceholder;
+      document.getElementById("codePreview").innerHTML = highlightCode(displayCode, state.codeLang);
+    }
+
+    function markTaskComplete(task) {
+      const newlyCompleted = !state.completed.includes(task.id);
+      if (newlyCompleted) {
+        state.completed.push(task.id);
+        if (state.completed.length === ALL_TASKS.length && !state.completionDate) {
+          state.completionDate = new Date().toISOString().slice(0, 10);
+        }
+        saveState();
+        logToGoogleForm(task.title, "Complete");
+        if (state.completed.length === ALL_TASKS.length) {
+          logToGoogleForm("Course Complete", "Badge Earned");
+        }
+      }
+      renderCurriculumNav();
+      const statusBadge = document.getElementById("taskStatusBadge");
+      statusBadge.textContent = "Done";
+      statusBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300";
+    }
+
+    function verifyInteractiveTask(task) {
+      const ans = state.activityAnswers[task.id] || {};
+      const consoleEl = document.getElementById("consoleOutput");
+      const checkMsgEl = document.getElementById("checkMessage");
+      const checkDetailsEl = document.getElementById("checkDetails");
+      consoleEl.innerHTML = "";
+
+      if (task.activityType === "dev_env") {
+        const expected = {
+          editor: "Source Code Editor",
+          compiler: "Compiler",
+          interpreter: "Interpreter",
+          linker: "Linker",
+          debugger: "Debugger"
+        };
+        const keys = Object.keys(expected);
+        const results = keys.map(k => ({
+          key: k,
+          ok: ans[k] === expected[k],
+          actual: ans[k] || "Unanswered",
+          expected: expected[k]
+        }));
+        const allOk = results.every(r => r.ok);
+
+        results.forEach(r => {
+          const line = document.createElement("div");
+          line.className = r.ok ? "text-xs" : "text-xs text-amber-600 dark:text-amber-400";
+          line.textContent = `${r.key.toUpperCase()}: ${r.actual} (${r.ok ? "Correct" : "Check role"})`;
+          consoleEl.appendChild(line);
+        });
+
+        state.testLogs[task.id] = results.map((r, idx) => ({
+          label: `Item ${idx + 1}`,
+          inputs: r.key,
+          expected: r.expected,
+          actual: r.actual,
+          classification: r.ok ? "Pass" : "Logic Error"
+        }));
+        saveState();
+        renderDocsDebugPanel(task);
+
+        if (allOk) {
+          checkMsgEl.textContent = "Pass. All 5 development environment components matched.";
+          checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
+          checkDetailsEl.classList.add("hidden");
+          markTaskComplete(task);
+        } else {
+          const wrongCount = results.filter(r => !r.ok).length;
+          checkMsgEl.textContent = `Try again. ${wrongCount} component match(es) need review.`;
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        }
+        return;
+      }
+
+      if (task.activityType === "algo_design") {
+        const checks = [
+          { label: "Plain-Language Purpose", ok: ans.purpose === "discount", expected: "Subtotal + $5 discount if >= $50", actual: ans.purpose || "Unanswered" },
+          { label: "Trace 1 (20 x 3)", ok: String(ans.trace1 || "").trim() === "55", expected: "55", actual: String(ans.trace1 || "").trim() || "Blank" },
+          { label: "Trace 2 (10 x 2)", ok: String(ans.trace2 || "").trim() === "20", expected: "20", actual: String(ans.trace2 || "").trim() || "Blank" },
+          { label: "IPO Input", ok: ans.ipoIn === "pq", expected: "price, quantity", actual: ans.ipoIn || "Unanswered" },
+          { label: "IPO Processing", ok: ans.ipoProc === "mult_disc", expected: "Multiply price * quantity; subtract 5 if >= 50", actual: ans.ipoProc || "Unanswered" },
+          { label: "IPO Output", ok: ans.ipoOut === "finalTotal", expected: "finalTotal", actual: ans.ipoOut || "Unanswered" }
+        ];
+
+        checks.forEach(c => {
+          const line = document.createElement("div");
+          line.className = c.ok ? "text-xs" : "text-xs text-amber-600 dark:text-amber-400";
+          line.textContent = `${c.label}: ${c.ok ? "Correct" : "Needs review"}`;
+          consoleEl.appendChild(line);
+        });
+
+        state.testLogs[task.id] = checks.map(c => ({
+          label: c.label,
+          inputs: "-",
+          expected: c.expected,
+          actual: c.actual,
+          classification: c.ok ? "Pass" : "Logic Error"
+        }));
+        saveState();
+        renderDocsDebugPanel(task);
+
+        if (checks.every(c => c.ok)) {
+          checkMsgEl.textContent = "Pass. Algorithm analysis, trace, and IPO chart verified.";
+          checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
+          checkDetailsEl.classList.add("hidden");
+          markTaskComplete(task);
+        } else {
+          const failed = checks.filter(c => !c.ok).map(c => c.label);
+          checkMsgEl.textContent = "Try again. Review your analysis, traces, or IPO selections.";
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.remove("hidden");
+          checkDetailsEl.innerHTML = `<div><span class="font-semibold">Needs review:</span> ${escapeHtml(failed.join(", "))}</div>`;
+        }
+      }
+    }
+
+    /* ==========================================================================
+       SAFE CODE EXECUTION & AUTOMATED VERIFICATION
+       ========================================================================== */
+    function runAndVerify() {
+      const task = ALL_TASKS.find(t => t.id === state.currentTaskId);
+      if (!task) return;
+
+      if (task.mode === "interactive") {
+        verifyInteractiveTask(task);
+        return;
+      }
+
+      const consoleEl = document.getElementById("consoleOutput");
+      consoleEl.innerHTML = "";
+      const checkMsgEl = document.getElementById("checkMessage");
+      const checkDetailsEl = document.getElementById("checkDetails");
+
+      const topBlocks = workspace.getTopBlocks(false);
+      if (topBlocks.length === 0) {
+        consoleEl.innerHTML = `<div class="text-rose-600 dark:text-rose-400 text-xs">Syntax / Structural Error: Workspace has no blocks.</div>`;
+        checkMsgEl.textContent = "Syntax Error: Add blocks to the workspace before running.";
+        checkMsgEl.className = "text-sm font-semibold text-rose-700 dark:text-rose-400";
+        checkDetailsEl.classList.add("hidden");
+        state.testLogs[task.id] = [{
+          label: "Workspace",
+          inputs: "-",
+          expected: (task.expectedOutput || []).join(" | ") || "-",
+          actual: "No blocks",
+          classification: "Syntax Error"
+        }];
+        saveState();
+        renderDocsDebugPanel(task);
+        return;
+      }
+
+      const customInputRaw = (document.getElementById("customTestInputs")?.value || "").trim();
+      const customInputs = customInputRaw
+        ? customInputRaw.split(",").map(s => s.trim()).filter(s => s.length > 0)
+        : [];
+
+      const casesToRun = task.testCases && task.testCases.length > 0
+        ? task.testCases
+        : [{ label: "Run 1", inputs: customInputs, expectedOutput: task.expectedOutput || [] }];
+
+      const originalAlert = window.alert;
+      const originalPrompt = window.prompt;
+
+      // Compile runner once with runtime type/constant instrumentation enabled
+      let runner = null;
+      let compileError = null;
+      try {
+        isExecutingRun = true;
+        javascript.javascriptGenerator.INFINITE_LOOP_TRAP =
+          'if (--window.__loopTrap <= 0) throw new Error("Loop limit reached");\n';
+        const jsCode = javascript.javascriptGenerator.workspaceToCode(workspace);
+        runner = new Function(jsCode);
+      } catch (err) {
+        compileError = err;
+      } finally {
+        isExecutingRun = false;
+        javascript.javascriptGenerator.INFINITE_LOOP_TRAP = null;
+      }
+
+      if (compileError) {
+        const msg = compileError.message || "Invalid syntax";
+        consoleEl.innerHTML = `<div class="text-rose-600 dark:text-rose-400 text-xs">Syntax Error: ${escapeHtml(msg)}</div>`;
+        checkMsgEl.textContent = `Syntax Error: ${msg}`;
+        checkMsgEl.className = "text-sm font-semibold text-rose-700 dark:text-rose-400";
+        checkDetailsEl.classList.add("hidden");
+        state.testLogs[task.id] = [{
+          label: "Parse",
+          inputs: "-",
+          expected: (casesToRun[0].expectedOutput || []).join(" | "),
+          actual: msg,
+          classification: "Syntax Error"
+        }];
+        saveState();
+        renderDocsDebugPanel(task);
+        return;
+      }
+
+      const runResults = [];
+      let firstFailure = null;
+
+      casesToRun.forEach((tc, tcIdx) => {
+        const outputs = [];
+        let inputCursor = 0;
+        let runtimeErr = null;
+
+        window.__loopTrap = 2000;
+        window.__sp1Constants = new Set();
+        window.__sp1VarTypes = {};
+        window.__sp1CheckType = function (name, dtype, value, isConst) {
+          if (isConst && window.__sp1Constants.has(name)) {
+            throw new TypeError(`Constant '${name}' cannot be reassigned.`);
+          }
+          if (!isConst && window.__sp1Constants.has(name)) {
+            throw new TypeError(`Cannot redeclare constant '${name}' as a variable.`);
+          }
+          if (dtype === "int" && (typeof value !== "number" || !Number.isInteger(value))) {
+            throw new TypeError(`Integer '${name}' must be a whole number (got ${JSON.stringify(value)}).`);
+          }
+          if (dtype === "float" && (typeof value !== "number" || Number.isNaN(value) || !Number.isFinite(value))) {
+            throw new TypeError(`Real (float) '${name}' must be a valid number (got ${JSON.stringify(value)}).`);
+          }
+          if (dtype === "char" && (typeof value !== "string" || value.length !== 1)) {
+            throw new TypeError(`Character '${name}' must be exactly 1 character (got ${JSON.stringify(value)}).`);
+          }
+          if (dtype === "str" && typeof value !== "string") {
+            throw new TypeError(`String '${name}' must be text (got ${JSON.stringify(value)}).`);
+          }
+          if (isConst) window.__sp1Constants.add(name);
+          window.__sp1VarTypes[name] = dtype;
+          return value;
+        };
+        window.__sp1AssertMutable = function (name, value) {
+          if (window.__sp1Constants.has(name)) {
+            throw new TypeError(`Constant '${name}' cannot be reassigned.`);
+          }
+          const expectedType = window.__sp1VarTypes[name];
+          if (expectedType) {
+            window.__sp1CheckType(name, expectedType, value, false);
+          }
+        };
+
+        window.alert = function (msg) {
+          outputs.push(String(msg));
+        };
+        window.prompt = function () {
+          if (tc.inputs && inputCursor < tc.inputs.length) {
+            return String(tc.inputs[inputCursor++]);
+          }
+          return "0";
+        };
+
+        try {
+          runner();
+        } catch (err) {
+          runtimeErr = err;
+        } finally {
+          window.alert = originalAlert;
+          window.prompt = originalPrompt;
+          delete window.__sp1CheckType;
+          delete window.__sp1AssertMutable;
+        }
+
+        const expected = (tc.expectedOutput || []).map(s => String(s).trim());
+        const actual = outputs.map(s => String(s).trim());
+        const matches = !runtimeErr && expected.length === actual.length && expected.every((v, i) => v === actual[i]);
+
+        let classification = "Pass";
+        if (runtimeErr) {
+          classification = runtimeErr instanceof SyntaxError ? "Syntax Error" : "Run-Time Error";
+        } else if (!matches) {
+          classification = "Logic Error";
+        }
+
+        runResults.push({
+          label: tc.label || `Test ${tcIdx + 1}`,
+          inputs: tc.inputs && tc.inputs.length ? tc.inputs.join(", ") : "-",
+          expected: expected.join(" | "),
+          actual: runtimeErr ? runtimeErr.message : (actual.length ? actual.join(" | ") : "None"),
+          classification,
+          outputs,
+          runtimeErr,
+          matches
+        });
+
+        if (classification !== "Pass" && !firstFailure) {
+          firstFailure = runResults[runResults.length - 1];
+        }
+      });
+
+      // Display console output (all lines for single run, or per-case summary for multi-test)
+      if (casesToRun.length === 1) {
+        const r = runResults[0];
+        if (r.outputs.length === 0 && !r.runtimeErr) {
+          consoleEl.innerHTML = `<div class="text-slate-500 dark:text-slate-400 text-xs">No output produced. Use a print block.</div>`;
+        } else {
+          r.outputs.forEach(line => {
+            const div = document.createElement("div");
+            div.textContent = line;
+            consoleEl.appendChild(div);
+          });
+        }
+        if (r.runtimeErr) {
+          const errDiv = document.createElement("div");
+          errDiv.className = "text-rose-600 dark:text-rose-400 text-xs mt-1";
+          errDiv.textContent = `${r.classification}: ${r.runtimeErr.message || "Execution error"}`;
+          consoleEl.appendChild(errDiv);
+        }
+      } else {
+        runResults.forEach(r => {
+          const row = document.createElement("div");
+          row.className = r.classification === "Pass"
+            ? "text-xs"
+            : (r.classification === "Logic Error" ? "text-xs text-amber-600 dark:text-amber-400" : "text-xs text-rose-600 dark:text-rose-400");
+          row.textContent = `[${r.label}] (${r.inputs}) -> ${r.actual} [${r.classification}]`;
+          consoleEl.appendChild(row);
+        });
+      }
+
+      state.testLogs[task.id] = runResults.map(r => ({
+        label: r.label,
+        inputs: r.inputs,
+        expected: r.expected,
+        actual: r.actual,
+        classification: r.classification
+      }));
+      saveState();
+      renderDocsDebugPanel(task);
+
+      // Check structural / block / documentation / debug quiz requirements
+      const allBlocks = workspace.getAllBlocks(false);
+      const allBlockTypes = allBlocks.map(b => b.type);
+
+      let missingRequiredBlock = false;
+      if (task.requireBlocks && task.requireBlocks.length > 0) {
+        missingRequiredBlock = task.requireBlocks.some(reqType => !allBlockTypes.includes(reqType));
+      }
+      if (!missingRequiredBlock && task.requireAnyBlock && task.requireAnyBlock.length > 0) {
+        missingRequiredBlock = !task.requireAnyBlock.some(reqType => allBlockTypes.includes(reqType));
+      }
+
+      let missingTypes = [];
+      if (task.requireTypes && task.requireTypes.length > 0) {
+        const declaredTypes = new Set(
+          allBlocks
+            .filter(b => b.type === "declare_constant" || b.type === "declare_typed_var")
+            .map(b => b.getFieldValue("TYPE"))
+        );
+        missingTypes = task.requireTypes.filter(t => !declaredTypes.has(t));
+      }
+
+      const commentCount = getCommentBlockCount();
+      const missingComments = task.requireMinComments && commentCount < task.requireMinComments;
+
+      const docEntry = state.docs[task.id] || { summary: "", userGuide: "" };
+      const missingDocs = task.requireExternalDocs && (
+        (docEntry.summary || "").trim().length < 15 ||
+        (docEntry.userGuide || "").trim().length < 15
+      );
+
+      const quizAns = state.activityAnswers["u2_c3_quiz"] || {};
+      const quizFailed = task.requireDebugQuiz && !(
+        quizAns.q1 === "runtime" &&
+        quizAns.q2 === "syntax" &&
+        quizAns.q3 === "logic"
+      );
+
+      const allTestsPassed = !firstFailure;
+
+      if (allTestsPassed && !missingRequiredBlock && missingTypes.length === 0 && !missingComments && !missingDocs && !quizFailed) {
+        checkMsgEl.textContent = casesToRun.length > 1
+          ? `Pass. All ${casesToRun.length} structured test cases matched.`
+          : "Pass. Output matches expected result.";
+        checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
+        checkDetailsEl.classList.add("hidden");
+        markTaskComplete(task);
+      } else {
+        if (firstFailure) {
+          checkMsgEl.textContent = `${firstFailure.classification} (${firstFailure.label}): ${firstFailure.classification === "Logic Error" ? "Output does not match expected result." : firstFailure.actual}`;
+          checkMsgEl.className = firstFailure.classification === "Logic Error"
+            ? "text-sm font-semibold text-amber-700 dark:text-amber-400"
+            : "text-sm font-semibold text-rose-700 dark:text-rose-400";
+          checkDetailsEl.classList.remove("hidden");
+          checkDetailsEl.innerHTML = `
+            <div><span class="font-semibold">Classification:</span> ${escapeHtml(firstFailure.classification)}</div>
+            <div><span class="font-semibold">Expected:</span> ${escapeHtml(firstFailure.expected)}</div>
+            <div><span class="font-semibold">Actual:</span> ${escapeHtml(firstFailure.actual)}</div>
+          `;
+        } else if (missingRequiredBlock) {
+          checkMsgEl.textContent = "Try again. Use the required programming blocks for this task.";
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        } else if (missingTypes.length > 0) {
+          checkMsgEl.textContent = `Include explicit declarations for all required types: ${missingTypes.join(", ")}.`;
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        } else if (missingComments) {
+          checkMsgEl.textContent = `Add at least ${task.requireMinComments} '# comment' blocks (Documentation category) explaining your logic.`;
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        } else if (missingDocs) {
+          checkMsgEl.textContent = "Complete both the External Program Summary and User Guide (15+ chars each) in the Docs & Debug tab.";
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        } else if (quizFailed) {
+          checkMsgEl.textContent = "Classify all 3 error scenarios correctly in the Docs & Debug tab.";
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        }
+      }
+    }
+
+    /* ==========================================================================
+       UI RENDERING (CURRICULUM SIDEBAR & PROGRESS)
+       ========================================================================== */
+    function renderCurriculumNav() {
+      const nav = document.getElementById("curriculumNav");
+      nav.innerHTML = "";
+
+      CURRICULUM.forEach(unitObj => {
+        const section = document.createElement("div");
+        section.className = "space-y-1.5";
+
+        const heading = document.createElement("h3");
+        heading.className = "text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2";
+        heading.textContent = unitObj.unit;
+        section.appendChild(heading);
+
+        const list = document.createElement("div");
+        list.className = "space-y-1";
+
+        unitObj.tasks.forEach(task => {
+          const isCurrent = task.id === state.currentTaskId;
+          const isDone = state.completed.includes(task.id);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between gap-2 transition ${isCurrent
+            ? "bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 font-semibold border border-blue-200 dark:border-blue-800"
+            : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-transparent"
+            }`;
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "truncate";
+          titleSpan.textContent = task.title;
+
+          const badgeSpan = document.createElement("span");
+          badgeSpan.className = isDone
+            ? "shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
+            : "shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400";
+          badgeSpan.textContent = isDone ? "Done" : "Open";
+
+          btn.appendChild(titleSpan);
+          btn.appendChild(badgeSpan);
+          btn.addEventListener("click", () => loadTask(task.id));
+          list.appendChild(btn);
+        });
+
+        section.appendChild(list);
+        nav.appendChild(section);
+      });
+    }
+
+    function updateProgressUI() {
+      const count = state.completed.length;
+      const total = ALL_TASKS.length;
+      const pill = document.getElementById("progressPill");
+      pill.textContent = `${count} of ${total} complete`;
+      if (count === total) {
+        pill.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+      } else {
+        pill.className = "px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
+      }
+    }
+
+    /* ==========================================================================
+       SAVE / LOAD MODAL (JSON FILE + QR CODE + TRANSFER URL)
+       ========================================================================== */
+    function buildTransferPayload() {
+      // Compact payload with email and completed IDs so QR code remains easy to scan
+      return {
+        email: state.email,
+        completed: state.completed,
+        completionDate: state.completionDate
+      };
+    }
+
+    function buildTransferUrl() {
+      const compactJson = JSON.stringify(buildTransferPayload());
+      const encoded = btoa(unescape(encodeURIComponent(compactJson)));
+      const baseUrl = window.location.href.split("#")[0];
+      return `${baseUrl}#state=${encoded}`;
+    }
+
+    function openTransferModal() {
+      const modal = document.getElementById("transferModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("transferNotice").classList.add("hidden");
+
+      const transferUrl = buildTransferUrl();
+      try {
+        new QRious({
+          element: document.getElementById("transferQrCanvas"),
+          value: transferUrl,
+          size: 160,
+          level: "L"
+        });
+      } catch (err) {
+        console.warn("QR generation fallback.");
+      }
+    }
+
+    function downloadProgressJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "progress.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function handleUploadProgressJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && Array.isArray(imported.completed)) {
+            state.email = imported.email || state.email;
+            state.completed = imported.completed;
+            state.workspaces = imported.workspaces || state.workspaces;
+            state.docs = imported.docs || state.docs;
+            state.activityAnswers = imported.activityAnswers || state.activityAnswers;
+            state.testLogs = imported.testLogs || state.testLogs;
+            state.completionDate = imported.completionDate || state.completionDate;
+            document.getElementById("studentEmail").value = state.email;
+            saveState();
+            loadTask(state.currentTaskId);
+            const notice = document.getElementById("transferNotice");
+            notice.textContent = "Progress restored from file.";
+            notice.classList.remove("hidden");
+          }
+        } catch (err) {
+          const notice = document.getElementById("transferNotice");
+          notice.textContent = "Invalid save file.";
+          notice.classList.remove("hidden");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    /* ==========================================================================
+       VERIFIABLE COMPLETION BADGE (HTML5 CANVAS -> PNG)
+       ========================================================================== */
+    function renderBadgeCanvas() {
+      const canvas = document.getElementById("badgeCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const isComplete = state.completed.length === ALL_TASKS.length;
+      const emailDisplay = state.email.trim() || "Email required";
+      const dateDisplay = state.completionDate || new Date().toISOString().slice(0, 10);
+      const verifyCode = computeVerificationCode(emailDisplay, state.completed, dateDisplay);
+
+      // Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      // Outer border
+      ctx.strokeStyle = isComplete ? "#1d4ed8" : "#94a3b8";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(16, 16, w - 32, h - 32);
+
+      // Inner accent border
+      ctx.strokeStyle = isComplete ? "#93c5fd" : "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(28, 28, w - 56, h - 56);
+
+      // Left Emblem Circle
+      ctx.fillStyle = isComplete ? "#eff6ff" : "#f1f5f9";
+      ctx.beginPath();
+      ctx.arc(135, 195, 72, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isComplete ? "#2563eb" : "#94a3b8";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = isComplete ? "#1e3a8a" : "#475569";
+      ctx.font = "bold 24px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("CSE1110", 135, 190);
+      ctx.font = "600 13px Inter, sans-serif";
+      ctx.fillText("VERIFIED", 135, 214);
+
+      // Main Text Block
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#2563eb";
+      ctx.font = "bold 14px Inter, sans-serif";
+      ctx.fillText("ALBERTA CTS COMPUTING SCIENCE", 240, 82);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 32px Inter, sans-serif";
+      ctx.fillText("Structured Programming 1", 240, 124);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "500 16px Inter, sans-serif";
+      ctx.fillText("Certificate of Completion", 240, 154);
+
+      // Student Details
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText("STUDENT EMAIL", 240, 200);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 18px Inter, sans-serif";
+      ctx.fillText(emailDisplay, 240, 224);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText("COMPLETION", 240, 266);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "600 16px Inter, sans-serif";
+      ctx.fillText(`${state.completed.length} of ${ALL_TASKS.length} Tasks on ${dateDisplay}`, 240, 288);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText("VERIFICATION CODE", 240, 330);
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "bold 18px JetBrains Mono, monospace";
+      ctx.fillText(verifyCode, 240, 354);
+
+      // Generate QR code on offscreen canvas and stamp onto bottom right
+      const qrCanvas = document.createElement("canvas");
+      const verifyPayload = `SP1|${emailDisplay}|${dateDisplay}|${verifyCode}`;
+      new QRious({
+        element: qrCanvas,
+        value: verifyPayload,
+        size: 112,
+        level: "M"
+      });
+      ctx.drawImage(qrCanvas, w - 165, h - 165, 112, 112);
+
+      // Watermark if locked
+      if (!isComplete || !state.email.trim()) {
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(-0.22);
+        ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
+        ctx.font = "bold 54px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("PREVIEW ONLY", 0, 18);
+        ctx.restore();
+      }
+
+      document.getElementById("badgeVerifySummary").textContent = `Code: ${verifyCode}`;
+      const downloadBtn = document.getElementById("downloadBadgeBtn");
+      const lockAlert = document.getElementById("badgeLockAlert");
+      lockAlert.textContent = `Complete all ${ALL_TASKS.length} tasks and enter your email to unlock your official badge. Preview shown below.`;
+      if (isComplete && state.email.trim()) {
+        downloadBtn.disabled = false;
+        lockAlert.classList.add("hidden");
+      } else {
+        downloadBtn.disabled = true;
+        lockAlert.classList.remove("hidden");
+      }
+    }
+
+    function openBadgeModal() {
+      const modal = document.getElementById("badgeModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      renderBadgeCanvas();
+    }
+
+    function downloadBadgePng() {
+      const canvas = document.getElementById("badgeCanvas");
+      const link = document.createElement("a");
+      link.download = "completion_badge.png";
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS & STARTUP
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyTheme();
+      updateLangButtons();
+
+      const emailInput = document.getElementById("studentEmail");
+      emailInput.value = state.email || "";
+      emailInput.addEventListener("input", (e) => {
+        state.email = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.darkMode = !state.darkMode;
+        applyTheme();
+        saveState();
+      });
+
+      initBlockly();
+      renderCurriculumNav();
+      updateProgressUI();
+      loadTask(state.currentTaskId);
+
+      // Workspace Actions & Tabs
+      document.getElementById("tabDesignBtn").addEventListener("click", () => setCenterTab("design"));
+      document.getElementById("tabBlocksBtn").addEventListener("click", () => setCenterTab("blocks"));
+      document.getElementById("tabDocsBtn").addEventListener("click", () => {
+        const task = ALL_TASKS.find(t => t.id === state.currentTaskId) || ALL_TASKS[0];
+        renderDocsDebugPanel(task);
+        setCenterTab("docs");
+      });
+
+      document.getElementById("runCodeBtn").addEventListener("click", runAndVerify);
+      document.getElementById("resetBlocksBtn").addEventListener("click", () => {
+        const task = ALL_TASKS.find(t => t.id === state.currentTaskId);
+        if (task && task.mode === "interactive") {
+          delete state.activityAnswers[task.id];
+          delete state.testLogs[task.id];
+        } else {
+          delete state.workspaces[state.currentTaskId];
+        }
+        saveState();
+        loadTask(state.currentTaskId);
+      });
+      document.getElementById("clearConsoleBtn").addEventListener("click", () => {
+        document.getElementById("consoleOutput").innerHTML = "";
+      });
+
+      // Language Toggle
+      const pyBtn = document.getElementById("langPythonBtn");
+      const jsBtn = document.getElementById("langJsBtn");
+      pyBtn.addEventListener("click", () => {
+        state.codeLang = "python";
+        updateLangButtons();
+        saveState();
+        updateGeneratedCode();
+      });
+      jsBtn.addEventListener("click", () => {
+        state.codeLang = "javascript";
+        updateLangButtons();
+        saveState();
+        updateGeneratedCode();
+      });
+
+      // Transfer Modal
+      document.getElementById("openTransferBtn").addEventListener("click", openTransferModal);
+      document.getElementById("closeTransferBtn").addEventListener("click", () => {
+        document.getElementById("transferModal").classList.add("hidden");
+        document.getElementById("transferModal").classList.remove("flex");
+      });
+      document.getElementById("downloadSaveBtn").addEventListener("click", downloadProgressJson);
+      document.getElementById("uploadSaveInput").addEventListener("change", handleUploadProgressJson);
+      document.getElementById("copyLinkBtn").addEventListener("click", () => {
+        const url = buildTransferUrl();
+        const tempInput = document.createElement("input");
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        const notice = document.getElementById("transferNotice");
+        notice.textContent = "Transfer link copied.";
+        notice.classList.remove("hidden");
+      });
+
+      // Badge Modal
+      document.getElementById("openBadgeBtn").addEventListener("click", openBadgeModal);
+      document.getElementById("closeBadgeBtn").addEventListener("click", () => {
+        document.getElementById("badgeModal").classList.add("hidden");
+        document.getElementById("badgeModal").classList.remove("flex");
+      });
+      document.getElementById("downloadBadgeBtn").addEventListener("click", downloadBadgePng);
+
+      // Setup Modal
+      document.getElementById("openSetupBtn")?.addEventListener("click", () => {
+        document.getElementById("setupModal")?.classList.remove("hidden");
+        document.getElementById("setupModal")?.classList.add("flex");
+      });
+      document.getElementById("closeSetupBtn")?.addEventListener("click", () => {
+        document.getElementById("setupModal")?.classList.add("hidden");
+        document.getElementById("setupModal")?.classList.remove("flex");
+      });
+    });
+  </script>
+</body>
+
+</html>
