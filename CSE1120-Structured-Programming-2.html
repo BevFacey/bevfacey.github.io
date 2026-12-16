@@ -245,7 +245,7 @@
           <span id="taskStatusBadge"
             class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Open</span>
         </div>
-        <h2 id="taskTitle" class="text-base font-bold text-slate-900 dark:text-slate-100">Lesson 1: Boolean Conditions
+        <h2 id="taskTitle" class="text-base font-bold text-slate-900 dark:text-slate-100">Lesson 1: Selection with If and Else
         </h2>
         <p id="taskDescription" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
           Use Boolean conditions and selection to determine which output is appropriate.
@@ -466,20 +466,7 @@
           {
             id: "u2_l1",
             type: "Lesson",
-            title: "Lesson 1: Typed Data and Boolean Decisions",
-            description: "Declare an integer score, real attendance, character grade, string learner name, Boolean eligibility, and constant PASS_MARK. Decide eligibility with relational and AND blocks, then concatenate a formatted result. Explore true/false, ==, !=, <, <=, >, >=, AND, OR, and NOT; compare concatenation with language interpolation where appropriate.",
-            purpose: "Use suitable primitive types, variables, constants, relational and Boolean operators, selection, and formatted output in one IPO sequence.",
-            ipo: { input: ["Literals for learner name, score, attendance, and grade"], process: ["eligible = score >= PASS_MARK AND attendance >= 75", "Select the output label", "Concatenate learner name, status, and grade"], output: ["Ari: Eligible (A)"] },
-            pseudocode: ["CONST PASS_MARK : Integer = 50", "VAR learnerName : String = 'Ari'", "VAR score : Integer = 72", "VAR attendance : Real = 88.5", "VAR grade : Character = 'A'", "VAR eligible : Boolean = (score >= PASS_MARK) AND (attendance >= 75)", "IF eligible THEN OUTPUT learnerName + ': Eligible (' + grade + ')'"],
-            flowchart: [{ type: "start", text: "Start" }, { type: "process", text: "Declare typed data and PASS_MARK" }, { type: "decision", text: "score >= PASS_MARK AND attendance >= 75?" }, { type: "process", text: "Join name, status, and grade" }, { type: "io", text: "Print formatted result" }, { type: "end", text: "End" }],
-            expectedOutput: ["Ari: Eligible (A)"],
-            requireBlocks: ["declare_constant", "get_constant", "declare_typed_var", "logic_compare", "logic_operation", "controls_if", "text_join", "text_print"],
-            requireTypes: ["int", "float", "char", "str", "bool"]
-          },
-          {
-            id: "u2_l2",
-            type: "Lesson",
-            title: "Lesson 2: Selection with If and Else",
+            title: "Lesson 1: Selection with If and Else",
             description: "Set score to 64. Use an if/else decision with the inclusive threshold score >= 50 to print Pass or Try again.",
             purpose: "Choose exactly one processing path based on a relational condition.",
             ipo: { input: ["score = 64"], process: ["Test whether score >= 50"], output: ["Pass"] },
@@ -488,6 +475,19 @@
             expectedOutput: ["Pass"],
             requireBlocks: ["controls_if", "logic_compare", "text_print"],
             starterXml: `<xml xmlns="https://developers.google.com/blockly/xml"><variables><variable>score</variable></variables><block type="variables_set" x="30" y="30"><field name="VAR">score</field><value name="VALUE"><shadow type="math_number"><field name="NUM">64</field></shadow></value></block></xml>`
+          },
+          {
+            id: "u2_l2",
+            type: "Lesson",
+            title: "Lesson 2: Typed Data and Boolean Decisions",
+            description: "Declare an integer score, real attendance, character grade, string learner name, Boolean eligibility, and constant PASS_MARK. Decide eligibility with relational and AND blocks, then concatenate a formatted result. Explore true/false, ==, !=, <, <=, >, >=, AND, OR, and NOT; compare concatenation with language interpolation where appropriate.",
+            purpose: "Use suitable primitive types, variables, constants, relational and Boolean operators, selection, and formatted output in one IPO sequence.",
+            ipo: { input: ["Literals for learner name, score, attendance, and grade"], process: ["eligible = score >= PASS_MARK AND attendance >= 75", "Select the output label", "Concatenate learner name, status, and grade"], output: ["Ari: Eligible (A)"] },
+            pseudocode: ["CONST PASS_MARK : Integer = 50", "VAR learnerName : String = 'Ari'", "VAR score : Integer = 72", "VAR attendance : Real = 88.5", "VAR grade : Character = 'A'", "VAR eligible : Boolean = (score >= PASS_MARK) AND (attendance >= 75)", "IF eligible THEN OUTPUT learnerName + ': Eligible (' + grade + ')'"],
+            flowchart: [{ type: "start", text: "Start" }, { type: "process", text: "Declare typed data and PASS_MARK" }, { type: "decision", text: "score >= PASS_MARK AND attendance >= 75?" }, { type: "process", text: "Join name, status, and grade" }, { type: "io", text: "Print formatted result" }, { type: "end", text: "End" }],
+            expectedOutput: ["Ari: Eligible (A)"],
+            requireBlocks: ["declare_constant", "get_constant", "declare_typed_var", "logic_compare", "logic_operation", "controls_if", "text_join", "text_print"],
+            requireTypes: ["int", "float", "char", "str", "bool"]
           },
           {
             id: "u2_c1",
