@@ -222,6 +222,16 @@
     <!-- Left Sidebar: Curriculum Units & Tasks -->
     <aside
       class="lg:col-span-3 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 lg:min-h-0 overflow-y-auto flex flex-col gap-5">
+      <div class="rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/30 p-3 space-y-2 text-xs">
+        <h2 class="font-bold text-blue-900 dark:text-blue-200">CSE1110: Course Information</h2>
+        <dl class="space-y-1 text-slate-700 dark:text-slate-300">
+          <div><dt class="inline font-semibold">Level:</dt> <dd class="inline">Introductory</dd></div>
+          <div><dt class="inline font-semibold">Prerequisite:</dt> <dd class="inline">None</dd></div>
+          <div><dt class="inline font-semibold">Supporting course:</dt> <dd class="inline">CSE1010: Computer Science 1</dd></div>
+        </dl>
+        <p class="text-slate-600 dark:text-slate-400"><strong>Description:</strong> Students are introduced to a general programming environment in which they write simple structured algorithms and programs that input, process and output data, use some of the more basic operators and data types, and follow a sequential flow of control.</p>
+        <p class="text-slate-600 dark:text-slate-400"><strong>Parameters:</strong> Access to appropriate computer equipment, structured programming software, the Internet, and support materials.</p>
+      </div>
       <div id="curriculumNav" class="space-y-5"></div>
     </aside>
 
@@ -272,7 +282,7 @@
           </div>
         </div>
 
-        <!-- Custom Test Input Bar (for prompt-based tasks) -->
+        <!-- Optional test input bar for tasks that accept learner-supplied values -->
         <div id="customInputBar" class="hidden pt-1 flex items-center gap-2">
           <label for="customTestInputs" class="text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">Test
             Inputs:</label>
@@ -436,12 +446,13 @@
   <script>
     /* ==========================================================================
        GOOGLE FORMS LOGGING CONFIGURATION (PLACEHOLDERS)
-       Create a Google Form with four Short Answer fields: Email, Task, Status, and Verification Code.
+       Create a Google Form with five Short Answer fields: Email, Course, Task, Status, and Verification Code.
        Open the live form, inspect the page source, and copy the form action URL ending in formResponse.
        Replace these constants with your Google Form action URL and entry IDs.
        ========================================================================== */
     const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/YOUR_FORM_ID_PLACEHOLDER/formResponse";
     const ENTRY_EMAIL = "entry.100000001";
+    const ENTRY_COURSE = "entry.100000005";
     const ENTRY_TASK = "entry.100000002";
     const ENTRY_STATUS = "entry.100000003";
     const ENTRY_CODE_HASH = "entry.100000004";
@@ -618,6 +629,74 @@
             </xml>`
           },
           {
+            id: "u1_c3",
+            type: "Challenge",
+            title: "Challenge 3: Input and Text Composition",
+            description: "Ask for a person's name, then print the greeting twice: first by concatenating text with text_join, then by interpolating the name. Compare the generated Python f-string and JavaScript template literal.",
+            purpose: "Collect text input and compose formatted output using both concatenation and interpolation.",
+            ipo: {
+              input: ["A name entered by the user"],
+              process: ["Concatenate 'Hello, ', the name, and '!'", "Interpolate the name into a greeting template"],
+              output: ["Two equivalent personalized greetings"]
+            },
+            pseudocode: [
+              "INPUT name",
+              "SET greeting = 'Hello, ' + name + '!'",
+              "OUTPUT greeting",
+              "Concatenation joins string pieces with +",
+              "Python interpolation: f'Hello, {name}!'",
+              "JavaScript interpolation: `Hello, ${name}!`"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "io", text: "Input name" },
+              { type: "process", text: "Join greeting text and name" },
+              { type: "io", text: "Output personalized greeting" },
+              { type: "end", text: "End" }
+            ],
+            testCases: [
+              { label: "Name 1", inputs: ["Maya"], expectedOutput: ["Hello, Maya!", "Hello, Maya!"] },
+              { label: "Name 2", inputs: ["Li"], expectedOutput: ["Hello, Li!", "Hello, Li!"] }
+            ],
+            requireBlocks: ["text_prompt_ext", "text_join", "text_interpolate_greeting", "text_print"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables>
+                <variable>name</variable>
+              </variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">name</field>
+                <value name="VALUE">
+                  <block type="text_prompt_ext">
+                    <mutation type="TEXT"></mutation>
+                    <field name="TYPE">TEXT</field>
+                    <value name="TEXT"><shadow type="text"><field name="TEXT">Enter your name</field></shadow></value>
+                  </block>
+                </value>
+                <next>
+                  <block type="text_print">
+                    <value name="TEXT">
+                      <block type="text_join">
+                        <mutation items="3"></mutation>
+                        <value name="ADD0"><shadow type="text"><field name="TEXT">Hello, </field></shadow></value>
+                        <value name="ADD1"><block type="variables_get"><field name="VAR">name</field></block></value>
+                        <value name="ADD2"><shadow type="text"><field name="TEXT">!</field></shadow></value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="text_print">
+                        <value name="TEXT">
+                          <block type="text_interpolate_greeting">
+                            <value name="VALUE"><block type="variables_get"><field name="VAR">name</field></block></value>
+                          </block>
+                        </value>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </xml>`
+          },
+          {
             id: "u1_l3",
             type: "Lesson",
             title: "Lesson 3: Internal & External Docs",
@@ -723,31 +802,143 @@
             mode: "interactive",
             activityType: "algo_design",
             title: "Lesson 5: Algorithm Analysis & Design",
-            description: "Analyze an existing algorithm in plain language, trace its output before coding, and plan a structured Input/Processing/Output (IPO) chart, pseudocode, and flowchart.",
-            purpose: "Explain what an existing algorithm accomplishes before translating it into code, and plan inputs, processing rules, and outputs cleanly.",
+            description: "Analyze a sequential algorithm in plain language, trace its output before coding, and identify its Input/Processing/Output (IPO) components.",
+            purpose: "Explain what a simple sequential algorithm accomplishes and trace how its input is processed into output.",
             ipo: {
               input: ["price (Real)", "quantity (Integer)"],
-              process: ["subtotal = price * quantity", "If subtotal >= 50, subtract $5 discount; otherwise keep subtotal"],
-              output: ["finalTotal (Real)"]
+              process: ["total = price * quantity"],
+              output: ["total (Real)"]
             },
             pseudocode: [
               "INPUT price, quantity",
-              "SET subtotal = price * quantity",
-              "IF subtotal >= 50 THEN",
-              "  SET finalTotal = subtotal - 5",
-              "ELSE",
-              "  SET finalTotal = subtotal",
-              "OUTPUT finalTotal"
+              "SET total = price * quantity",
+              "OUTPUT total"
             ],
             flowchart: [
               { type: "start", text: "Start" },
               { type: "io", text: "Input: price, quantity" },
-              { type: "process", text: "subtotal = price * quantity" },
-              { type: "decision", text: "Is subtotal >= 50?" },
-              { type: "process", text: "Yes: finalTotal = subtotal - 5  |  No: finalTotal = subtotal" },
-              { type: "io", text: "Output: finalTotal" },
+              { type: "process", text: "total = price * quantity" },
+              { type: "io", text: "Output: total" },
               { type: "end", text: "End" }
             ]
+          },
+          {
+            id: "u0_l3",
+            type: "Lesson",
+            mode: "interactive",
+            activityType: "algorithm_foundations",
+            title: "Lesson 6: Algorithms, IPO & Pseudocode",
+            description: "Define an algorithm, analyze two different sequential algorithms, identify their IPO components, and write pseudocode for a small input-processing-output problem.",
+            purpose: "Build algorithm literacy by describing a variety of algorithms, planning IPO steps, and writing a correctly sequenced solution.",
+            ipo: {
+              input: ["hours and rate; length and width; or quantity"],
+              process: ["Analyze each problem, identify its calculation, and sequence the steps"],
+              output: ["A plain-language purpose, IPO plan, and pseudocode"]
+            },
+            pseudocode: [
+              "Algorithm A: INPUT hours, rate; SET pay = hours * rate; OUTPUT pay",
+              "Algorithm B: INPUT length, width; SET perimeter = 2 * (length + width); OUTPUT perimeter",
+              "Write pseudocode for: a $4 item price is already known; input quantity; calculate and output total."
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "io", text: "Input only data not already known" },
+              { type: "process", text: "Process after required input is available" },
+              { type: "io", text: "Output the processed result" },
+              { type: "end", text: "End" }
+            ]
+          },
+          {
+            id: "u0_l4",
+            type: "Lesson",
+            mode: "interactive",
+            activityType: "ide_compare",
+            title: "Lesson 7: IDEs and Separate Programming Tools",
+            description: "Compare an integrated development environment (IDE) with a programmer's separately assembled editor, compiler, terminal, and debugger. Match each workflow to its characteristics.",
+            purpose: "Describe how common programming tools work together and compare an integrated environment with a collection of separate applications.",
+            ipo: {
+              input: ["Two programming workflows"],
+              process: ["Compare integration, tool selection, and setup"],
+              output: ["Identify each workflow and a practical difference"]
+            },
+            pseudocode: [
+              "IDE: editor + translator + run controls + debugger in one integrated application",
+              "Separate tools: independently selected editor, compiler/interpreter, terminal, and debugger",
+              "Both workflows can edit, translate, execute, and debug a program."
+            ],
+            flowchart: [
+              { type: "start", text: "Choose a programming workflow" },
+              { type: "process", text: "Compare an integrated application with separate tools" },
+              { type: "end", text: "Explain the difference" }
+            ]
+          }
+        ]
+      },
+      {
+        unit: "Unit 3: Testing, Debugging & Revision",
+        tasks: [
+          {
+            id: "u2_c1",
+            type: "Challenge",
+            title: "Challenge 4: Test, Debug, and Revise",
+            description: "The starter should calculate a $3 service fee plus $2 per item. Run all three test cases: quantity 2 happens to match, while 0 and 4 expose a logic error. Revise the arithmetic and rerun the tests.",
+            purpose: "Choose useful test data, compare actual output with expected results, identify a logic error, and revise the algorithm.",
+            ipo: {
+              input: ["Quantity values 0 and 4"],
+              process: ["total = 3 + (2 * quantity)"],
+              output: ["3 for quantity 0; 11 for quantity 4"]
+            },
+            pseudocode: [
+              "INPUT quantity",
+              "SET total = 3 + (2 * quantity)",
+              "OUTPUT total",
+              "Test both a boundary value (0) and a regular value (4)"
+            ],
+            flowchart: [
+              { type: "start", text: "Start" },
+              { type: "io", text: "Input quantity" },
+              { type: "process", text: "Calculate 3 + (2 * quantity)" },
+              { type: "io", text: "Output total and compare with expected result" },
+              { type: "end", text: "Revise and retest" }
+            ],
+            testCases: [
+              { label: "Boundary: no items", inputs: ["0"], expectedOutput: ["3"] },
+              { label: "Passing sample: two items", inputs: ["2"], expectedOutput: ["7"] },
+              { label: "Regular: four items", inputs: ["4"], expectedOutput: ["11"] }
+            ],
+            requireBlocks: ["text_prompt_ext", "math_arithmetic", "text_print"],
+            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
+              <variables>
+                <variable>quantity</variable>
+              </variables>
+              <block type="variables_set" x="30" y="30">
+                <field name="VAR">quantity</field>
+                <value name="VALUE">
+                  <block type="text_prompt_ext">
+                    <mutation type="NUMBER"></mutation>
+                    <field name="TYPE">NUMBER</field>
+                    <value name="TEXT"><shadow type="text"><field name="TEXT">Enter quantity</field></shadow></value>
+                  </block>
+                </value>
+                <next>
+                  <block type="text_print">
+                    <value name="TEXT">
+                      <block type="math_arithmetic">
+                        <field name="OP">ADD</field>
+                        <value name="A"><shadow type="math_number"><field name="NUM">3</field></shadow></value>
+                        <value name="B">
+                          <block type="math_arithmetic">
+                            <field name="OP">ADD</field>
+                            <value name="A"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+                            <value name="B"><block type="variables_get"><field name="VAR">quantity</field></block></value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </xml>`
           }
         ]
       },
@@ -766,6 +957,9 @@
           </block>
           <block type="text"><field name="TEXT"></field></block>
           <block type="text_join"></block>
+          <block type="text_interpolate_greeting">
+            <value name="VALUE"><shadow type="text"><field name="TEXT">Ada</field></shadow></value>
+          </block>
           <block type="text_prompt_ext">
             <mutation type="NUMBER"></mutation>
             <field name="TYPE">NUMBER</field>
@@ -963,6 +1157,7 @@
         const emailVal = state.email.trim() || "anonymous";
         const codeHash = computeVerificationCode(emailVal, state.completed, state.completionDate || new Date().toISOString().slice(0, 10));
         formData.append(ENTRY_EMAIL, emailVal);
+        formData.append(ENTRY_COURSE, "Structured Programming 1");
         formData.append(ENTRY_TASK, taskTitle);
         formData.append(ENTRY_STATUS, statusLabel);
         formData.append(ENTRY_CODE_HASH, codeHash);
@@ -1037,6 +1232,25 @@
       javascript.javascriptGenerator.forBlock["code_comment"] = function (block) {
         const text = (block.getFieldValue("TEXT") || "").replace(/\n/g, " ");
         return `// ${text}\n`;
+      };
+
+      Blockly.Blocks["text_interpolate_greeting"] = {
+        init: function () {
+          this.appendValueInput("VALUE").appendField("interpolated greeting for");
+          this.setOutput(true, null);
+          this.setColour("#16a34a");
+          this.setTooltip("Build a greeting using the selected language's interpolation syntax.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["text_interpolate_greeting"] = function (block) {
+        const value = python.pythonGenerator.valueToCode(block, "VALUE", pyOrderNone) || "''";
+        return [`f"Hello, {${value}}!"`, pyOrderAtomic];
+      };
+
+      javascript.javascriptGenerator.forBlock["text_interpolate_greeting"] = function (block) {
+        const value = javascript.javascriptGenerator.valueToCode(block, "VALUE", jsOrderNone) || "''";
+        return ["`Hello, ${" + value + "}!`", jsOrderAtomic];
       };
 
       Blockly.Blocks["declare_constant"] = {
@@ -1423,17 +1637,122 @@
             </div>
           </div>
         `;
+      } else if (task.activityType === "algorithm_foundations") {
+        const options = (key, values, placeholder) => `
+          <select data-act-key="${key}"
+            class="act-input w-full px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+            <option value="">${placeholder}</option>
+            ${values.map(([value, label]) => `<option value="${value}" ${saved[key] === value ? "selected" : ""}>${label}</option>`).join("")}
+          </select>
+        `;
+        panel.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Analyze More Than One Algorithm</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">An algorithm is a finite, ordered set of clear steps for solving a problem. Both examples below use sequential IPO steps.</p>
+            <pre class="text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-slate-800 dark:text-slate-200 leading-relaxed">Algorithm A
+INPUT hours, rate
+SET pay = hours * rate
+OUTPUT pay
+
+Algorithm B
+INPUT length, width
+SET perimeter = 2 * (length + width)
+OUTPUT perimeter</pre>
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">What best describes an algorithm?</span>
+              ${options("definition", [
+                ["ordered_steps", "A finite, ordered set of clear steps for solving a problem"],
+                ["computer_only", "Any instruction that must be written in a specific programming language"],
+                ["random_steps", "A collection of steps that can be performed in any order"]
+              ], "-- Select a definition --")}
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block text-xs space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Algorithm A performs what task?</span>
+                ${options("purposeA", [
+                  ["gross_pay", "Calculates gross pay from hours and rate"],
+                  ["perimeter", "Calculates a rectangle's perimeter"],
+                  ["greeting", "Prints a greeting without using input"]
+                ], "-- Select the purpose --")}
+              </label>
+              <label class="block text-xs space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Algorithm B performs what task?</span>
+                ${options("purposeB", [
+                  ["area", "Calculates a rectangle's area"],
+                  ["perimeter", "Calculates a rectangle's perimeter"],
+                  ["gross_pay", "Calculates gross pay from hours and rate"]
+                ], "-- Select the purpose --")}
+              </label>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Decompose a Problem into IPO</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">A product costs $4. The price is already known; the program must ask the user for a quantity, calculate the total, and display it.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Data already available</span>
+                ${options("knownData", [["unit_price", "The $4 unit price"], ["quantity", "The user-entered quantity"]], "-- Select known data --")}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Data to input</span>
+                ${options("inputData", [["quantity", "The quantity"], ["total", "The calculated total"]], "-- Select input data --")}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Processing</span>
+                ${options("processing", [["multiply", "Multiply $4 by quantity"], ["add", "Add $4 to quantity"]], "-- Select processing --")}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Output</span>
+                ${options("outputData", [["total", "Display the calculated total"], ["quantity", "Display only the input quantity"]], "-- Select output --")}
+              </label>
+            </div>
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">Write the algorithm in pseudocode, one step per line, in the correct IPO order.</span>
+              <textarea data-act-key="pseudocode" rows="4" placeholder="INPUT quantity&#10;SET total = 4 * quantity&#10;OUTPUT total"
+                class="act-input w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100">${escapeHtml(saved.pseudocode || "")}</textarea>
+            </label>
+          </div>
+        `;
+      } else if (task.activityType === "ide_compare") {
+        const choices = (key, values) => `
+          <select data-act-key="${key}"
+            class="act-input w-full px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+            <option value="">-- Select --</option>
+            ${values.map(([value, label]) => `<option value="${value}" ${saved[key] === value ? "selected" : ""}>${label}</option>`).join("")}
+          </select>
+        `;
+        panel.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Compare the Two Approaches</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900">
+                <strong>Integrated development environment (IDE)</strong>
+                <p class="mt-1 text-slate-600 dark:text-slate-300">Combines common tools such as an editor, translator, run controls, and debugger in one coordinated application.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+                <strong>Separately assembled tools</strong>
+                <p class="mt-1 text-slate-600 dark:text-slate-300">Uses independently selected applications, such as a text editor, command-line compiler, terminal, and debugger.</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">A single application provides editing, running, and debugging controls. Which approach?</span>
+                ${choices("integratedWorkflow", [["ide", "IDE"], ["separate", "Separately assembled tools"]])}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">A programmer selects a text editor, runs a compiler in a terminal, and opens a separate debugger. Which approach?</span>
+                ${choices("separateWorkflow", [["ide", "IDE"], ["separate", "Separately assembled tools"]])}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Which is a typical benefit of an IDE?</span>
+                ${choices("ideBenefit", [["integrated", "Tools are integrated in a coordinated workflow"], ["manual", "Every tool must be configured and launched separately"]])}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Which can be an advantage of separate tools?</span>
+                ${choices("separateBenefit", [["choice", "Choose tools independently for a preferred workflow"], ["automatic", "All tools are always configured automatically"]])}
+              </label>
+            </div>
+          </div>
+        `;
       } else if (task.activityType === "algo_design") {
         panel.innerHTML = `
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Analyze This Algorithm Before Coding</h3>
             <pre class="text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-slate-800 dark:text-slate-200 leading-relaxed">INPUT price, quantity
-SET subtotal = price * quantity
-IF subtotal >= 50 THEN
-  SET finalTotal = subtotal - 5
-ELSE
-  SET finalTotal = subtotal
-OUTPUT finalTotal</pre>
+SET total = price * quantity
+OUTPUT total</pre>
           </div>
 
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
@@ -1442,10 +1761,10 @@ OUTPUT finalTotal</pre>
               <span class="font-semibold text-slate-700 dark:text-slate-200">What task does this algorithm perform?</span>
               <select data-act-key="purpose"
                 class="act-input w-full px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
-                <option value="">-- Choose best plain-language description --</option>
+                <option value="">-- Choose the best description --</option>
+                <option value="total" ${saved.purpose === "total" ? "selected" : ""}>Calculates the total cost from a unit price and quantity</option>
                 <option value="avg" ${saved.purpose === "avg" ? "selected" : ""}>Calculates the average price across multiple items</option>
-                <option value="discount" ${saved.purpose === "discount" ? "selected" : ""}>Calculates a purchase subtotal and applies a $5 discount when subtotal is $50 or more</option>
-                <option value="tax" ${saved.purpose === "discount" ? "" : (saved.purpose === "tax" ? "selected" : "")}>Adds a $5 tax to every purchase regardless of price</option>
+                <option value="tax" ${saved.purpose === "tax" ? "selected" : ""}>Adds a fixed tax without using the quantity</option>
               </select>
             </label>
 
@@ -1472,7 +1791,7 @@ OUTPUT finalTotal</pre>
                   class="act-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
                   <option value="">-- Select --</option>
                   <option value="pq" ${saved.ipoIn === "pq" ? "selected" : ""}>price, quantity</option>
-                  <option value="ft" ${saved.ipoIn === "ft" ? "selected" : ""}>finalTotal</option>
+                  <option value="ft" ${saved.ipoIn === "ft" ? "selected" : ""}>total</option>
                 </select>
               </label>
               <label class="block space-y-1">
@@ -1480,8 +1799,8 @@ OUTPUT finalTotal</pre>
                 <select data-act-key="ipoProc"
                   class="act-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
                   <option value="">-- Select --</option>
-                  <option value="mult_disc" ${saved.ipoProc === "mult_disc" ? "selected" : ""}>Multiply price * quantity; subtract 5 if &gt;= 50</option>
-                  <option value="add_only" ${saved.ipoProc === "add_only" ? "selected" : ""}>Add price + quantity only</option>
+                  <option value="multiply" ${saved.ipoProc === "multiply" ? "selected" : ""}>Multiply price * quantity</option>
+                  <option value="add_only" ${saved.ipoProc === "add_only" ? "selected" : ""}>Add price + quantity</option>
                 </select>
               </label>
               <label class="block space-y-1">
@@ -1489,7 +1808,7 @@ OUTPUT finalTotal</pre>
                 <select data-act-key="ipoOut"
                   class="act-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
                   <option value="">-- Select --</option>
-                  <option value="finalTotal" ${saved.ipoOut === "finalTotal" ? "selected" : ""}>finalTotal</option>
+                  <option value="total" ${saved.ipoOut === "total" ? "selected" : ""}>total</option>
                   <option value="price" ${saved.ipoOut === "price" ? "selected" : ""}>price</option>
                 </select>
               </label>
@@ -1575,7 +1894,7 @@ OUTPUT finalTotal</pre>
             </div>
             <div class="p-2 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900">
               <div class="font-bold text-orange-800 dark:text-orange-300">Run-Time Error</div>
-              <div class="text-orange-700 dark:text-orange-200">Crashes during execution (type mismatch, constant reassignment, infinite loop).</div>
+              <div class="text-orange-700 dark:text-orange-200">Crashes during execution (for example, a type mismatch or invalid value).</div>
             </div>
             <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
               <div class="font-bold text-amber-800 dark:text-amber-300">Logic Error</div>
@@ -1636,9 +1955,9 @@ OUTPUT finalTotal</pre>
 
       const customInputBar = document.getElementById("customInputBar");
       const customInputEl = document.getElementById("customTestInputs");
-      if (!isInteractive && task.testCases && task.testCases.length > 0) {
+      if (!isInteractive && task.allowCustomInputs) {
         customInputBar.classList.remove("hidden");
-        customInputEl.value = task.testCases[0].inputs.join(", ");
+        customInputEl.value = "";
       } else {
         customInputBar.classList.add("hidden");
         customInputEl.value = "";
@@ -1781,10 +2100,18 @@ OUTPUT finalTotal</pre>
           sample = state.codeLang === "python"
             ? "# Python uses an Interpreter (line-by-line execution)\n# Source Code Editor -> Interpreter -> Console Output\nprint('Environment ready')"
             : "// Compiled vs Interpreted Build Pipeline\n// Editor -> Compiler -> Linker -> Executable\n// Browser JS runs in an Interpreter/JIT Engine\nconsole.log('Environment ready');";
+        } else if (task.activityType === "algorithm_foundations") {
+          sample = state.codeLang === "python"
+            ? "# Sequential IPO example\nquantity = int(input('Quantity: '))\ntotal = 4 * quantity\nprint(total)"
+            : "// Sequential IPO example\nconst quantity = Number(prompt('Quantity:'));\nconst total = 4 * quantity;\nconsole.log(total);";
+        } else if (task.activityType === "ide_compare") {
+          sample = state.codeLang === "python"
+            ? "# IDE: common development tools are integrated\n# Separate workflow: choose and connect tools independently"
+            : "// IDE: common development tools are integrated\n// Separate workflow: choose and connect tools independently";
         } else if (task.activityType === "algo_design") {
           sample = state.codeLang === "python"
-            ? "# Reference Algorithm (translated from Pseudocode)\nprice = float(input('Price: '))\nquantity = int(input('Qty: '))\nsubtotal = price * quantity\nif subtotal >= 50:\n  final_total = subtotal - 5\nelse:\n  final_total = subtotal\nprint(final_total)"
-            : "// Reference Algorithm (translated from Pseudocode)\nlet price = Number(window.prompt('Price:'));\nlet quantity = parseInt(window.prompt('Qty:'), 10);\nlet subtotal = price * quantity;\nlet finalTotal = subtotal >= 50 ? subtotal - 5 : subtotal;\nwindow.alert(finalTotal);";
+            ? "# Reference Algorithm (translated from Pseudocode)\nprice = float(input('Price: '))\nquantity = int(input('Qty: '))\ntotal = price * quantity\nprint(total)"
+            : "// Reference Algorithm (translated from Pseudocode)\nlet price = Number(window.prompt('Price:'));\nlet quantity = Number(window.prompt('Qty:'));\nlet total = price * quantity;\nwindow.alert(total);";
         }
         document.getElementById("codePreview").innerHTML = highlightCode(sample, state.codeLang);
         return;
@@ -1830,6 +2157,43 @@ OUTPUT finalTotal</pre>
       const statusBadge = document.getElementById("taskStatusBadge");
       statusBadge.textContent = "Done";
       statusBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300";
+    }
+
+    function finishInteractiveChecks(task, checks, successMessage) {
+      const consoleEl = document.getElementById("consoleOutput");
+      const checkMsgEl = document.getElementById("checkMessage");
+      const checkDetailsEl = document.getElementById("checkDetails");
+      const failed = checks.filter(check => !check.ok);
+
+      consoleEl.innerHTML = "";
+      checks.forEach(check => {
+        const line = document.createElement("div");
+        line.className = check.ok ? "text-xs" : "text-xs text-amber-600 dark:text-amber-400";
+        line.textContent = `${check.label}: ${check.ok ? "Correct" : "Needs review"}`;
+        consoleEl.appendChild(line);
+      });
+
+      state.testLogs[task.id] = checks.map(check => ({
+        label: check.label,
+        inputs: "-",
+        expected: check.expected,
+        actual: check.actual,
+        classification: check.ok ? "Pass" : "Logic Error"
+      }));
+      saveState();
+      renderDocsDebugPanel(task);
+
+      if (failed.length === 0) {
+        checkMsgEl.textContent = successMessage;
+        checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
+        checkDetailsEl.classList.add("hidden");
+        markTaskComplete(task);
+      } else {
+        checkMsgEl.textContent = `Try again. Review ${failed.length} item(s).`;
+        checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+        checkDetailsEl.classList.remove("hidden");
+        checkDetailsEl.innerHTML = `<div><span class="font-semibold">Needs review:</span> ${escapeHtml(failed.map(check => check.label).join(", "))}</div>`;
+      }
     }
 
     function verifyInteractiveTask(task) {
@@ -1887,14 +2251,49 @@ OUTPUT finalTotal</pre>
         return;
       }
 
+      if (task.activityType === "algorithm_foundations") {
+        const lines = String(ans.pseudocode || "")
+          .replace(/\r/g, "")
+          .split("\n")
+          .map(line => line.trim())
+          .filter(line => line && !line.startsWith("#"));
+        const pseudocodeOk = lines.length === 3 &&
+          /^INPUT\s+quantity$/i.test(lines[0]) &&
+          /^SET\s+total\s*=\s*(?:4\s*\*\s*quantity|quantity\s*\*\s*4)$/i.test(lines[1]) &&
+          /^OUTPUT\s+total$/i.test(lines[2]);
+        const checks = [
+          { label: "Algorithm definition", ok: ans.definition === "ordered_steps", expected: "A finite, ordered set of clear steps", actual: ans.definition || "Unanswered" },
+          { label: "Algorithm A purpose", ok: ans.purposeA === "gross_pay", expected: "Gross pay from hours and rate", actual: ans.purposeA || "Unanswered" },
+          { label: "Algorithm B purpose", ok: ans.purposeB === "perimeter", expected: "Rectangle perimeter", actual: ans.purposeB || "Unanswered" },
+          { label: "Known data", ok: ans.knownData === "unit_price", expected: "The $4 unit price", actual: ans.knownData || "Unanswered" },
+          { label: "Input data", ok: ans.inputData === "quantity", expected: "The user-entered quantity", actual: ans.inputData || "Unanswered" },
+          { label: "Processing", ok: ans.processing === "multiply", expected: "Multiply $4 by quantity", actual: ans.processing || "Unanswered" },
+          { label: "Output", ok: ans.outputData === "total", expected: "Display the calculated total", actual: ans.outputData || "Unanswered" },
+          { label: "Pseudocode sequence", ok: pseudocodeOk, expected: "INPUT quantity; SET total = 4 * quantity; OUTPUT total", actual: lines.join("; ") || "Unanswered" }
+        ];
+        finishInteractiveChecks(task, checks, "Pass. Algorithm analysis, IPO decomposition, and pseudocode verified.");
+        return;
+      }
+
+      if (task.activityType === "ide_compare") {
+        const checks = [
+          { label: "Integrated workflow", ok: ans.integratedWorkflow === "ide", expected: "IDE", actual: ans.integratedWorkflow || "Unanswered" },
+          { label: "Separate workflow", ok: ans.separateWorkflow === "separate", expected: "Separately assembled tools", actual: ans.separateWorkflow || "Unanswered" },
+          { label: "IDE benefit", ok: ans.ideBenefit === "integrated", expected: "Coordinated integrated workflow", actual: ans.ideBenefit || "Unanswered" },
+          { label: "Separate-tools benefit", ok: ans.separateBenefit === "choice", expected: "Choose tools independently", actual: ans.separateBenefit || "Unanswered" }
+        ];
+        finishInteractiveChecks(task, checks, "Pass. IDE and separate-tool workflows compared.");
+        return;
+      }
+
       if (task.activityType === "algo_design") {
         const checks = [
-          { label: "Plain-Language Purpose", ok: ans.purpose === "discount", expected: "Subtotal + $5 discount if >= $50", actual: ans.purpose || "Unanswered" },
-          { label: "Trace 1 (20 x 3)", ok: String(ans.trace1 || "").trim() === "55", expected: "55", actual: String(ans.trace1 || "").trim() || "Blank" },
+          { label: "Plain-Language Purpose", ok: ans.purpose === "total", expected: "Total cost = price * quantity", actual: ans.purpose || "Unanswered" },
+          { label: "Trace 1 (20 x 3)", ok: String(ans.trace1 || "").trim() === "60", expected: "60", actual: String(ans.trace1 || "").trim() || "Blank" },
           { label: "Trace 2 (10 x 2)", ok: String(ans.trace2 || "").trim() === "20", expected: "20", actual: String(ans.trace2 || "").trim() || "Blank" },
           { label: "IPO Input", ok: ans.ipoIn === "pq", expected: "price, quantity", actual: ans.ipoIn || "Unanswered" },
-          { label: "IPO Processing", ok: ans.ipoProc === "mult_disc", expected: "Multiply price * quantity; subtract 5 if >= 50", actual: ans.ipoProc || "Unanswered" },
-          { label: "IPO Output", ok: ans.ipoOut === "finalTotal", expected: "finalTotal", actual: ans.ipoOut || "Unanswered" }
+          { label: "IPO Processing", ok: ans.ipoProc === "multiply", expected: "Multiply price * quantity", actual: ans.ipoProc || "Unanswered" },
+          { label: "IPO Output", ok: ans.ipoOut === "total", expected: "total", actual: ans.ipoOut || "Unanswered" }
         ];
 
         checks.forEach(c => {
@@ -1915,7 +2314,7 @@ OUTPUT finalTotal</pre>
         renderDocsDebugPanel(task);
 
         if (checks.every(c => c.ok)) {
-          checkMsgEl.textContent = "Pass. Algorithm analysis, trace, and IPO chart verified.";
+          checkMsgEl.textContent = "Pass. Sequential algorithm analysis, trace, and IPO chart verified.";
           checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
           checkDetailsEl.classList.add("hidden");
           markTaskComplete(task);
