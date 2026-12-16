@@ -751,397 +751,6 @@
           }
         ]
       },
-      {
-        unit: "Unit 3: Decisions & Debugging",
-        tasks: [
-          {
-            id: "u2_l1",
-            type: "Lesson",
-            title: "Lesson 6: If and Else",
-            description: "Variable score is set to 65. Use an if else block to print Pass when score is at least 50 or Fail otherwise.",
-            purpose: "Branch execution between two mutually exclusive outcomes based on a boolean comparison.",
-            ipo: {
-              input: ["score = 65"],
-              process: ["Compare score >= 50"],
-              output: ["Pass (if >= 50) or Fail (if < 50)"]
-            },
-            pseudocode: [
-              "SET score = 65",
-              "IF score >= 50 THEN",
-              "  OUTPUT 'Pass'",
-              "ELSE",
-              "  OUTPUT 'Fail'"
-            ],
-            flowchart: [
-              { type: "start", text: "Start" },
-              { type: "process", text: "score = 65" },
-              { type: "decision", text: "score >= 50?" },
-              { type: "io", text: "True: Print 'Pass'  |  False: Print 'Fail'" },
-              { type: "end", text: "End" }
-            ],
-            expectedOutput: ["Pass"],
-            requireBlocks: ["controls_if"],
-            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
-              <variables><variable>score</variable></variables>
-              <block type="variables_set" x="30" y="30">
-                <field name="VAR">score</field>
-                <value name="VALUE"><shadow type="math_number"><field name="NUM">65</field></shadow></value>
-                <next>
-                  <block type="controls_if">
-                    <mutation else="1"></mutation>
-                    <value name="IF0">
-                      <block type="logic_compare">
-                        <field name="OP">GTE</field>
-                        <value name="A"><block type="variables_get"><field name="VAR">score</field></block></value>
-                        <value name="B"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
-                      </block>
-                    </value>
-                    <statement name="DO0">
-                      <block type="text_print"><value name="TEXT"><shadow type="text"><field name="TEXT">Pass</field></shadow></value></block>
-                    </statement>
-                    <statement name="ELSE">
-                      <block type="text_print"><value name="TEXT"><shadow type="text"><field name="TEXT">Fail</field></shadow></value></block>
-                    </statement>
-                  </block>
-                </next>
-              </block>
-            </xml>`
-          },
-          {
-            id: "u2_c1",
-            type: "Challenge",
-            title: "Challenge 3: Temperature Check",
-            description: "Set variable temp to 32. If temp is greater than 30 print Hot, else print Normal.",
-            purpose: "Classify a temperature reading against a threshold value.",
-            ipo: {
-              input: ["temp = 32"],
-              process: ["Compare temp > 30"],
-              output: ["Hot"]
-            },
-            pseudocode: [
-              "SET temp = 32",
-              "IF temp > 30 THEN OUTPUT 'Hot' ELSE OUTPUT 'Normal'"
-            ],
-            flowchart: [
-              { type: "start", text: "Start" },
-              { type: "process", text: "temp = 32" },
-              { type: "decision", text: "temp > 30?" },
-              { type: "io", text: "True: 'Hot'  |  False: 'Normal'" },
-              { type: "end", text: "End" }
-            ],
-            expectedOutput: ["Hot"],
-            requireBlocks: ["controls_if", "logic_compare"],
-            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
-              <variables><variable>temp</variable></variables>
-              <block type="variables_set" x="30" y="30">
-                <field name="VAR">temp</field>
-                <value name="VALUE"><shadow type="math_number"><field name="NUM">32</field></shadow></value>
-              </block>
-            </xml>`
-          },
-          {
-            id: "u2_c2",
-            type: "Challenge",
-            title: "Challenge 4: Even or Odd",
-            description: "Set variable num to 14. Check if remainder of num divided by 2 equals 0, then print Even or Odd.",
-            purpose: "Determine integer parity using the modulo (remainder) operator.",
-            ipo: {
-              input: ["num = 14"],
-              process: ["Check (num % 2) == 0"],
-              output: ["Even"]
-            },
-            pseudocode: [
-              "SET num = 14",
-              "IF num % 2 == 0 THEN OUTPUT 'Even' ELSE OUTPUT 'Odd'"
-            ],
-            flowchart: [
-              { type: "start", text: "Start" },
-              { type: "process", text: "num = 14" },
-              { type: "decision", text: "(num % 2) == 0?" },
-              { type: "io", text: "True: 'Even'  |  False: 'Odd'" },
-              { type: "end", text: "End" }
-            ],
-            expectedOutput: ["Even"],
-            requireBlocks: ["controls_if", "math_modulo"],
-            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
-              <variables><variable>num</variable></variables>
-              <block type="variables_set" x="30" y="30">
-                <field name="VAR">num</field>
-                <value name="VALUE"><shadow type="math_number"><field name="NUM">14</field></shadow></value>
-              </block>
-            </xml>`
-          },
-          {
-            id: "u2_c3",
-            type: "Challenge",
-            title: "Challenge 5: Debug & Classify Errors",
-            description: "Boundary test: a score of 50 must print Pass (at least 50). Run the starter blocks to observe the Logic Error, classify the 3 error types in Docs & Debug, then fix the operator and re-run.",
-            purpose: "Distinguish Syntax, Run-Time, and Logic errors using structured boundary test data and correct a flawed comparison.",
-            ipo: {
-              input: ["score = 50 (boundary test)"],
-              process: ["Check score >= 50 (currently buggy: score > 50)"],
-              output: ["Pass"]
-            },
-            pseudocode: [
-              "SET score = 50",
-              "// Fix logic error: > should be >=",
-              "IF score >= 50 THEN OUTPUT 'Pass' ELSE OUTPUT 'Fail'"
-            ],
-            flowchart: [
-              { type: "start", text: "Start" },
-              { type: "process", text: "score = 50 (Boundary Test)" },
-              { type: "decision", text: "Fix: score >= 50?" },
-              { type: "io", text: "True: 'Pass'  |  False: 'Fail'" },
-              { type: "end", text: "End" }
-            ],
-            expectedOutput: ["Pass"],
-            requireBlocks: ["controls_if", "logic_compare"],
-            requireDebugQuiz: true,
-            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
-              <variables><variable>score</variable></variables>
-              <block type="variables_set" x="30" y="30">
-                <field name="VAR">score</field>
-                <value name="VALUE"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
-                <next>
-                  <block type="controls_if">
-                    <mutation else="1"></mutation>
-                    <value name="IF0">
-                      <block type="logic_compare">
-                        <field name="OP">GT</field>
-                        <value name="A"><block type="variables_get"><field name="VAR">score</field></block></value>
-                        <value name="B"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
-                      </block>
-                    </value>
-                    <statement name="DO0">
-                      <block type="text_print"><value name="TEXT"><shadow type="text"><field name="TEXT">Pass</field></shadow></value></block>
-                    </statement>
-                    <statement name="ELSE">
-                      <block type="text_print"><value name="TEXT"><shadow type="text"><field name="TEXT">Fail</field></shadow></value></block>
-                    </statement>
-                  </block>
-                </next>
-              </block>
-            </xml>`
-          }
-        ]
-      },
-      {
-        unit: "Unit 4: Loops, Accumulators & Extrema",
-        tasks: [
-          {
-            id: "u3_l1",
-            type: "Lesson",
-            title: "Lesson 7: Repeat Loops",
-            description: "Use a count loop from 1 to 5 by 1 to print each number on its own line.",
-            purpose: "Iterate across a fixed numeric range using a loop counter variable.",
-            ipo: {
-              input: ["Loop bounds: 1 to 5, step 1"],
-              process: ["Repeat body for i = 1, 2, 3, 4, 5"],
-              output: ["1", "2", "3", "4", "5"]
-            },
-            pseudocode: [
-              "FOR i FROM 1 TO 5 STEP 1",
-              "  OUTPUT i"
-            ],
-            flowchart: [
-              { type: "start", text: "Start (i = 1)" },
-              { type: "decision", text: "i <= 5?" },
-              { type: "io", text: "Print i, then i = i + 1" },
-              { type: "end", text: "End" }
-            ],
-            expectedOutput: ["1", "2", "3", "4", "5"],
-            requireBlocks: ["controls_for"],
-            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
-              <variables><variable>i</variable></variables>
-              <block type="controls_for" x="30" y="30">
-                <field name="VAR">i</field>
-                <value name="FROM"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
-                <value name="TO"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
-                <value name="BY"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
-                <statement name="DO">
-                  <block type="text_print">
-                    <value name="TEXT"><block type="variables_get"><field name="VAR">i</field></block></value>
-                  </block>
-                </statement>
-              </block>
-            </xml>`
-          },
-          {
-            id: "u3_c1",
-            type: "Challenge",
-            title: "Challenge 6: Countdown",
-            description: "Use a loop to print 5, 4, 3, 2, 1 in order, then print Go after the loop finishes.",
-            purpose: "Count backward through a loop and execute a final statement once the loop terminates.",
-            ipo: {
-              input: ["Start = 5, End = 1"],
-              process: ["Decrement counter from 5 down to 1"],
-              output: ["5", "4", "3", "2", "1", "Go"]
-            },
-            pseudocode: [
-              "FOR count FROM 5 DOWNTO 1 STEP 1",
-              "  OUTPUT count",
-              "OUTPUT 'Go'"
-            ],
-            flowchart: [
-              { type: "start", text: "Start (count = 5)" },
-              { type: "decision", text: "count >= 1?" },
-              { type: "io", text: "Print count, decrement count" },
-              { type: "io", text: "After loop: Print 'Go'" },
-              { type: "end", text: "End" }
-            ],
-            expectedOutput: ["5", "4", "3", "2", "1", "Go"],
-            requireBlocks: ["controls_for"],
-            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
-              <variables><variable>count</variable></variables>
-              <block type="variables_set" x="30" y="30">
-                <field name="VAR">count</field>
-                <value name="VALUE"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
-              </block>
-            </xml>`
-          },
-          {
-            id: "u3_c2",
-            type: "Challenge",
-            title: "Challenge 7: Sum One to Ten",
-            description: "Set total to 0. Use a loop from 1 to 10 to add each number to total, then print 55.",
-            purpose: "Use an accumulator variable initialized to 0 to sum a sequence of values.",
-            ipo: {
-              input: ["Range 1 to 10"],
-              process: ["total = 0; add each n in 1..10 to total"],
-              output: ["55"]
-            },
-            pseudocode: [
-              "SET total = 0",
-              "FOR n FROM 1 TO 10",
-              "  SET total = total + n",
-              "OUTPUT total"
-            ],
-            flowchart: [
-              { type: "start", text: "Start (total = 0)" },
-              { type: "decision", text: "n from 1 to 10?" },
-              { type: "process", text: "total = total + n" },
-              { type: "io", text: "After loop: Print total (55)" },
-              { type: "end", text: "End" }
-            ],
-            expectedOutput: ["55"],
-            requireBlocks: ["controls_for", "variables_set"],
-            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
-              <variables>
-                <variable>total</variable>
-                <variable>n</variable>
-              </variables>
-              <block type="variables_set" x="30" y="30">
-                <field name="VAR">total</field>
-                <value name="VALUE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
-              </block>
-            </xml>`
-          },
-          {
-            id: "u3_c3",
-            type: "Challenge",
-            title: "Challenge 8: Mean of Inputs",
-            description: "Set total to 0. Use a loop 4 times to read 4 numbers with 'prompt for number', add each to total, then compute and print the mean (total / 4). Verified across 3 structured test sets.",
-            purpose: "Compute an arithmetic mean (average) across a set of user inputs using an accumulator loop.",
-            ipo: {
-              input: ["4 numeric inputs from user"],
-              process: ["Initialize total = 0", "Loop 4 times: read num, add to total", "mean = total / 4"],
-              output: ["mean (average)"]
-            },
-            pseudocode: [
-              "SET total = 0",
-              "REPEAT 4 TIMES",
-              "  INPUT num",
-              "  SET total = total + num",
-              "SET mean = total / 4",
-              "OUTPUT mean"
-            ],
-            flowchart: [
-              { type: "start", text: "Start (total = 0)" },
-              { type: "decision", text: "Repeat 4 times" },
-              { type: "io", text: "Read num -> total = total + num" },
-              { type: "process", text: "mean = total / 4" },
-              { type: "io", text: "Print mean" },
-              { type: "end", text: "End" }
-            ],
-            testCases: [
-              { label: "Test 1 (Even tens)", inputs: ["10", "20", "30", "40"], expectedOutput: ["25"] },
-              { label: "Test 2 (Odd steps)", inputs: ["5", "15", "25", "35"], expectedOutput: ["20"] },
-              { label: "Test 3 (Mixed ints)", inputs: ["12", "8", "10", "14"], expectedOutput: ["11"] }
-            ],
-            requireBlocks: ["variables_set", "math_arithmetic", "text_prompt_ext"],
-            requireAnyBlock: ["controls_for", "controls_repeat_ext", "controls_whileUntil"],
-            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
-              <variables>
-                <variable>total</variable>
-                <variable>num</variable>
-                <variable>mean</variable>
-              </variables>
-              <block type="variables_set" x="30" y="30">
-                <field name="VAR">total</field>
-                <value name="VALUE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
-              </block>
-            </xml>`
-          },
-          {
-            id: "u3_c4",
-            type: "Challenge",
-            title: "Challenge 9: Minimum & Maximum",
-            description: "The first input initializes minVal and maxVal. Use a loop 4 times to read the next 4 numbers into num, update minVal if num < minVal and maxVal if num > maxVal, then print minVal and maxVal.",
-            purpose: "Track minimum and maximum extremum values across a stream of inputs without storing an entire list.",
-            ipo: {
-              input: ["5 numeric inputs"],
-              process: ["Initialize minVal and maxVal from first input", "Loop 4 times: read num; if num < minVal update minVal; if num > maxVal update maxVal"],
-              output: ["minVal (line 1)", "maxVal (line 2)"]
-            },
-            pseudocode: [
-              "INPUT minVal",
-              "SET maxVal = minVal",
-              "REPEAT 4 TIMES",
-              "  INPUT num",
-              "  IF num < minVal THEN SET minVal = num",
-              "  IF num > maxVal THEN SET maxVal = num",
-              "OUTPUT minVal, maxVal"
-            ],
-            flowchart: [
-              { type: "start", text: "Start: minVal = maxVal = first input" },
-              { type: "decision", text: "Repeat 4 times: read num" },
-              { type: "process", text: "If num < minVal -> update minVal; If num > maxVal -> update maxVal" },
-              { type: "io", text: "Print minVal, then Print maxVal" },
-              { type: "end", text: "End" }
-            ],
-            testCases: [
-              { label: "Test 1 (Standard)", inputs: ["14", "3", "27", "9", "18"], expectedOutput: ["3", "27"] },
-              { label: "Test 2 (High max)", inputs: ["50", "12", "8", "99", "41"], expectedOutput: ["8", "99"] },
-              { label: "Test 3 (Negatives)", inputs: ["-5", "0", "12", "-12", "7"], expectedOutput: ["-12", "12"] }
-            ],
-            requireBlocks: ["controls_if", "logic_compare", "text_prompt_ext"],
-            requireAnyBlock: ["controls_for", "controls_repeat_ext", "controls_whileUntil"],
-            starterXml: `<xml xmlns="https://developers.google.com/blockly/xml">
-              <variables>
-                <variable>minVal</variable>
-                <variable>maxVal</variable>
-                <variable>num</variable>
-              </variables>
-              <block type="variables_set" x="30" y="30">
-                <field name="VAR">minVal</field>
-                <value name="VALUE">
-                  <block type="text_prompt_ext">
-                    <mutation type="NUMBER"></mutation>
-                    <field name="TYPE">NUMBER</field>
-                    <value name="TEXT"><shadow type="text"><field name="TEXT">Enter number</field></shadow></value>
-                  </block>
-                </value>
-                <next>
-                  <block type="variables_set">
-                    <field name="VAR">maxVal</field>
-                    <value name="VALUE"><block type="variables_get"><field name="VAR">minVal</field></block></value>
-                  </block>
-                </next>
-              </block>
-            </xml>`
-          }
-        ]
-      }
     ];
 
     const ALL_TASKS = CURRICULUM.flatMap(u => u.tasks.map(t => ({ ...t, unit: u.unit })));
@@ -1193,31 +802,6 @@
             <value name="A"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
             <value name="B"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
           </block>
-          <block type="math_modulo">
-            <value name="DIVIDEND"><shadow type="math_number"><field name="NUM">10</field></shadow></value>
-            <value name="DIVISOR"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
-          </block>
-          <block type="math_change">
-            <value name="DELTA"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
-          </block>
-        </category>
-        <category name="Decisions" colour="#0284c7">
-          <block type="controls_if"></block>
-          <block type="controls_if"><mutation else="1"></mutation></block>
-          <block type="logic_compare"></block>
-          <block type="logic_operation"></block>
-          <block type="logic_boolean"></block>
-        </category>
-        <category name="Loops" colour="#7c3aed">
-          <block type="controls_repeat_ext">
-            <value name="TIMES"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
-          </block>
-          <block type="controls_for">
-            <value name="FROM"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
-            <value name="TO"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
-            <value name="BY"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
-          </block>
-          <block type="controls_whileUntil"></block>
         </category>
         <category name="Documentation" colour="#475569">
           <block type="code_comment">
@@ -1294,6 +878,7 @@
             state.completed = decoded.completed || [];
             state.workspaces = decoded.workspaces || {};
             state.completionDate = decoded.completionDate || null;
+            normalizeTaskProgress();
             saveState();
             history.replaceState(null, "", window.location.pathname + window.location.search);
             return;
@@ -1317,9 +902,23 @@
       state.docs = state.docs || {};
       state.activityAnswers = state.activityAnswers || {};
       state.testLogs = state.testLogs || {};
+      normalizeTaskProgress();
       if (!ALL_TASKS.some(t => t.id === state.currentTaskId)) {
         state.currentTaskId = ALL_TASKS[0].id;
       }
+    }
+
+    function normalizeTaskProgress() {
+      const taskIds = new Set(ALL_TASKS.map(task => task.id));
+      state.completed = Array.isArray(state.completed)
+        ? [...new Set(state.completed.filter(id => taskIds.has(id)))]
+        : [];
+      [state.workspaces, state.docs, state.activityAnswers, state.testLogs].forEach(entries => {
+        if (!entries || typeof entries !== "object" || Array.isArray(entries)) return;
+        Object.keys(entries).forEach(id => {
+          if (!taskIds.has(id)) delete entries[id];
+        });
+      });
     }
 
     function saveState() {
@@ -1922,44 +1521,7 @@ OUTPUT finalTotal</pre>
 
       const docEntry = state.docs[task.id] || { summary: "", userGuide: "" };
       const commentCount = getCommentBlockCount();
-      const debugAnswers = state.activityAnswers["u2_c3_quiz"] || {};
       const logs = state.testLogs[task.id] || [];
-
-      const errorClassifierSection = task.requireDebugQuiz ? `
-        <div class="bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-800 rounded-xl p-4 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Error Classification Activity</h3>
-          <p class="text-xs text-slate-600 dark:text-slate-300">Classify each bug below as a <strong>Syntax Error</strong>, <strong>Run-Time Error</strong>, or <strong>Logic Error</strong>:</p>
-          <div class="space-y-2 text-xs">
-            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
-              <div class="font-mono text-slate-800 dark:text-slate-200">1) const MAX = 10;  MAX = 20; <span class="text-slate-500">// crashes when executed</span></div>
-              <select data-quiz-key="q1" class="quiz-select px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
-                <option value="">-- Classify Error --</option>
-                <option value="syntax" ${debugAnswers.q1 === "syntax" ? "selected" : ""}>Syntax Error</option>
-                <option value="runtime" ${debugAnswers.q1 === "runtime" ? "selected" : ""}>Run-Time Error</option>
-                <option value="logic" ${debugAnswers.q1 === "logic" ? "selected" : ""}>Logic Error</option>
-              </select>
-            </div>
-            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
-              <div class="font-mono text-slate-800 dark:text-slate-200">2) x = 5 + ; <span class="text-slate-500">// missing expression prevents parsing</span></div>
-              <select data-quiz-key="q2" class="quiz-select px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
-                <option value="">-- Classify Error --</option>
-                <option value="syntax" ${debugAnswers.q2 === "syntax" ? "selected" : ""}>Syntax Error</option>
-                <option value="runtime" ${debugAnswers.q2 === "runtime" ? "selected" : ""}>Run-Time Error</option>
-                <option value="logic" ${debugAnswers.q2 === "logic" ? "selected" : ""}>Logic Error</option>
-              </select>
-            </div>
-            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
-              <div class="font-mono text-slate-800 dark:text-slate-200">3) if score &gt; 50 (should be &gt;= 50) <span class="text-slate-500">// runs, prints Fail for 50</span></div>
-              <select data-quiz-key="q3" class="quiz-select px-2 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
-                <option value="">-- Classify Error --</option>
-                <option value="syntax" ${debugAnswers.q3 === "syntax" ? "selected" : ""}>Syntax Error</option>
-                <option value="runtime" ${debugAnswers.q3 === "runtime" ? "selected" : ""}>Run-Time Error</option>
-                <option value="logic" ${debugAnswers.q3 === "logic" ? "selected" : ""}>Logic Error</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      ` : "";
 
       const rowsHtml = logs.length > 0
         ? logs.map(r => {
@@ -2003,8 +1565,6 @@ OUTPUT finalTotal</pre>
             </label>
           </div>
         </div>
-
-        ${errorClassifierSection}
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Error Classification &amp; Structured Test Data</h3>
@@ -2052,13 +1612,6 @@ OUTPUT finalTotal</pre>
       if (sumEl) sumEl.addEventListener("input", saveDocs);
       if (guideEl) guideEl.addEventListener("input", saveDocs);
 
-      panel.querySelectorAll(".quiz-select").forEach(sel => {
-        sel.addEventListener("change", (e) => {
-          if (!state.activityAnswers["u2_c3_quiz"]) state.activityAnswers["u2_c3_quiz"] = {};
-          state.activityAnswers["u2_c3_quiz"][e.target.getAttribute("data-quiz-key")] = e.target.value;
-          saveState();
-        });
-      });
     }
 
     function loadTask(taskId) {
@@ -2588,16 +2141,13 @@ OUTPUT finalTotal</pre>
       saveState();
       renderDocsDebugPanel(task);
 
-      // Check structural / block / documentation / debug quiz requirements
+      // Check structural, block, and documentation requirements
       const allBlocks = workspace.getAllBlocks(false);
       const allBlockTypes = allBlocks.map(b => b.type);
 
       let missingRequiredBlock = false;
       if (task.requireBlocks && task.requireBlocks.length > 0) {
         missingRequiredBlock = task.requireBlocks.some(reqType => !allBlockTypes.includes(reqType));
-      }
-      if (!missingRequiredBlock && task.requireAnyBlock && task.requireAnyBlock.length > 0) {
-        missingRequiredBlock = !task.requireAnyBlock.some(reqType => allBlockTypes.includes(reqType));
       }
 
       let missingTypes = [];
@@ -2619,16 +2169,9 @@ OUTPUT finalTotal</pre>
         (docEntry.userGuide || "").trim().length < 15
       );
 
-      const quizAns = state.activityAnswers["u2_c3_quiz"] || {};
-      const quizFailed = task.requireDebugQuiz && !(
-        quizAns.q1 === "runtime" &&
-        quizAns.q2 === "syntax" &&
-        quizAns.q3 === "logic"
-      );
-
       const allTestsPassed = !firstFailure;
 
-      if (allTestsPassed && !missingRequiredBlock && missingTypes.length === 0 && !missingComments && !missingDocs && !quizFailed) {
+      if (allTestsPassed && !missingRequiredBlock && missingTypes.length === 0 && !missingComments && !missingDocs) {
         checkMsgEl.textContent = casesToRun.length > 1
           ? `Pass. All ${casesToRun.length} structured test cases matched.`
           : "Pass. Output matches expected result.";
@@ -2661,10 +2204,6 @@ OUTPUT finalTotal</pre>
           checkDetailsEl.classList.add("hidden");
         } else if (missingDocs) {
           checkMsgEl.textContent = "Complete both the External Program Summary and User Guide (15+ chars each) in the Docs & Debug tab.";
-          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
-          checkDetailsEl.classList.add("hidden");
-        } else if (quizFailed) {
-          checkMsgEl.textContent = "Classify all 3 error scenarios correctly in the Docs & Debug tab.";
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         }
