@@ -1148,12 +1148,12 @@
        GOOGLE FORM SILENT BACKGROUND LOGGER
        ========================================================================== */
     function logToGoogleForm(taskTitle, statusLabel) {
-      if (!GOOGLE_FORM_ACTION_URL || GOOGLE_FORM_ACTION_URL.includes("YOUR_FORM_ID_PLACEHOLDER")) {
+      const emailVal = (state.email || "").trim();
+      if (!emailVal || !GOOGLE_FORM_ACTION_URL || GOOGLE_FORM_ACTION_URL.includes("YOUR_FORM_ID_PLACEHOLDER")) {
         return;
       }
       try {
         const formData = new URLSearchParams();
-        const emailVal = state.email.trim() || "anonymous";
         const codeHash = computeVerificationCode(emailVal, state.completed, state.completionDate || new Date().toISOString().slice(0, 10));
         formData.append(ENTRY_EMAIL, emailVal);
         formData.append(ENTRY_COURSE, "Structured Programming 1");
