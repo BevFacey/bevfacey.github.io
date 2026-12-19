@@ -228,7 +228,7 @@
           <div><dt class="inline font-semibold">Level:</dt> <dd class="inline">Introductory</dd></div>
           <div><dt class="inline font-semibold">Prerequisite:</dt> <dd class="inline">None</dd></div>
         </dl>
-        <p class="text-slate-600 dark:text-slate-400"><strong>Description:</strong> Students are introduced to a general programming environment in which they write simple structured algorithms and programs that input, process and output data, use some of the more basic operators and data types, and follow a sequential flow of control.</p>
+        <p class="text-slate-600 dark:text-slate-400"><strong>Description:</strong> Learn how to use a programming environment. Build simple programs that take input, work with data, and show output one step at a time.</p>
       </div>
       <div id="curriculumNav" class="space-y-5"></div>
     </aside>
@@ -374,7 +374,7 @@
       </div>
 
       <p class="text-sm text-slate-600 dark:text-slate-300">
-        Your work saves automatically in this browser. Use a file or QR code to move your progress to another device.
+        This browser saves your work. Use a file or QR code to move it to another device.
       </p>
 
       <!-- File Export and Import -->
@@ -397,7 +397,7 @@
         <div class="space-y-2 flex-1 text-center sm:text-left">
           <div class="text-sm font-semibold text-slate-900 dark:text-slate-100">QR Code Transfer</div>
           <p class="text-xs text-slate-600 dark:text-slate-300">
-            Scan this QR code on another device or copy the transfer link below.
+            Scan this QR code with another device, or copy the link below.
           </p>
           <button id="copyLinkBtn" type="button"
             class="px-3.5 py-2 text-xs font-semibold bg-slate-900 dark:bg-slate-700 text-white rounded-lg hover:bg-slate-800 dark:hover:bg-slate-600 transition">
@@ -422,7 +422,7 @@
 
       <div id="badgeLockAlert"
         class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm">
-        Complete all tasks and enter your email to unlock your official badge. Preview shown below.
+        Complete all tasks and enter your email to unlock the badge. A preview is shown below.
       </div>
 
       <div
@@ -468,8 +468,8 @@
             id: "u1_l1",
             type: "Lesson",
             title: "Lesson 1: Sequence and Output",
-            description: "Print `Hello World` on the first line and print the sum of `7` plus `5` on the second line. Run your blocks to verify.",
-            purpose: "Demonstrate sequential execution: statements run strictly top-to-bottom, evaluating arithmetic before printing.",
+            description: "Print `Hello World` on the first line. On the second line, print the sum of `7` plus `5`. Run your blocks to check.",
+            purpose: "Run statements from top to bottom. Do the math before printing the result.",
             ipo: {
               input: ["Literal text 'Hello World'", "Numbers 7 and 5"],
               process: ["Display greeting", "Compute 7 + 5"],
@@ -511,11 +511,11 @@
             id: "u1_l2",
             type: "Lesson",
             title: "Lesson 2: Data Types and Constants",
-            description: "Use a floating-point (real) number Constant (`TAX_RATE = 0.05`) and typed variables for Integer (`itemCount = 4`), Character (`gradeCode = 'A'`), and String (`itemName = 'Notebook'`), then print all 4 values in order.",
-            purpose: "Distinguish primitive data types (Integer, Real/Float, Character, String) and enforce immutable constants alongside mutable variables.",
+            description: "Set the decimal constant `TAX_RATE = 0.05`. Set an integer `count`, character `grade`, and string `name`. Then print all four values in order.",
+            purpose: "Learn the types for whole numbers, decimals, characters, and text. Use constants and variables.",
             ipo: {
               input: ["Constant TAX_RATE (Real: 0.05)", "itemCount (Integer: 4)", "gradeCode (Character: 'A')", "itemName (String: 'Notebook')"],
-              process: ["Validate each primitive type and lock TAX_RATE as constant"],
+              process: ["Check each type and lock TAX_RATE as a constant"],
               output: ["0.05", "4", "A", "Notebook"]
             },
             pseudocode: [
@@ -560,7 +560,7 @@
             type: "Challenge",
             title: "Challenge 1: Rectangle Area",
             description: "Create variables `width` (set to `8`) and `height` (set to `5`). Multiply them and print the area.",
-            purpose: "Compute the area of a rectangle from two stored integer dimensions.",
+            purpose: "Find the area from two stored whole numbers.",
             ipo: {
               input: ["width = 8", "height = 5"],
               process: ["area = width * height"],
@@ -596,7 +596,7 @@
             type: "Challenge",
             title: "Challenge 2: Receipt Total",
             description: "Store `price` as 15 and `tax` as 3 in variables. Add them together and print the total.",
-            purpose: "Sum a base item price and tax amount to display the final receipt total.",
+            purpose: "Add the item price and tax to find the total.",
             ipo: {
               input: ["price = 15", "tax = 3"],
               process: ["total = price + tax"],
@@ -631,8 +631,8 @@
             id: "u1_c3",
             type: "Challenge",
             title: "Challenge 3: Input and Text Composition",
-            description: "Ask for a person's name, then print the greeting twice: first by concatenating text with `text_join`, then by interpolating the name. Compare the generated Python f-string and JavaScript template literal.",
-            purpose: "Collect text input and compose formatted output using both concatenation and interpolation.",
+            description: "Ask for a person's name. Print the greeting twice: first with `text_join`, then with the name in a template. Compare Python and JavaScript.",
+            purpose: "Ask for text and join it with a greeting in two ways.",
             ipo: {
               input: ["A name entered by the user"],
               process: ["Concatenate 'Hello, ', the name, and '!'", "Interpolate the name into a greeting template"],
@@ -699,8 +699,8 @@
             id: "u1_l3",
             type: "Lesson",
             title: "Lesson 3: Internal and External Docs",
-            description: "Add at least 2 `# comment` blocks from the Documentation category to explain the perimeter calculation. Complete the Program Summary and User Guide in the Docs and Debug tab. Run Code to verify.",
-            purpose: "Practice writing internal code comments explaining why steps occur and external user-facing documentation summarizing program behavior.",
+            description: "Add at least 2 `# comment` blocks to explain the perimeter calculation. Complete the Program Summary and User Guide in Docs and Debug. Run Code.",
+            purpose: "Explain why code steps run and summarize the program for users.",
             ipo: {
               input: ["length = 6", "width = 4", "Internal comments and External documentation"],
               process: ["Compute perimeter = 2 * (length + width)"],
@@ -773,8 +773,8 @@
             mode: "interactive",
             activityType: "dev_env",
             title: "Lesson 4: Development Environment",
-            description: "Identify and describe the core components of a programming development environment (Editor, Compiler, Interpreter, Linker, Debugger) and trace the build pipeline.",
-            purpose: "Understand how source code moves from a human-readable editor through translation and linking to execution and debugging.",
+            description: "Name the parts of a development environment: Editor, Compiler, Interpreter, Linker, and Debugger. Follow the build process.",
+            purpose: "Learn how code moves from writing to translation, execution, and debugging.",
             ipo: {
               input: ["Source code written by the programmer", "External libraries / modules"],
               process: ["Edit code, translate via compiler or interpreter, link object modules, and inspect execution in a debugger"],
@@ -782,7 +782,7 @@
             },
             pseudocode: [
               "1. Write source code in a Source Code Editor",
-              "2. Translate source code (Compiler -> object code, OR Interpreter -> run line by line)",
+              "2. Change source code (Compiler -> code file, OR Interpreter -> run one line at a time)",
               "3. Link object code + libraries into an executable (Linker)",
               "4. Test and inspect execution using a Debugger and Console"
             ],
@@ -801,8 +801,8 @@
             mode: "interactive",
             activityType: "algo_design",
             title: "Lesson 5: Algorithm Analysis and Design",
-            description: "Analyze a sequential algorithm in plain language, trace its output before coding, and identify its Input/Processing/Output (IPO) components.",
-            purpose: "Explain what a simple sequential algorithm accomplishes and trace how its input is processed into output.",
+            description: "Explain a step-by-step algorithm, find its output before coding, and name its Input, Process, and Output parts.",
+            purpose: "Explain what a simple algorithm does and how input becomes output.",
             ipo: {
               input: ["price (Real)", "quantity (Integer)"],
               process: ["total = price * quantity"],
@@ -827,8 +827,8 @@
             mode: "interactive",
             activityType: "algorithm_foundations",
             title: "Lesson 6: Algorithms, IPO and Pseudocode",
-            description: "Define an algorithm, analyze two different sequential algorithms, identify their IPO components, and write pseudocode for a small input-processing-output problem.",
-            purpose: "Build algorithm literacy by describing a variety of algorithms, planning IPO steps, and writing a correctly sequenced solution.",
+            description: "Define an algorithm. Study two examples. Name their IPO parts and write pseudocode for a small problem.",
+            purpose: "Learn about algorithms, plan IPO steps, and write a solution in the right order.",
             ipo: {
               input: ["hours and rate; length and width; or quantity"],
               process: ["Analyze each problem, identify its calculation, and sequence the steps"],
@@ -853,8 +853,8 @@
             mode: "interactive",
             activityType: "ide_compare",
             title: "Lesson 7: IDEs and Separate Programming Tools",
-            description: "Compare an integrated development environment (IDE) with a programmer's separately assembled editor, compiler, terminal, and debugger. Match each workflow to its characteristics.",
-            purpose: "Describe how common programming tools work together and compare an integrated environment with a collection of separate applications.",
+            description: "Compare an IDE with an editor, compiler, terminal, and debugger used on their own. Match each workflow to its features.",
+            purpose: "Learn how programming tools work together. Compare one app with several separate apps.",
             ipo: {
               input: ["Two programming workflows"],
               process: ["Compare integration, tool selection, and setup"],
@@ -862,7 +862,7 @@
             },
             pseudocode: [
               "IDE: editor + translator + run controls + debugger in one integrated application",
-              "Separate tools: independently selected editor, compiler/interpreter, terminal, and debugger",
+              "Separate tools: choose an editor, compiler or interpreter, terminal, and debugger",
               "Both workflows can edit, translate, execute, and debug a program."
             ],
             flowchart: [
@@ -880,8 +880,8 @@
             id: "u2_c1",
             type: "Challenge",
             title: "Challenge 4: Test, Debug, and Revise",
-            description: "The starter should calculate a $3 `service fee` plus $2 per `item`. Run all three test cases: quantity 2 happens to match, while quantity 0 and quantity 4 expose a logic error. Revise the arithmetic and rerun the tests.",
-            purpose: "Choose useful test data, compare actual output with expected results, identify a logic error, and revise the algorithm.",
+            description: "The starter should add a $3 service fee and $2 per item. Run all three tests. Use quantities 0 and 4 to find and fix the error. Rerun the tests.",
+            purpose: "Choose test data, compare the answer, find the error, and fix the algorithm.",
             ipo: {
               input: ["Quantity values 0 and 4"],
               process: ["total = 3 + (2 * quantity)"],
@@ -1219,7 +1219,7 @@
           this.setPreviousStatement(true, null);
           this.setNextStatement(true, null);
           this.setColour("#475569");
-          this.setTooltip("Internal documentation comment explaining algorithm logic.");
+          this.setTooltip("A comment that explains the code.");
         }
       };
 
@@ -1238,7 +1238,7 @@
           this.appendValueInput("VALUE").appendField("interpolated greeting for");
           this.setOutput(true, null);
           this.setColour("#16a34a");
-          this.setTooltip("Build a greeting using the selected language's interpolation syntax.");
+          this.setTooltip("Build a greeting using text and the selected language.");
         }
       };
 
@@ -1268,7 +1268,7 @@
           this.setPreviousStatement(true, null);
           this.setNextStatement(true, null);
           this.setColour("#b45309");
-          this.setTooltip("Declare an immutable typed constant.");
+          this.setTooltip("Make a typed value that cannot change.");
         }
       };
 
@@ -1326,7 +1326,7 @@
           this.setPreviousStatement(true, null);
           this.setNextStatement(true, null);
           this.setColour("#d97706");
-          this.setTooltip("Declare a variable with an explicit primitive data type.");
+          this.setTooltip("Make a variable with a set data type.");
         }
       };
 
@@ -1359,7 +1359,7 @@
             ]), "TYPE");
           this.setOutput(true, null);
           this.setColour("#2563eb");
-          this.setTooltip("Convert a value to Integer, Real (float), or String.");
+          this.setTooltip("Change a value to a whole number, decimal, or text.");
         }
       };
 
@@ -1533,7 +1533,7 @@
       panel.innerHTML = `
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Plain-Language Purpose &amp; Analysis</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Purpose and Plan</h3>
             <button type="button" id="designGoBlocksBtn"
               class="px-2.5 py-1 text-xs font-semibold bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
               ${task.mode === "interactive" ? "Open Activity" : "Open Blocks"}
@@ -1543,7 +1543,7 @@
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Formal IPO Chart (Input / Processing / Output)</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">IPO Chart: Input, Process, Output</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
             <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
               <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Input</div>
@@ -1593,17 +1593,17 @@
 
       if (task.activityType === "dev_env") {
         const roles = [
-          { key: "editor", label: "1. Writing and formatting human-readable source code with syntax highlighting" },
-          { key: "compiler", label: "2. Translating an entire program into machine/object code before execution" },
-          { key: "interpreter", label: "3. Translating and running source code line-by-line at runtime" },
-          { key: "linker", label: "4. Combining compiled object files and external libraries into one executable" },
-          { key: "debugger", label: "5. Stepping through code, inspecting variables, and diagnosing errors" }
+          { key: "editor", label: "1. Write and format code" },
+          { key: "compiler", label: "2. Change a whole program into machine code before it runs" },
+          { key: "interpreter", label: "3. Change and run source code one line at a time" },
+          { key: "linker", label: "4. Join code files and libraries into one executable" },
+          { key: "debugger", label: "5. Step through code and inspect variables and errors" }
         ];
         const options = ["", "Source Code Editor", "Compiler", "Interpreter", "Linker", "Debugger"];
 
         panel.innerHTML = `
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Standard Programming Environment Pipeline</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Programming Environment Steps</h3>
             <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
               <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Source Code Editor</span>
               <span class="text-slate-400">&#8594;</span>
@@ -1614,12 +1614,12 @@
               <span class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200">Debugger &amp; Console</span>
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Compiled languages (like C/C++) use a <strong>Compiler</strong> to create object files and a <strong>Linker</strong> to bundle libraries into an executable. Interpreted languages (like Python and browser JavaScript) use an <strong>Interpreter</strong> to execute code directly.
+              Compiled languages like C/C++ use a <strong>Compiler</strong> to make code files. A <strong>Linker</strong> joins these files and libraries into one executable. Interpreted languages like Python and JavaScript use an <strong>Interpreter</strong> to run code directly.
             </p>
           </div>
 
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Match Each Component to Its Role</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Match Each Part to Its Job</h3>
             <div class="space-y-2.5">
               ${roles.map(r => `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
@@ -1646,8 +1646,8 @@
         `;
         panel.innerHTML = `
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Analyze More Than One Algorithm</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300">An algorithm is a finite, ordered set of clear steps for solving a problem. Both examples below use sequential IPO steps.</p>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Study Two Algorithms</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">An algorithm is a list of clear steps for solving a problem. Both examples use ordered IPO steps.</p>
             <pre class="text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-slate-800 dark:text-slate-200 leading-relaxed">Algorithm A
 INPUT hours, rate
 SET pay = hours * rate
@@ -1660,8 +1660,8 @@ OUTPUT perimeter</pre>
             <label class="block text-xs space-y-1">
               <span class="font-semibold text-slate-700 dark:text-slate-200">What best describes an algorithm?</span>
               ${options("definition", [
-                ["ordered_steps", "A finite, ordered set of clear steps for solving a problem"],
-                ["computer_only", "Any instruction that must be written in a specific programming language"],
+                ["ordered_steps", "A list of clear steps in the right order"],
+                ["computer_only", "A set of steps that must use one language"],
                 ["random_steps", "A collection of steps that can be performed in any order"]
               ], "-- Select a definition --")}
             </label>
@@ -1685,7 +1685,7 @@ OUTPUT perimeter</pre>
             </div>
           </div>
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Decompose a Problem into IPO</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Break a Problem into IPO Parts</h3>
             <p class="text-xs text-slate-600 dark:text-slate-300">A product costs $4. The price is already known; the program must ask the user for a quantity, calculate the total, and display it.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Data already available</span>
@@ -1722,25 +1722,25 @@ OUTPUT perimeter</pre>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div class="p-3 rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900">
                 <strong>Integrated development environment (IDE)</strong>
-                <p class="mt-1 text-slate-600 dark:text-slate-300">Combines common tools such as an editor, translator, run controls, and debugger in one coordinated application.</p>
+                <p class="mt-1 text-slate-600 dark:text-slate-300">One app has the editor, translator, run controls, and debugger.</p>
               </div>
               <div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
                 <strong>Separately assembled tools</strong>
-                <p class="mt-1 text-slate-600 dark:text-slate-300">Uses independently selected applications, such as a text editor, command-line compiler, terminal, and debugger.</p>
+                <p class="mt-1 text-slate-600 dark:text-slate-300">You choose separate apps, such as a text editor, compiler, terminal, and debugger.</p>
               </div>
             </div>
             <div class="space-y-3">
               <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">A single application provides editing, running, and debugging controls. Which approach?</span>
-                ${choices("integratedWorkflow", [["ide", "IDE"], ["separate", "Separately assembled tools"]])}
+                ${choices("integratedWorkflow", [["ide", "IDE"], ["separate", "Separate tools"]])}
               </label>
               <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">A programmer selects a text editor, runs a compiler in a terminal, and opens a separate debugger. Which approach?</span>
                 ${choices("separateWorkflow", [["ide", "IDE"], ["separate", "Separately assembled tools"]])}
               </label>
               <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Which is a typical benefit of an IDE?</span>
-                ${choices("ideBenefit", [["integrated", "Tools are integrated in a coordinated workflow"], ["manual", "Every tool must be configured and launched separately"]])}
+                ${choices("ideBenefit", [["integrated", "Tools work together in one app"], ["manual", "Every tool must be set up and opened on its own"]])}
               </label>
               <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Which can be an advantage of separate tools?</span>
-                ${choices("separateBenefit", [["choice", "Choose tools independently for a preferred workflow"], ["automatic", "All tools are always configured automatically"]])}
+                ${choices("separateBenefit", [["choice", "Choose tools for the way you prefer to work"], ["automatic", "All tools are set up by themselves"]])}
               </label>
             </div>
           </div>
@@ -1755,7 +1755,7 @@ OUTPUT total</pre>
           </div>
 
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Step 1: Plain-Language Purpose &amp; Trace</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Step 1: Purpose and Trace</h3>
             <label class="block text-xs space-y-1">
               <span class="font-semibold text-slate-700 dark:text-slate-200">What task does this algorithm perform?</span>
               <select data-act-key="purpose"
@@ -1858,46 +1858,46 @@ OUTPUT total</pre>
             </tr>
           `;
         }).join("")
-        : `<tr><td colspan="5" class="py-3 text-center text-slate-500 dark:text-slate-400">Run your program to populate structured test results.</td></tr>`;
+        : `<tr><td colspan="5" class="py-3 text-center text-slate-500 dark:text-slate-400">Run your program to add test results.</td></tr>`;
 
       panel.innerHTML = `
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Internal &amp; External Documentation</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Code and User Documentation</h3>
             ${task.mode !== "interactive" ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"># comments: ${commentCount}</span>` : ""}
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-300">
-            <strong>Internal docs:</strong> Use <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800"># comment</code> blocks inside your code to explain <em>why</em> logic works.
-            <strong>External docs:</strong> Summarize the program and write a user guide below.
+            <strong>Inside the code:</strong> Use <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800"># comment</code> blocks to explain why the code works.
+            <strong>Outside the code:</strong> Summarize the program and write a user guide below.
           </p>
           <div class="space-y-2.5">
             <label class="block text-xs space-y-1">
-              <span class="font-semibold text-slate-700 dark:text-slate-200">External Program Summary</span>
-              <textarea id="docSummaryInput" rows="2" placeholder="Describe the program purpose, inputs, and expected outputs..."
+              <span class="font-semibold text-slate-700 dark:text-slate-200">Program Summary</span>
+              <textarea id="docSummaryInput" rows="2" placeholder="Describe the program's goal, inputs, and results..."
                 class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600">${escapeHtml(docEntry.summary || "")}</textarea>
             </label>
             <label class="block text-xs space-y-1">
-              <span class="font-semibold text-slate-700 dark:text-slate-200">External User Guide</span>
-              <textarea id="docUserGuideInput" rows="2" placeholder="Step-by-step instructions for running and interpreting this program..."
+              <span class="font-semibold text-slate-700 dark:text-slate-200">User Guide</span>
+              <textarea id="docUserGuideInput" rows="2" placeholder="Explain how to run and use this program..."
                 class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600">${escapeHtml(docEntry.userGuide || "")}</textarea>
             </label>
           </div>
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Error Classification &amp; Structured Test Data</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Error Types and Test Data</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
             <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
               <div class="font-bold text-rose-800 dark:text-rose-300">Syntax Error</div>
-              <div class="text-rose-700 dark:text-rose-200">Invalid code structure or incomplete expression preventing parsing.</div>
+              <div class="text-rose-700 dark:text-rose-200">The code is written in a way the program cannot read or finish.</div>
             </div>
             <div class="p-2 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900">
               <div class="font-bold text-orange-800 dark:text-orange-300">Run-Time Error</div>
-              <div class="text-orange-700 dark:text-orange-200">Crashes during execution (for example, a type mismatch or invalid value).</div>
+              <div class="text-orange-700 dark:text-orange-200">The program stops because of a bad value or wrong data type.</div>
             </div>
             <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
               <div class="font-bold text-amber-800 dark:text-amber-300">Logic Error</div>
-              <div class="text-amber-700 dark:text-amber-200">Runs without crashing, but produces wrong output for valid test data.</div>
+              <div class="text-amber-700 dark:text-amber-200">The program runs, but it gives the wrong answer for valid test data.</div>
             </div>
           </div>
 
@@ -2110,8 +2110,8 @@ OUTPUT total</pre>
             : "// Sequential IPO example\nconst quantity = Number(prompt('Quantity:'));\nconst total = 4 * quantity;\nconsole.log(total);";
         } else if (task.activityType === "ide_compare") {
           sample = state.codeLang === "python"
-            ? "# IDE: common development tools are integrated\n# Separate workflow: choose and connect tools independently"
-            : "// IDE: common development tools are integrated\n// Separate workflow: choose and connect tools independently";
+            ? "# IDE: common tools work together\n# Separate workflow: choose and connect tools yourself"
+            : "// IDE: common tools work together\n// Separate workflow: choose and connect tools yourself";
         } else if (task.activityType === "algo_design") {
           sample = state.codeLang === "python"
             ? "# Reference Algorithm (translated from Pseudocode)\nprice = float(input('Price: '))\nquantity = int(input('Qty: '))\ntotal = price * quantity\nprint(total)"
@@ -2242,13 +2242,13 @@ OUTPUT total</pre>
         renderDocsDebugPanel(task);
 
         if (allOk) {
-          checkMsgEl.textContent = "Pass. All 5 development environment components matched.";
+          checkMsgEl.textContent = "Pass. All 5 environment parts matched.";
           checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
           checkDetailsEl.classList.add("hidden");
           markTaskComplete(task);
         } else {
           const wrongCount = results.filter(r => !r.ok).length;
-          checkMsgEl.textContent = `Try again. ${wrongCount} component match(es) need review.`;
+          checkMsgEl.textContent = `Try again. Review ${wrongCount} matched part(s).`;
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         }
@@ -2266,7 +2266,7 @@ OUTPUT total</pre>
           /^SET\s+total\s*=\s*(?:4\s*\*\s*quantity|quantity\s*\*\s*4)$/i.test(lines[1]) &&
           /^OUTPUT\s+total$/i.test(lines[2]);
         const checks = [
-          { label: "Algorithm definition", ok: ans.definition === "ordered_steps", expected: "A finite, ordered set of clear steps", actual: ans.definition || "Unanswered" },
+          { label: "Algorithm definition", ok: ans.definition === "ordered_steps", expected: "A list of clear steps in the right order", actual: ans.definition || "Unanswered" },
           { label: "Algorithm A purpose", ok: ans.purposeA === "gross_pay", expected: "Gross pay from hours and rate", actual: ans.purposeA || "Unanswered" },
           { label: "Algorithm B purpose", ok: ans.purposeB === "perimeter", expected: "Rectangle perimeter", actual: ans.purposeB || "Unanswered" },
           { label: "Known data", ok: ans.knownData === "unit_price", expected: "The $4 unit price", actual: ans.knownData || "Unanswered" },
@@ -2283,8 +2283,8 @@ OUTPUT total</pre>
         const checks = [
           { label: "Integrated workflow", ok: ans.integratedWorkflow === "ide", expected: "IDE", actual: ans.integratedWorkflow || "Unanswered" },
           { label: "Separate workflow", ok: ans.separateWorkflow === "separate", expected: "Separately assembled tools", actual: ans.separateWorkflow || "Unanswered" },
-          { label: "IDE benefit", ok: ans.ideBenefit === "integrated", expected: "Coordinated integrated workflow", actual: ans.ideBenefit || "Unanswered" },
-          { label: "Separate-tools benefit", ok: ans.separateBenefit === "choice", expected: "Choose tools independently", actual: ans.separateBenefit || "Unanswered" }
+          { label: "IDE benefit", ok: ans.ideBenefit === "integrated", expected: "Tools work together in one app", actual: ans.ideBenefit || "Unanswered" },
+          { label: "Separate-tools benefit", ok: ans.separateBenefit === "choice", expected: "Choose tools for your preferred workflow", actual: ans.separateBenefit || "Unanswered" }
         ];
         finishInteractiveChecks(task, checks, "Pass. IDE and separate-tool workflows compared.");
         return;
@@ -2292,7 +2292,7 @@ OUTPUT total</pre>
 
       if (task.activityType === "algo_design") {
         const checks = [
-          { label: "Plain-Language Purpose", ok: ans.purpose === "total", expected: "Total cost = price * quantity", actual: ans.purpose || "Unanswered" },
+          { label: "Purpose", ok: ans.purpose === "total", expected: "Total cost = price * quantity", actual: ans.purpose || "Unanswered" },
           { label: "Trace 1 (20 x 3)", ok: String(ans.trace1 || "").trim() === "60", expected: "60", actual: String(ans.trace1 || "").trim() || "Blank" },
           { label: "Trace 2 (10 x 2)", ok: String(ans.trace2 || "").trim() === "20", expected: "20", actual: String(ans.trace2 || "").trim() || "Blank" },
           { label: "IPO Input", ok: ans.ipoIn === "pq", expected: "price, quantity", actual: ans.ipoIn || "Unanswered" },
@@ -2318,7 +2318,7 @@ OUTPUT total</pre>
         renderDocsDebugPanel(task);
 
         if (checks.every(c => c.ok)) {
-          checkMsgEl.textContent = "Pass. Sequential algorithm analysis, trace, and IPO chart verified.";
+          checkMsgEl.textContent = "Pass. The algorithm analysis, trace, and IPO chart are correct.";
           checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
           checkDetailsEl.classList.add("hidden");
           markTaskComplete(task);
@@ -2576,7 +2576,7 @@ OUTPUT total</pre>
 
       if (allTestsPassed && !missingRequiredBlock && missingTypes.length === 0 && !missingComments && !missingDocs) {
         checkMsgEl.textContent = casesToRun.length > 1
-          ? `Pass. All ${casesToRun.length} structured test cases matched.`
+          ? `Pass. All ${casesToRun.length} test cases matched.`
           : "Pass. Output matches expected result.";
         checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
         checkDetailsEl.classList.add("hidden");
@@ -2606,7 +2606,7 @@ OUTPUT total</pre>
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         } else if (missingDocs) {
-          checkMsgEl.textContent = "Complete both the External Program Summary and User Guide (15+ chars each) in the Docs and Debug tab.";
+          checkMsgEl.textContent = "Complete the Program Summary and User Guide in the Docs and Debug tab.";
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         }
@@ -2864,7 +2864,7 @@ OUTPUT total</pre>
       document.getElementById("badgeVerifySummary").textContent = `Code: ${verifyCode}`;
       const downloadBtn = document.getElementById("downloadBadgeBtn");
       const lockAlert = document.getElementById("badgeLockAlert");
-      lockAlert.textContent = `Complete all ${ALL_TASKS.length} tasks and enter your email to unlock your official badge. Preview shown below.`;
+      lockAlert.textContent = `Complete all ${ALL_TASKS.length} tasks and enter your email to unlock the badge. A preview is shown below.`;
       if (isComplete && state.email.trim()) {
         downloadBtn.disabled = false;
         lockAlert.classList.add("hidden");

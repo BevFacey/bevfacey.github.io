@@ -228,7 +228,7 @@
           <div><dt class="inline font-semibold">Level:</dt> <dd class="inline">Introductory</dd></div>
           <div><dt class="inline font-semibold">Prerequisite:</dt> <dd class="inline"><a class="underline" href="CSE1110-Structured-Programming-1.html">CSE1110: Structured Programming 1</a></dd></div>
         </dl>
-        <p class="text-slate-600 dark:text-slate-400"><strong>Description:</strong> Students work with structured programming constructs by adding the selection and iteration program control flow mechanisms to their programming repertoire.  They write structured algorithms and programs that use blocks to introduce an element of modularity into their programming practice.</p>
+        <p class="text-slate-600 dark:text-slate-400"><strong>Description:</strong> Learn how programs make choices and repeat actions. Build block-based algorithms and break programs into smaller parts.</p>
       </div>
       <div id="curriculumNav" class="space-y-5"></div>
     </aside>
@@ -248,7 +248,7 @@
         <h2 id="taskTitle" class="text-base font-bold text-slate-900 dark:text-slate-100">Lesson 1: Selection with If and Else
         </h2>
         <p id="taskDescription" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          Use Boolean conditions and selection to determine which output is appropriate.
+          Use true or false conditions to choose the right output.
         </p>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div class="flex items-center gap-2">
@@ -374,7 +374,7 @@
       </div>
 
       <p class="text-sm text-slate-600 dark:text-slate-300">
-        Your work saves automatically in this browser. Use a file or QR code to move your progress to another device.
+        This browser saves your work. Use a file or QR code to move it to another device.
       </p>
 
       <!-- File Export and Import -->
@@ -397,7 +397,7 @@
         <div class="space-y-2 flex-1 text-center sm:text-left">
           <div class="text-sm font-semibold text-slate-900 dark:text-slate-100">QR Code Transfer</div>
           <p class="text-xs text-slate-600 dark:text-slate-300">
-            Scan this QR code on another device or copy the transfer link below.
+            Scan this QR code with another device, or copy the link below.
           </p>
           <button id="copyLinkBtn" type="button"
             class="px-3.5 py-2 text-xs font-semibold bg-slate-900 dark:bg-slate-700 text-white rounded-lg hover:bg-slate-800 dark:hover:bg-slate-600 transition">
@@ -422,7 +422,7 @@
 
       <div id="badgeLockAlert"
         class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm">
-        Complete all tasks and enter your email to unlock your official badge. Preview shown below.
+        Complete all tasks and enter your email to unlock the badge. A preview is shown below.
       </div>
 
       <div
@@ -467,8 +467,8 @@
             id: "u2_l1",
             type: "Lesson",
             title: "Lesson 1: Selection with If and Else",
-            description: "Set score to `64`. Use an if/else decision with the exclusive threshold score `> 49` to print either `Pass` or `Try again`.",
-            purpose: "Choose exactly one processing path based on a relational condition.",
+            description: "Set score to `64`. Use an if/else block with the rule `score >= 50`. Print `Pass` or `Try again`.",
+            purpose: "Use a comparison to choose one of two paths.",
             ipo: { input: ["score = 64"], process: ["Test whether score >= 50"], output: ["Pass"] },
             pseudocode: ["SET score = 64", "IF score >= 50 THEN", "  OUTPUT 'Pass'", "ELSE", "  OUTPUT 'Try again'"],
             flowchart: [{ type: "start", text: "Start" }, { type: "process", text: "score = 64" }, { type: "decision", text: "score >= 50?" }, { type: "io", text: "True: Pass | False: Try again" }, { type: "end", text: "End" }],
@@ -480,8 +480,8 @@
             id: "u2_l2",
             type: "Lesson",
             title: "Lesson 2: Typed Data and Boolean Decisions",
-            description: "Declare an integer `score`, real `attendance`, character `grade`, string `learner name`, Boolean `eligibility`, and constant `PASS_MARK`. Decide eligibility with relational and AND blocks, then concatenate a formatted result. Explore true/false, ==, !=, <, <=, >, >=, AND, OR, and NOT. Compare concatenation with language interpolation where appropriate.",
-            purpose: "Use suitable primitive types, variables, constants, relational and Boolean operators, selection, and formatted output in one IPO sequence.",
+            description: "Set an integer score, a decimal attendance value, a character grade, a learner name, a true/false eligibility value, and the constant `PASS_MARK`. Use comparisons and AND to decide eligibility. Then join the name, status, and grade into one result.",
+            purpose: "Use data types, variables, constants, comparisons, Boolean operators, selection, and joined text in one order.",
             ipo: { input: ["Literals for learner name, score, attendance, and grade"], process: ["eligible = score >= PASS_MARK AND attendance >= 75", "Select the output label", "Concatenate learner name, status, and grade"], output: ["Ari: Eligible (A)"] },
             pseudocode: ["CONST PASS_MARK : Integer = 50", "VAR learnerName : String = 'Ari'", "VAR score : Integer = 72", "VAR attendance : Real = 88.5", "VAR grade : Character = 'A'", "VAR eligible : Boolean = (score >= PASS_MARK) AND (attendance >= 75)", "IF eligible THEN OUTPUT learnerName + ': Eligible (' + grade + ')'"],
             flowchart: [{ type: "start", text: "Start" }, { type: "process", text: "Declare typed data and PASS_MARK" }, { type: "decision", text: "score >= PASS_MARK AND attendance >= 75?" }, { type: "process", text: "Join name, status, and grade" }, { type: "io", text: "Print formatted result" }, { type: "end", text: "End" }],
@@ -493,8 +493,8 @@
             id: "u2_c1",
             type: "Challenge",
             title: "Challenge 1: Nested Score Decisions",
-            description: "Read a score. Use nested if/else blocks to print `Excellent` for 80 or higher, `Pass` for 50 to 79, and `Try again` below 50. Test all three paths.",
-            purpose: "Use nested selection to distinguish more than two outcomes while preserving a clear branch structure.",
+            description: "Ask for a score. Print `Excellent` for 80 or more, `Pass` for 50 to 79, and `Try again` for less than 50. Test all three paths.",
+            purpose: "Use one decision inside another to handle more than two outcomes.",
             ipo: { input: ["One score entered by the user"], process: ["If score >= 80, select Excellent", "Otherwise test whether score >= 50"], output: ["Excellent, Pass, or Try again"] },
             pseudocode: ["INPUT score", "IF score >= 80 THEN OUTPUT 'Excellent'", "ELSE", "  IF score >= 50 THEN OUTPUT 'Pass' ELSE OUTPUT 'Try again'"],
             flowchart: [{ type: "start", text: "Start" }, { type: "io", text: "Input score" }, { type: "decision", text: "score >= 80?" }, { type: "decision", text: "If not, is score >= 50?" }, { type: "io", text: "Print the matching result" }, { type: "end", text: "End" }],
@@ -511,8 +511,8 @@
             id: "u2_c2",
             type: "Challenge",
             title: "Challenge 2: Combine Boolean Conditions",
-            description: "Give a discount when the customer is a member OR the subtotal is at least 50, but only when the order is not flagged. Use OR and NOT with relational comparisons.",
-            purpose: "Combine relational and Boolean operators to express a multi-part decision without duplicating branches.",
+            description: "Give a discount if the customer is a member or the subtotal is at least 50. Do not give it if the order is flagged. Use OR and NOT with comparisons.",
+            purpose: "Use Boolean operators to make a decision with several parts.",
             ipo: { input: ["isMember (Boolean)", "subtotal (Real)", "orderFlagged (Boolean)"], process: ["(isMember OR subtotal >= 50) AND NOT orderFlagged"], output: ["Discount or No discount"] },
             pseudocode: ["IF (isMember OR subtotal >= 50) AND NOT orderFlagged THEN", "  OUTPUT 'Discount'", "ELSE", "  OUTPUT 'No discount'"],
             flowchart: [{ type: "start", text: "Start" }, { type: "process", text: "Evaluate membership, subtotal, and order flag" }, { type: "decision", text: "Eligible and not flagged?" }, { type: "io", text: "Print Discount or No discount" }, { type: "end", text: "End" }],
@@ -523,8 +523,8 @@
             id: "u2_c3",
             type: "Challenge",
             title: "Challenge 3: Test a Decision Boundary",
-            description: "Prompt for a score and print  `Pass` when score is at least 50. Include the boundary value 50 in your tests so a > versus >= logic error is detected.",
-            purpose: "Choose valid, boundary, and invalid test data to compare program results with the intended algorithm.",
+            description: "Ask for a score. Print `Pass` when the score is at least 50. Test 50 because it can catch an error between `>` and `>=`.",
+            purpose: "Test normal values and the exact boundary value.",
             ipo: { input: ["Score entered by the user"], process: ["Compare score >= 50"], output: ["Pass or Try again"] },
             pseudocode: ["INPUT score", "IF score >= 50 THEN OUTPUT 'Pass' ELSE OUTPUT 'Try again'"],
             flowchart: [{ type: "start", text: "Start" }, { type: "io", text: "Input score" }, { type: "decision", text: "score >= 50?" }, { type: "io", text: "Print Pass or Try again" }, { type: "end", text: "End" }],
@@ -545,8 +545,8 @@
             id: "u3_l1",
             type: "Lesson",
             title: "Lesson 3: Counted and Condition-Controlled Loops",
-            description: "Use a while loop to print 1 through 5. Compare while, for, and repeat loops, and let each loop terminate through its own condition rather than a break or jump.",
-            purpose: "Select an iteration structure that repeats the intended processing the correct number of times.",
+            description: "Use a while loop to print 1 through 5. Compare while, for, and repeat loops. Let each loop stop by itself.",
+            purpose: "Choose a loop that repeats the right number of times.",
             ipo: { input: ["Loop start = 1, end = 5"], process: ["Test count <= 5 before each iteration", "Print count and increment it"], output: ["1, 2, 3, 4, 5"] },
             pseudocode: ["SET count = 1", "WHILE count <= 5", "  OUTPUT count", "  SET count = count + 1"],
             flowchart: [{ type: "start", text: "Set count = 1" }, { type: "decision", text: "count <= 5?" }, { type: "io", text: "Print count" }, { type: "process", text: "Increment count" }, { type: "end", text: "Stop when condition is false" }],
@@ -558,8 +558,8 @@
             id: "u3_c1",
             type: "Challenge",
             title: "Challenge 4: Nested Loops Grid",
-            description: "Use two nested counted loops to output the row and column coordinates for a 2 by 3 grid, in row-major order, such as 1,1 then 1,2.",
-            purpose: "Apply nested iteration so the inner loop completes for each pass of the outer loop.",
+            description: "Use two nested loops to print the row and column for a 2 by 3 grid. Print in row order, such as 1,1 then 1,2.",
+            purpose: "Finish the inner loop for each pass of the outer loop.",
             ipo: { input: ["2 rows and 3 columns"], process: ["Outer loop selects each row", "Inner loop visits each column in that row"], output: ["1,1; 1,2; 1,3; 2,1; 2,2; 2,3"] },
             pseudocode: ["FOR row FROM 1 TO 2", "  FOR column FROM 1 TO 3", "    OUTPUT row, ',', column"],
             flowchart: [{ type: "start", text: "Set row = 1" }, { type: "decision", text: "More rows?" }, { type: "decision", text: "For current row, more columns?" }, { type: "io", text: "Print row and column" }, { type: "end", text: "Advance row or stop" }],
@@ -571,8 +571,8 @@
             id: "u3_c2",
             type: "Challenge",
             title: "Challenge 5: Accumulate a Running Total",
-            description: "Initialize `total` to 0. Use a loop to add each integer from 1 through 10, then print 55 after the loop finishes.",
-            purpose: "Use the accumulation idiom: initialize a total, update it during each iteration, and output it after processing.",
+            description: "Set `total` to 0. Use a loop to add each integer from 1 through 10. Print 55 after the loop ends.",
+            purpose: "Start a total, add to it each time, and print it at the end.",
             ipo: { input: ["Integer range 1 to 10"], process: ["Initialize total = 0", "Add each number to total"], output: ["55"] },
             pseudocode: ["SET total = 0", "FOR n FROM 1 TO 10", "  SET total = total + n", "OUTPUT total"],
             flowchart: [{ type: "start", text: "Set total = 0 and n = 1" }, { type: "decision", text: "n <= 10?" }, { type: "process", text: "Add n to total; increment n" }, { type: "io", text: "After loop, print total" }, { type: "end", text: "End" }],
@@ -583,8 +583,8 @@
             id: "u3_c3",
             type: "Challenge",
             title: "Challenge 6: Average User Inputs",
-            description: "Prompt for four numbers in a loop, accumulate their sum, divide by four, and print the average. Test multiple input sets.",
-            purpose: "Combine input, iteration, accumulation, arithmetic, and formatted output while keeping IPO stages in order.",
+            description: "Ask for four numbers in a loop. Add them and divide the sum by four. Print the average. Test more than one set.",
+            purpose: "Use input, a loop, addition, division, and output in the right order.",
             ipo: { input: ["Four numbers entered by the user"], process: ["Initialize total = 0", "Repeat four times: input a number and add it", "average = total / 4"], output: ["The arithmetic mean"] },
             pseudocode: ["SET total = 0", "REPEAT 4 TIMES", "  INPUT value", "  SET total = total + value", "SET average = total / 4", "OUTPUT average"],
             flowchart: [{ type: "start", text: "Set total = 0" }, { type: "decision", text: "Four values entered?" }, { type: "io", text: "Input next value" }, { type: "process", text: "Add value; update count" }, { type: "process", text: "average = total / 4" }, { type: "io", text: "Print average" }, { type: "end", text: "End" }],
@@ -598,9 +598,9 @@
             id: "u3_c4",
             type: "Challenge",
             title: "Challenge 7: Find Minimum and Maximum",
-            description: "Read five numbers. Initialize `minVal` and `maxVal` from the first input, then use a loop and decisions to update both extrema from the remaining values.",
-            purpose: "Track minimum and maximum values without storing every input, using ordered initialization, iteration, and selection.",
-            ipo: { input: ["Five numbers entered by the user"], process: ["Read the first number and initialize minVal and maxVal", "Repeat four times: compare each value and update the extrema"], output: ["Minimum, then maximum"] },
+            description: "Read five numbers. Set `minVal` and `maxVal` from the first number. Use a loop and decisions to update both values.",
+            purpose: "Track the lowest and highest values without saving every number.",
+            ipo: { input: ["Five numbers entered by the user"], process: ["Read the first number and set minVal and maxVal", "Repeat four times: compare each value and update the lowest and highest values"], output: ["Lowest, then highest"] },
             pseudocode: ["INPUT minVal", "SET maxVal = minVal", "REPEAT 4 TIMES", "  INPUT value", "  IF value < minVal THEN SET minVal = value", "  IF value > maxVal THEN SET maxVal = value", "OUTPUT minVal, maxVal"],
             flowchart: [{ type: "start", text: "Input first value; initialize min and max" }, { type: "decision", text: "Four values remain?" }, { type: "io", text: "Input next value" }, { type: "process", text: "Update min and max when needed" }, { type: "io", text: "Print minimum and maximum" }, { type: "end", text: "End" }],
             testCases: [
@@ -620,8 +620,8 @@
             mode: "interactive",
             activityType: "module_design",
             title: "Lesson 4: Decompose a Problem into IPO Modules",
-            description: "Plan a receipt program as three modules: calculate a subtotal, apply a conditional discount, and display a formatted receipt. Identify module inputs, processing, outputs, and execution order.",
-            purpose: "Decompose a multi-step problem into modules with clear IPO boundaries and data passed between them.",
+            description: "Plan a receipt program with three parts: find the subtotal, apply a discount if needed, and show the receipt. Name the input, work, output, and order for each part.",
+            purpose: "Split a problem into parts that pass clear data between each other.",
             ipo: { input: ["Module 1: price and quantity", "Module 2: subtotal from Module 1", "Module 3: final total from Module 2"], process: ["Calculate subtotal", "Apply a discount when subtotal >= 50", "Format receipt text"], output: ["Module 1: subtotal", "Module 2: final total", "Module 3: formatted receipt"] },
             pseudocode: ["MODULE calculateSubtotal(price, quantity) -> subtotal", "MODULE applyDiscount(subtotal) -> finalTotal", "MODULE displayReceipt(finalTotal) -> formatted output", "MAIN: collect inputs; call modules in order"],
             flowchart: [{ type: "start", text: "Input price and quantity" }, { type: "process", text: "Module 1: calculate subtotal" }, { type: "decision", text: "Subtotal >= 50?" }, { type: "process", text: "Module 2: calculate final total" }, { type: "io", text: "Module 3: display receipt" }, { type: "end", text: "End" }],
@@ -630,15 +630,15 @@
               { key: "module1Output", label: "What does calculateSubtotal produce?", answer: "subtotal", options: [{ value: "subtotal", label: "Subtotal" }, { value: "discount", label: "Discount decision" }, { value: "receipt", label: "Formatted receipt" }] },
               { key: "module2Input", label: "What data passes from Module 1 to Module 2?", answer: "subtotal", options: [{ value: "subtotal", label: "Subtotal" }, { value: "price_quantity", label: "The original inputs only" }, { value: "receipt", label: "Formatted receipt" }] },
               { key: "module2Process", label: "What does applyDiscount do?", answer: "conditional_discount", options: [{ value: "conditional_discount", label: "Subtract $5 when subtotal is at least $50" }, { value: "sum", label: "Add price and quantity" }, { value: "format", label: "Format output text only" }] },
-              { key: "order", label: "Which order preserves data dependencies?", answer: "calculate_discount_display", options: [{ value: "calculate_discount_display", label: "Calculate subtotal, apply discount, display receipt" }, { value: "display_calculate_discount", label: "Display, calculate subtotal, apply discount" }, { value: "discount_display_calculate", label: "Apply discount, display, calculate subtotal" }] }
+              { key: "order", label: "Which order lets each part use the right data?", answer: "calculate_discount_display", options: [{ value: "calculate_discount_display", label: "Calculate subtotal, apply discount, display receipt" }, { value: "display_calculate_discount", label: "Display, calculate subtotal, apply discount" }, { value: "discount_display_calculate", label: "Apply discount, display, calculate subtotal" }] }
             ]
           },
           {
             id: "u4_c1",
             type: "Challenge",
             title: "Challenge 8: Create and Call a Reusable Procedure",
-            description: "Define a procedure named `showReceipt` that prints `Item: Notebook` and `Total: 12`. Call the procedure from the main sequence after printing `Preparing receipt`.",
-            purpose: "Use a procedure block as a reusable module and keep the main sequence separate from the procedure's processing.",
+            description: "Make a procedure named `showReceipt`. It should print `Item: Notebook` and `Total: 12`. After printing `Preparing receipt`, call the procedure.",
+            purpose: "Use a procedure again and keep it separate from the main sequence.",
             ipo: { input: ["Fixed receipt values"], process: ["Main sequence calls showReceipt", "showReceipt prints two formatted lines"], output: ["Preparing receipt", "Item: Notebook", "Total: 12"] },
             pseudocode: ["PROCEDURE showReceipt", "  OUTPUT 'Item: Notebook'", "  OUTPUT 'Total: 12'", "MAIN", "  OUTPUT 'Preparing receipt'", "  CALL showReceipt"],
             flowchart: [{ type: "start", text: "Main starts" }, { type: "io", text: "Print Preparing receipt" }, { type: "process", text: "Call showReceipt module" }, { type: "io", text: "Print item and total" }, { type: "end", text: "End" }],
@@ -649,8 +649,8 @@
             id: "u4_c2",
             type: "Challenge",
             title: "Challenge 9: Count Passing Scores",
-            description: "Read five scores. In a loop, use a nested decision to count each score that is at least 50, then print the pass count after all inputs have been processed.",
-            purpose: "Integrate iteration, selection, input, and accumulation while ensuring output happens only after processing is complete.",
+            description: "Read five scores. In a loop, count each score that is at least 50. Print the count after reading all scores.",
+            purpose: "Use input, a loop, a decision, and a running count in one task.",
             ipo: { input: ["Five scores entered by the user"], process: ["Initialize passCount = 0", "Repeat five times: input score; if score >= 50, increment passCount"], output: ["Number of passing scores"] },
             pseudocode: ["SET passCount = 0", "REPEAT 5 TIMES", "  INPUT score", "  IF score >= 50 THEN SET passCount = passCount + 1", "OUTPUT passCount"],
             flowchart: [{ type: "start", text: "Set passCount = 0" }, { type: "decision", text: "Five scores processed?" }, { type: "io", text: "Input score" }, { type: "decision", text: "score >= 50?" }, { type: "process", text: "If true, increment passCount" }, { type: "io", text: "After loop, print passCount" }, { type: "end", text: "End" }],
@@ -664,8 +664,8 @@
             id: "u4_c3",
             type: "Challenge",
             title: "Challenge 10: Document, Format, and Debug",
-            description: "Prompt for a score and output either `Pass: <score>` or `Retry: <score>` using `text_join`. Test the exact boundary value 50 and a failing score. Add two internal comments and complete the external summary and user guide.",
-            purpose: "Maintain IPO structure, format output, document intent, and use test data to find and correct a boundary logic error.",
+            description: "Ask for a score. Use `text_join` to print `Pass: <score>` or `Retry: <score>`. Test 50 and a score below 50. Add two comments. Complete the summary and user guide.",
+            purpose: "Plan the task, format the output, explain the code, and test a boundary.",
             ipo: { input: ["Score entered by the user"], process: ["Compare score >= 50", "Join the result label with the score"], output: ["Pass: 50 or Retry: 49"] },
             pseudocode: ["INPUT score", "IF score >= 50 THEN SET label = 'Pass: '", "ELSE SET label = 'Retry: '", "OUTPUT label + score"],
             flowchart: [{ type: "start", text: "Start" }, { type: "io", text: "Input score" }, { type: "decision", text: "score >= 50?" }, { type: "process", text: "Choose label and join score" }, { type: "io", text: "Print formatted result" }, { type: "end", text: "End" }],
@@ -982,7 +982,7 @@
           this.setPreviousStatement(true, null);
           this.setNextStatement(true, null);
           this.setColour("#475569");
-          this.setTooltip("Internal documentation comment explaining algorithm logic.");
+          this.setTooltip("A comment that explains the code.");
         }
       };
 
@@ -1013,7 +1013,7 @@
           this.setPreviousStatement(true, null);
           this.setNextStatement(true, null);
           this.setColour("#b45309");
-          this.setTooltip("Declare an immutable typed constant.");
+          this.setTooltip("Make a value that cannot change.");
         }
       };
 
@@ -1072,7 +1072,7 @@
           this.setPreviousStatement(true, null);
           this.setNextStatement(true, null);
           this.setColour("#d97706");
-          this.setTooltip("Declare a variable with an explicit primitive data type.");
+          this.setTooltip("Make a variable with a set data type.");
         }
       };
 
@@ -1106,7 +1106,7 @@
             ]), "TYPE");
           this.setOutput(true, null);
           this.setColour("#2563eb");
-          this.setTooltip("Convert a value to Integer, Real (float), or String.");
+          this.setTooltip("Change a value to a whole number, decimal, or text.");
         }
       };
 
@@ -1280,7 +1280,7 @@
       panel.innerHTML = `
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Plain-Language Purpose &amp; Analysis</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Purpose and Plan</h3>
             <button type="button" id="designGoBlocksBtn"
               class="px-2.5 py-1 text-xs font-semibold bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
               ${task.mode === "interactive" ? "Open Activity" : "Open Blocks"}
@@ -1290,7 +1290,7 @@
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Formal IPO Chart (Input / Processing / Output)</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">IPO Chart: Input, Process, Output</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
             <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
               <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Input</div>
@@ -1342,8 +1342,8 @@
         const questions = task.questions || [];
         panel.innerHTML = `
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Plan the IPO Modules</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Choose each module's inputs, processing, output, and position in the data flow.</p>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Plan the IPO Parts</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Choose each part's input, work, output, and place in the flow.</p>
             <div class="space-y-3">
               ${questions.map(question => `
                 <label class="block text-xs space-y-1">
@@ -1401,7 +1401,7 @@
             </tr>
           `;
         }).join("")
-        : `<tr><td colspan="5" class="py-3 text-center text-slate-500 dark:text-slate-400">Run your program to populate structured test results.</td></tr>`;
+        : `<tr><td colspan="5" class="py-3 text-center text-slate-500 dark:text-slate-400">Run your program to add test results.</td></tr>`;
 
       panel.innerHTML = `
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
@@ -1410,38 +1410,38 @@
             ${task.mode !== "interactive" ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"># comments: ${commentCount}</span>` : ""}
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-300">
-            <strong>Internal docs:</strong> Use <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800"># comment</code> blocks inside your code to explain <em>why</em> logic works.
-            Use <code>text_join</code> to concatenate output; compare with language string interpolation when appropriate.
-            <strong>External docs:</strong> Summarize the program and write a user guide below.
+            <strong>Inside the code:</strong> Use <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800"># comment</code> blocks to explain why the code works.
+            Use <code>text_join</code> to join text.
+            <strong>Outside the code:</strong> Summarize the program and write a user guide below.
           </p>
           <div class="space-y-2.5">
             <label class="block text-xs space-y-1">
-              <span class="font-semibold text-slate-700 dark:text-slate-200">External Program Summary</span>
-              <textarea id="docSummaryInput" rows="2" placeholder="Describe the program purpose, inputs, and expected outputs..."
+              <span class="font-semibold text-slate-700 dark:text-slate-200">Program Summary</span>
+              <textarea id="docSummaryInput" rows="2" placeholder="Describe the program's goal, inputs, and results..."
                 class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600">${escapeHtml(docEntry.summary || "")}</textarea>
             </label>
             <label class="block text-xs space-y-1">
-              <span class="font-semibold text-slate-700 dark:text-slate-200">External User Guide</span>
-              <textarea id="docUserGuideInput" rows="2" placeholder="Step-by-step instructions for running and interpreting this program..."
+              <span class="font-semibold text-slate-700 dark:text-slate-200">User Guide</span>
+              <textarea id="docUserGuideInput" rows="2" placeholder="Explain how to run and use this program..."
                 class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600">${escapeHtml(docEntry.userGuide || "")}</textarea>
             </label>
           </div>
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Error Classification &amp; Structured Test Data</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Error Types and Test Data</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
             <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
               <div class="font-bold text-rose-800 dark:text-rose-300">Syntax Error</div>
-              <div class="text-rose-700 dark:text-rose-200">Compiler, linker, or syntax problems that prevent code from being built or parsed.</div>
+              <div class="text-rose-700 dark:text-rose-200">The code is written in a way the program cannot read or run.</div>
             </div>
             <div class="p-2 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900">
               <div class="font-bold text-orange-800 dark:text-orange-300">Run-Time Error</div>
-              <div class="text-orange-700 dark:text-orange-200">Crashes during execution (type mismatch, constant reassignment, infinite loop).</div>
+              <div class="text-orange-700 dark:text-orange-200">The program stops while running because of a bad value, changed constant, or endless loop.</div>
             </div>
             <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
               <div class="font-bold text-amber-800 dark:text-amber-300">Logic Error</div>
-              <div class="text-amber-700 dark:text-amber-200">Runs without crashing, but produces wrong output for valid test data.</div>
+              <div class="text-amber-700 dark:text-amber-200">The program runs, but it gives the wrong answer for valid test data.</div>
             </div>
           </div>
 
@@ -1646,8 +1646,8 @@
         let sample = "";
         if (task.activityType === "module_design") {
           sample = state.codeLang === "python"
-            ? "# Plan the inputs, processing, and outputs for each module."
-            : "// Plan the inputs, processing, and outputs for each module.";
+            ? "# Plan the input, work, and output for each part."
+            : "// Plan the input, work, and output for each part.";
         }
         document.getElementById("codePreview").innerHTML = highlightCode(sample, state.codeLang);
         return;
@@ -1726,12 +1726,12 @@
         saveState();
         renderDocsDebugPanel(task);
         if (checks.every(check => check.ok)) {
-          checkMsgEl.textContent = "Pass. Module inputs, processing, outputs, and order are correct.";
+          checkMsgEl.textContent = "Pass. The inputs, work, outputs, and order are correct.";
           checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
           checkDetailsEl.classList.add("hidden");
           markTaskComplete(task);
         } else {
-          checkMsgEl.textContent = "Try again. Review the IPO boundaries and data flow between modules.";
+          checkMsgEl.textContent = "Try again. Review each part's input and output.";
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.remove("hidden");
           checkDetailsEl.innerHTML = `<div><span class="font-semibold">Needs review:</span> ${escapeHtml(checks.filter(check => !check.ok).map(check => check.label).join(", "))}</div>`;
@@ -1992,7 +1992,7 @@
 
       if (allTestsPassed && !missingRequiredBlock && missingBlockCounts.length === 0 && missingTypes.length === 0 && !missingComments && !missingDocs) {
         checkMsgEl.textContent = casesToRun.length > 1
-          ? `Pass. All ${casesToRun.length} structured test cases matched.`
+          ? `Pass. All ${casesToRun.length} test cases matched.`
           : "Pass. Output matches expected result.";
         checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
         checkDetailsEl.classList.add("hidden");
@@ -2026,7 +2026,7 @@
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         } else if (missingDocs) {
-          checkMsgEl.textContent = "Complete both the External Program Summary and User Guide (15+ chars each) in the Docs and Debug tab.";
+          checkMsgEl.textContent = "Complete the Program Summary and User Guide in the Docs and Debug tab.";
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         }
@@ -2285,7 +2285,7 @@
       document.getElementById("badgeVerifySummary").textContent = `Code: ${verifyCode}`;
       const downloadBtn = document.getElementById("downloadBadgeBtn");
       const lockAlert = document.getElementById("badgeLockAlert");
-      lockAlert.textContent = `Complete all ${ALL_TASKS.length} tasks and enter your email to unlock your official badge. Preview shown below.`;
+      lockAlert.textContent = `Complete all ${ALL_TASKS.length} tasks and enter your email to unlock the badge. A preview is shown below.`;
       if (isComplete && state.email.trim()) {
         downloadBtn.disabled = false;
         lockAlert.classList.add("hidden");
