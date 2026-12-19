@@ -467,7 +467,7 @@
             id: "u2_l1",
             type: "Lesson",
             title: "Lesson 1: Selection with If and Else",
-            description: "Set score to 64. Use an if/else decision with the exclusive threshold score > 49 to print either Pass or Try again.",
+            description: "Set score to `64`. Use an if/else decision with the exclusive threshold score `> 49` to print either `Pass` or `Try again`.",
             purpose: "Choose exactly one processing path based on a relational condition.",
             ipo: { input: ["score = 64"], process: ["Test whether score >= 50"], output: ["Pass"] },
             pseudocode: ["SET score = 64", "IF score >= 50 THEN", "  OUTPUT 'Pass'", "ELSE", "  OUTPUT 'Try again'"],
@@ -480,7 +480,7 @@
             id: "u2_l2",
             type: "Lesson",
             title: "Lesson 2: Typed Data and Boolean Decisions",
-            description: "Declare an integer score, real attendance, character grade, string learner name, Boolean eligibility, and constant PASS_MARK. Decide eligibility with relational and AND blocks, then concatenate a formatted result. Explore true/false, ==, !=, <, <=, >, >=, AND, OR, and NOT; compare concatenation with language interpolation where appropriate.",
+            description: "Declare an integer `score`, real `attendance`, character `grade`, string `learner name`, Boolean `eligibility`, and constant `PASS_MARK`. Decide eligibility with relational and AND blocks, then concatenate a formatted result. Explore true/false, ==, !=, <, <=, >, >=, AND, OR, and NOT. Compare concatenation with language interpolation where appropriate.",
             purpose: "Use suitable primitive types, variables, constants, relational and Boolean operators, selection, and formatted output in one IPO sequence.",
             ipo: { input: ["Literals for learner name, score, attendance, and grade"], process: ["eligible = score >= PASS_MARK AND attendance >= 75", "Select the output label", "Concatenate learner name, status, and grade"], output: ["Ari: Eligible (A)"] },
             pseudocode: ["CONST PASS_MARK : Integer = 50", "VAR learnerName : String = 'Ari'", "VAR score : Integer = 72", "VAR attendance : Real = 88.5", "VAR grade : Character = 'A'", "VAR eligible : Boolean = (score >= PASS_MARK) AND (attendance >= 75)", "IF eligible THEN OUTPUT learnerName + ': Eligible (' + grade + ')'"],
@@ -493,7 +493,7 @@
             id: "u2_c1",
             type: "Challenge",
             title: "Challenge 1: Nested Score Decisions",
-            description: "Read a score. Use nested if/else blocks to print Excellent for 80 or higher, Pass for 50 to 79, and Try again below 50. Test all three paths.",
+            description: "Read a score. Use nested if/else blocks to print `Excellent` for 80 or higher, `Pass` for 50 to 79, and `Try again` below 50. Test all three paths.",
             purpose: "Use nested selection to distinguish more than two outcomes while preserving a clear branch structure.",
             ipo: { input: ["One score entered by the user"], process: ["If score >= 80, select Excellent", "Otherwise test whether score >= 50"], output: ["Excellent, Pass, or Try again"] },
             pseudocode: ["INPUT score", "IF score >= 80 THEN OUTPUT 'Excellent'", "ELSE", "  IF score >= 50 THEN OUTPUT 'Pass' ELSE OUTPUT 'Try again'"],
@@ -523,7 +523,7 @@
             id: "u2_c3",
             type: "Challenge",
             title: "Challenge 3: Test a Decision Boundary",
-            description: "Prompt for a score and print Pass when score is at least 50. Include the boundary value 50 in your tests so a > versus >= logic error is detected.",
+            description: "Prompt for a score and print  `Pass` when score is at least 50. Include the boundary value 50 in your tests so a > versus >= logic error is detected.",
             purpose: "Choose valid, boundary, and invalid test data to compare program results with the intended algorithm.",
             ipo: { input: ["Score entered by the user"], process: ["Compare score >= 50"], output: ["Pass or Try again"] },
             pseudocode: ["INPUT score", "IF score >= 50 THEN OUTPUT 'Pass' ELSE OUTPUT 'Try again'"],
@@ -571,7 +571,7 @@
             id: "u3_c2",
             type: "Challenge",
             title: "Challenge 5: Accumulate a Running Total",
-            description: "Initialize total to 0. Use a loop to add each integer from 1 through 10, then print 55 after the loop finishes.",
+            description: "Initialize `total` to 0. Use a loop to add each integer from 1 through 10, then print 55 after the loop finishes.",
             purpose: "Use the accumulation idiom: initialize a total, update it during each iteration, and output it after processing.",
             ipo: { input: ["Integer range 1 to 10"], process: ["Initialize total = 0", "Add each number to total"], output: ["55"] },
             pseudocode: ["SET total = 0", "FOR n FROM 1 TO 10", "  SET total = total + n", "OUTPUT total"],
@@ -598,7 +598,7 @@
             id: "u3_c4",
             type: "Challenge",
             title: "Challenge 7: Find Minimum and Maximum",
-            description: "Read five numbers. Initialize minVal and maxVal from the first input, then use a loop and decisions to update both extrema from the remaining values.",
+            description: "Read five numbers. Initialize `minVal` and `maxVal` from the first input, then use a loop and decisions to update both extrema from the remaining values.",
             purpose: "Track minimum and maximum values without storing every input, using ordered initialization, iteration, and selection.",
             ipo: { input: ["Five numbers entered by the user"], process: ["Read the first number and initialize minVal and maxVal", "Repeat four times: compare each value and update the extrema"], output: ["Minimum, then maximum"] },
             pseudocode: ["INPUT minVal", "SET maxVal = minVal", "REPEAT 4 TIMES", "  INPUT value", "  IF value < minVal THEN SET minVal = value", "  IF value > maxVal THEN SET maxVal = value", "OUTPUT minVal, maxVal"],
@@ -637,7 +637,7 @@
             id: "u4_c1",
             type: "Challenge",
             title: "Challenge 8: Create and Call a Reusable Procedure",
-            description: "Define a procedure named showReceipt that prints Item: Notebook and Total: 12. Call the procedure from the main sequence after printing Preparing receipt.",
+            description: "Define a procedure named `showReceipt` that prints `Item: Notebook` and `Total: 12`. Call the procedure from the main sequence after printing `Preparing receipt`.",
             purpose: "Use a procedure block as a reusable module and keep the main sequence separate from the procedure's processing.",
             ipo: { input: ["Fixed receipt values"], process: ["Main sequence calls showReceipt", "showReceipt prints two formatted lines"], output: ["Preparing receipt", "Item: Notebook", "Total: 12"] },
             pseudocode: ["PROCEDURE showReceipt", "  OUTPUT 'Item: Notebook'", "  OUTPUT 'Total: 12'", "MAIN", "  OUTPUT 'Preparing receipt'", "  CALL showReceipt"],
@@ -664,7 +664,7 @@
             id: "u4_c3",
             type: "Challenge",
             title: "Challenge 10: Document, Format, and Debug",
-            description: "Prompt for a score and output either Pass: <score> or Retry: <score> using text_join. Test the exact boundary value 50 and a failing score. Add two internal comments and complete the external summary and user guide.",
+            description: "Prompt for a score and output either `Pass: <score>` or `Retry: <score>` using `text_join`. Test the exact boundary value 50 and a failing score. Add two internal comments and complete the external summary and user guide.",
             purpose: "Maintain IPO structure, format output, document intent, and use test data to find and correct a boundary logic error.",
             ipo: { input: ["Score entered by the user"], process: ["Compare score >= 50", "Join the result label with the score"], output: ["Pass: 50 or Retry: 49"] },
             pseudocode: ["INPUT score", "IF score >= 50 THEN SET label = 'Pass: '", "ELSE SET label = 'Retry: '", "OUTPUT label + score"],
@@ -1286,7 +1286,7 @@
               ${task.mode === "interactive" ? "Open Activity" : "Open Blocks"}
             </button>
           </div>
-          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(task.purpose || task.description)}</p>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${task.purpose ? escapeHtml(task.purpose) : formatDescription(task.description)}</p>
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
@@ -1483,7 +1483,7 @@
 
       document.getElementById("taskUnitLabel").textContent = task.unit;
       document.getElementById("taskTitle").textContent = task.title;
-      document.getElementById("taskDescription").textContent = task.description;
+      document.getElementById("taskDescription").innerHTML = formatDescription(task.description);
 
       const isDone = state.completed.includes(task.id);
       const statusBadge = document.getElementById("taskStatusBadge");
@@ -1579,6 +1579,11 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    // Descriptions support inline code using single backticks, not full Markdown.
+    function formatDescription(description) {
+      return escapeHtml(description).replace(/`([^`\n]+)`/g, '<code class="font-mono bg-slate-100 dark:bg-slate-800 rounded px-1">$1</code>');
     }
 
     function highlightCode(code, lang) {

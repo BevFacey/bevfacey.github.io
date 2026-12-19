@@ -12,7 +12,7 @@
       darkMode: 'class'
     };
   </script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Inter and JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -95,7 +95,7 @@
       filter: invert(0.85) brightness(1.1);
     }
 
-    /* Syntax Highlighting Tokens (Light & Dark) */
+    /* Syntax Highlighting Tokens (Light and Dark) */
     .tok-keyword {
       color: #7c3aed;
       font-weight: 500;
@@ -219,7 +219,7 @@
   <!-- Main Three Column Learning Workspace -->
   <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:min-h-0 overflow-hidden">
 
-    <!-- Left Sidebar: Curriculum Units & Tasks -->
+    <!-- Left Sidebar: Curriculum Units and Tasks -->
     <aside
       class="lg:col-span-3 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 lg:min-h-0 overflow-y-auto flex flex-col gap-5">
       <div class="rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/30 p-3 space-y-2 text-xs">
@@ -233,7 +233,7 @@
       <div id="curriculumNav" class="space-y-5"></div>
     </aside>
 
-    <!-- Center Column: Task Prompt & Workspace -->
+    <!-- Center Column: Task Prompt and Workspace -->
     <section
       class="lg:col-span-5 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 min-h-[540px] lg:min-h-0">
       <!-- Task Instructions Banner -->
@@ -289,7 +289,7 @@
         </div>
       </div>
 
-      <!-- Tab 1: Algorithm Analysis, IPO Chart, Pseudocode & Flowchart -->
+      <!-- Tab 1: Algorithm Analysis, IPO Chart, Pseudocode and Flowchart -->
       <div id="designPanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
 
       <!-- Tab 2: Blockly Injection Container -->
@@ -300,11 +300,11 @@
       <!-- Tab 2 Alt: Interactive Concept / Analysis Lab (Non-Blockly Tasks) -->
       <div id="interactivePanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
 
-      <!-- Tab 3: Internal/External Documentation & Formal Debugging/Error Classification -->
+      <!-- Tab 3: Internal/External Documentation and Formal Debugging/Error Classification -->
       <div id="docsDebugPanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
     </section>
 
-    <!-- Right Column: Live Generated Code & Output Console -->
+    <!-- Right Column: Live Generated Code and Output Console -->
     <section class="lg:col-span-4 flex flex-col bg-white dark:bg-slate-900 lg:min-h-0 overflow-y-auto">
       <!-- Top Half: Live Code Viewer -->
       <div class="flex-1 flex flex-col border-b border-slate-200 dark:border-slate-800 min-h-[250px] lg:min-h-0">
@@ -328,7 +328,7 @@
           class="flex-1 p-4 text-xs text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-950 overflow-auto leading-relaxed"></pre>
       </div>
 
-      <!-- Bottom Half: Program Output & Verification Feedback -->
+      <!-- Bottom Half: Program Output and Verification Feedback -->
       <div class="flex-1 flex flex-col min-h-[260px] lg:min-h-0">
         <div
           class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
@@ -462,13 +462,13 @@
        ========================================================================== */
     const CURRICULUM = [
       {
-        unit: "Unit 1: Data Types, Constants & IPO",
+        unit: "Unit 1: Data Types, Constants and IPO",
         tasks: [
           {
             id: "u1_l1",
             type: "Lesson",
             title: "Lesson 1: Sequence and Output",
-            description: "Print Hello World on the first line and print the sum of 7 plus 5 on the second line. Run your blocks to verify.",
+            description: "Print `Hello World` on the first line and print the sum of `7` plus `5` on the second line. Run your blocks to verify.",
             purpose: "Demonstrate sequential execution: statements run strictly top-to-bottom, evaluating arithmetic before printing.",
             ipo: {
               input: ["Literal text 'Hello World'", "Numbers 7 and 5"],
@@ -510,8 +510,8 @@
           {
             id: "u1_l2",
             type: "Lesson",
-            title: "Lesson 2: Data Types & Constants",
-            description: "Use a Constant (TAX_RATE as Real 0.05) and typed Variables for Integer (itemCount = 4), Character (gradeCode = 'A'), and String (itemName = 'Notebook'), then print all 4 values in order.",
+            title: "Lesson 2: Data Types and Constants",
+            description: "Use a floating-point (real) number Constant (`TAX_RATE = 0.05`) and typed variables for Integer (`itemCount = 4`), Character (`gradeCode = 'A'`), and String (`itemName = 'Notebook'`), then print all 4 values in order.",
             purpose: "Distinguish primitive data types (Integer, Real/Float, Character, String) and enforce immutable constants alongside mutable variables.",
             ipo: {
               input: ["Constant TAX_RATE (Real: 0.05)", "itemCount (Integer: 4)", "gradeCode (Character: 'A')", "itemName (String: 'Notebook')"],
@@ -559,7 +559,7 @@
             id: "u1_c1",
             type: "Challenge",
             title: "Challenge 1: Rectangle Area",
-            description: "Create variables width (set to 8) and height (set to 5). Multiply them and print the area.",
+            description: "Create variables `width` (set to `8`) and `height` (set to `5`). Multiply them and print the area.",
             purpose: "Compute the area of a rectangle from two stored integer dimensions.",
             ipo: {
               input: ["width = 8", "height = 5"],
@@ -595,7 +595,7 @@
             id: "u1_c2",
             type: "Challenge",
             title: "Challenge 2: Receipt Total",
-            description: "Store price as 15 and tax as 3 in variables. Add them together and print the total 18.",
+            description: "Store `price` as 15 and `tax` as 3 in variables. Add them together and print the total.",
             purpose: "Sum a base item price and tax amount to display the final receipt total.",
             ipo: {
               input: ["price = 15", "tax = 3"],
@@ -631,7 +631,7 @@
             id: "u1_c3",
             type: "Challenge",
             title: "Challenge 3: Input and Text Composition",
-            description: "Ask for a person's name, then print the greeting twice: first by concatenating text with text_join, then by interpolating the name. Compare the generated Python f-string and JavaScript template literal.",
+            description: "Ask for a person's name, then print the greeting twice: first by concatenating text with `text_join`, then by interpolating the name. Compare the generated Python f-string and JavaScript template literal.",
             purpose: "Collect text input and compose formatted output using both concatenation and interpolation.",
             ipo: {
               input: ["A name entered by the user"],
@@ -698,11 +698,11 @@
           {
             id: "u1_l3",
             type: "Lesson",
-            title: "Lesson 3: Internal & External Docs",
-            description: "Add at least 2 '# comment' blocks (Documentation category) explaining the perimeter calculation, AND complete the Program Summary & User Guide in the Docs & Debug tab. Run Code to verify.",
+            title: "Lesson 3: Internal and External Docs",
+            description: "Add at least 2 `# comment` blocks from the Documentation category to explain the perimeter calculation. Complete the Program Summary and User Guide in the Docs and Debug tab. Run Code to verify.",
             purpose: "Practice writing internal code comments explaining why steps occur and external user-facing documentation summarizing program behavior.",
             ipo: {
-              input: ["length = 6", "width = 4", "Internal comments & External documentation"],
+              input: ["length = 6", "width = 4", "Internal comments and External documentation"],
               process: ["Compute perimeter = 2 * (length + width)"],
               output: ["20"]
             },
@@ -765,7 +765,7 @@
         ]
       },
       {
-        unit: "Unit 2: Foundations & Design",
+        unit: "Unit 2: Foundations and Design",
         tasks: [
           {
             id: "u0_l1",
@@ -784,14 +784,14 @@
               "1. Write source code in a Source Code Editor",
               "2. Translate source code (Compiler -> object code, OR Interpreter -> run line by line)",
               "3. Link object code + libraries into an executable (Linker)",
-              "4. Test and inspect execution using a Debugger & Console"
+              "4. Test and inspect execution using a Debugger and Console"
             ],
             flowchart: [
               { type: "start", text: "Start: Source Code" },
-              { type: "process", text: "Editor: Write & format code" },
+              { type: "process", text: "Editor: Write and format code" },
               { type: "decision", text: "Compiled or Interpreted?" },
               { type: "process", text: "Compiler + Linker -> Executable  |  Interpreter -> Direct Run" },
-              { type: "io", text: "Debugger & Console Output" },
+              { type: "io", text: "Debugger and Console Output" },
               { type: "end", text: "End" }
             ]
           },
@@ -800,7 +800,7 @@
             type: "Lesson",
             mode: "interactive",
             activityType: "algo_design",
-            title: "Lesson 5: Algorithm Analysis & Design",
+            title: "Lesson 5: Algorithm Analysis and Design",
             description: "Analyze a sequential algorithm in plain language, trace its output before coding, and identify its Input/Processing/Output (IPO) components.",
             purpose: "Explain what a simple sequential algorithm accomplishes and trace how its input is processed into output.",
             ipo: {
@@ -826,7 +826,7 @@
             type: "Lesson",
             mode: "interactive",
             activityType: "algorithm_foundations",
-            title: "Lesson 6: Algorithms, IPO & Pseudocode",
+            title: "Lesson 6: Algorithms, IPO and Pseudocode",
             description: "Define an algorithm, analyze two different sequential algorithms, identify their IPO components, and write pseudocode for a small input-processing-output problem.",
             purpose: "Build algorithm literacy by describing a variety of algorithms, planning IPO steps, and writing a correctly sequenced solution.",
             ipo: {
@@ -874,13 +874,13 @@
         ]
       },
       {
-        unit: "Unit 3: Testing, Debugging & Revision",
+        unit: "Unit 3: Testing, Debugging and Revision",
         tasks: [
           {
             id: "u2_c1",
             type: "Challenge",
             title: "Challenge 4: Test, Debug, and Revise",
-            description: "The starter should calculate a $3 service fee plus $2 per item. Run all three test cases: quantity 2 happens to match, while 0 and 4 expose a logic error. Revise the arithmetic and rerun the tests.",
+            description: "The starter should calculate a $3 `service fee` plus $2 per `item`. Run all three test cases: quantity 2 happens to match, while quantity 0 and quantity 4 expose a logic error. Revise the arithmetic and rerun the tests.",
             purpose: "Choose useful test data, compare actual output with expected results, identify a logic error, and revise the algorithm.",
             ipo: {
               input: ["Quantity values 0 and 4"],
@@ -1005,7 +1005,7 @@
     `;
 
     /* ==========================================================================
-       APPLICATION STATE & LOCAL STORAGE
+       APPLICATION STATE and LOCAL STORAGE
        ========================================================================== */
     const STORAGE_KEY = "sp1_blockly_progress_v1";
 
@@ -1173,7 +1173,7 @@
     }
 
     /* ==========================================================================
-       BLOCKLY INITIALIZATION & TASK SWITCHING
+       BLOCKLY INITIALIZATION and TASK SWITCHING
        ========================================================================== */
     let blocklyResizeRaf = null;
     function resizeBlockly() {
@@ -1539,7 +1539,7 @@
               ${task.mode === "interactive" ? "Open Activity" : "Open Blocks"}
             </button>
           </div>
-          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(task.purpose || task.description)}</p>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${task.purpose ? escapeHtml(task.purpose) : formatDescription(task.description)}</p>
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
@@ -1939,7 +1939,7 @@ OUTPUT total</pre>
 
       document.getElementById("taskUnitLabel").textContent = task.unit;
       document.getElementById("taskTitle").textContent = task.title;
-      document.getElementById("taskDescription").textContent = task.description;
+      document.getElementById("taskDescription").innerHTML = formatDescription(task.description);
 
       const isDone = state.completed.includes(task.id);
       const statusBadge = document.getElementById("taskStatusBadge");
@@ -2035,6 +2035,11 @@ OUTPUT total</pre>
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    // Descriptions support inline code using single backticks, not full Markdown.
+    function formatDescription(description) {
+      return escapeHtml(description).replace(/`([^`\n]+)`/g, '<code class="font-mono bg-slate-100 dark:bg-slate-800 rounded px-1">$1</code>');
     }
 
     function highlightCode(code, lang) {
@@ -2328,7 +2333,7 @@ OUTPUT total</pre>
     }
 
     /* ==========================================================================
-       SAFE CODE EXECUTION & AUTOMATED VERIFICATION
+       SAFE CODE EXECUTION and AUTOMATED VERIFICATION
        ========================================================================== */
     function runAndVerify() {
       const task = ALL_TASKS.find(t => t.id === state.currentTaskId);
@@ -2601,7 +2606,7 @@ OUTPUT total</pre>
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         } else if (missingDocs) {
-          checkMsgEl.textContent = "Complete both the External Program Summary and User Guide (15+ chars each) in the Docs & Debug tab.";
+          checkMsgEl.textContent = "Complete both the External Program Summary and User Guide (15+ chars each) in the Docs and Debug tab.";
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         }
@@ -2609,7 +2614,7 @@ OUTPUT total</pre>
     }
 
     /* ==========================================================================
-       UI RENDERING (CURRICULUM SIDEBAR & PROGRESS)
+       UI RENDERING (CURRICULUM SIDEBAR and PROGRESS)
        ========================================================================== */
     function renderCurriculumNav() {
       const nav = document.getElementById("curriculumNav");
@@ -2887,7 +2892,7 @@ OUTPUT total</pre>
     }
 
     /* ==========================================================================
-       EVENT LISTENERS & STARTUP
+       EVENT LISTENERS and STARTUP
        ========================================================================== */
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
@@ -2912,7 +2917,7 @@ OUTPUT total</pre>
       updateProgressUI();
       loadTask(state.currentTaskId);
 
-      // Workspace Actions & Tabs
+      // Workspace Actions and Tabs
       document.getElementById("tabDesignBtn").addEventListener("click", () => setCenterTab("design"));
       document.getElementById("tabBlocksBtn").addEventListener("click", () => setCenterTab("blocks"));
       document.getElementById("tabDocsBtn").addEventListener("click", () => {
