@@ -12,7 +12,7 @@
       darkMode: 'class'
     };
   </script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Inter and JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -95,7 +95,7 @@
       filter: invert(0.85) brightness(1.1);
     }
 
-    /* Syntax Highlighting Tokens (Light & Dark) */
+    /* Syntax Highlighting Tokens (Light and Dark) */
     .tok-keyword {
       color: #7c3aed;
       font-weight: 500;
@@ -219,7 +219,7 @@
   <!-- Main Three Column Learning Workspace -->
   <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:min-h-0 overflow-hidden">
 
-    <!-- Left Sidebar: Curriculum Units & Tasks -->
+    <!-- Left Sidebar: Curriculum Units and Tasks -->
     <aside
       class="lg:col-span-3 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 lg:min-h-0 overflow-y-auto flex flex-col gap-5">
       <div class="rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/30 p-3 space-y-2 text-xs">
@@ -233,7 +233,7 @@
       <div id="curriculumNav" class="space-y-5"></div>
     </aside>
 
-    <!-- Center Column: Task Prompt & Workspace -->
+    <!-- Center Column: Task Prompt and Workspace -->
     <section
       class="lg:col-span-5 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 min-h-[540px] lg:min-h-0">
       <!-- Task Instructions Banner -->
@@ -289,7 +289,7 @@
         </div>
       </div>
 
-      <!-- Tab 1: Algorithm Analysis, IPO Chart, Pseudocode & Flowchart -->
+      <!-- Tab 1: Algorithm Analysis, IPO Chart, Pseudocode and Flowchart -->
       <div id="designPanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
 
       <!-- Tab 2: Blockly Injection Container -->
@@ -300,11 +300,11 @@
       <!-- Tab 2 Alt: Interactive Concept / Analysis Lab (Non-Blockly Tasks) -->
       <div id="interactivePanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
 
-      <!-- Tab 3: Internal/External Documentation & Formal Debugging/Error Classification -->
+      <!-- Tab 3: Internal/External Documentation and Formal Debugging/Error Classification -->
       <div id="docsDebugPanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
     </section>
 
-    <!-- Right Column: Live Generated Code & Output Console -->
+    <!-- Right Column: Live Generated Code and Output Console -->
     <section class="lg:col-span-4 flex flex-col bg-white dark:bg-slate-900 lg:min-h-0 overflow-y-auto">
       <!-- Top Half: Live Code Viewer -->
       <div class="flex-1 flex flex-col border-b border-slate-200 dark:border-slate-800 min-h-[250px] lg:min-h-0">
@@ -328,7 +328,7 @@
           class="flex-1 p-4 text-xs text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-950 overflow-auto leading-relaxed"></pre>
       </div>
 
-      <!-- Bottom Half: Program Output & Verification Feedback -->
+      <!-- Bottom Half: Program Output and Verification Feedback -->
       <div class="flex-1 flex flex-col min-h-[260px] lg:min-h-0">
         <div
           class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
@@ -461,7 +461,7 @@
        ========================================================================== */
     const CURRICULUM = [
       {
-        unit: "Unit 1: Selection & Boolean Logic",
+        unit: "Unit 1: Selection and Boolean Logic",
         tasks: [
           {
             id: "u2_l1",
@@ -539,7 +539,7 @@
         ]
       },
       {
-        unit: "Unit 2: Iteration & Algorithmic Idioms",
+        unit: "Unit 2: Iteration and Algorithmic Idioms",
         tasks: [
           {
             id: "u3_l1",
@@ -612,7 +612,7 @@
         ]
       },
       {
-        unit: "Unit 3: IPO Modules, Integrated Programs & Debugging",
+        unit: "Unit 3: IPO Modules, Integrated Programs and Debugging",
         tasks: [
           {
             id: "u4_l1",
@@ -768,7 +768,7 @@
     `;
 
     /* ==========================================================================
-       APPLICATION STATE & LOCAL STORAGE
+       APPLICATION STATE and LOCAL STORAGE
        ========================================================================== */
     const STORAGE_KEY = "sp2_blockly_progress_v1";
 
@@ -936,7 +936,7 @@
     }
 
     /* ==========================================================================
-       BLOCKLY INITIALIZATION & TASK SWITCHING
+       BLOCKLY INITIALIZATION and TASK SWITCHING
        ========================================================================== */
     let blocklyResizeRaf = null;
     function resizeBlockly() {
@@ -1743,7 +1743,7 @@
     }
 
     /* ==========================================================================
-       SAFE CODE EXECUTION & AUTOMATED VERIFICATION
+       SAFE CODE EXECUTION and AUTOMATED VERIFICATION
        ========================================================================== */
     function runAndVerify() {
       const task = ALL_TASKS.find(t => t.id === state.currentTaskId);
@@ -2026,7 +2026,7 @@
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         } else if (missingDocs) {
-          checkMsgEl.textContent = "Complete both the External Program Summary and User Guide (15+ chars each) in the Docs & Debug tab.";
+          checkMsgEl.textContent = "Complete both the External Program Summary and User Guide (15+ chars each) in the Docs and Debug tab.";
           checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
           checkDetailsEl.classList.add("hidden");
         }
@@ -2034,7 +2034,7 @@
     }
 
     /* ==========================================================================
-       UI RENDERING (CURRICULUM SIDEBAR & PROGRESS)
+       UI RENDERING (CURRICULUM SIDEBAR and PROGRESS)
        ========================================================================== */
     function renderCurriculumNav() {
       const nav = document.getElementById("curriculumNav");
@@ -2313,7 +2313,7 @@
     }
 
     /* ==========================================================================
-       EVENT LISTENERS & STARTUP
+       EVENT LISTENERS and STARTUP
        ========================================================================== */
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
@@ -2338,7 +2338,7 @@
       updateProgressUI();
       loadTask(state.currentTaskId);
 
-      // Workspace Actions & Tabs
+      // Workspace Actions and Tabs
       document.getElementById("tabDesignBtn").addEventListener("click", () => setCenterTab("design"));
       document.getElementById("tabBlocksBtn").addEventListener("click", () => setCenterTab("blocks"));
       document.getElementById("tabDocsBtn").addEventListener("click", () => {
