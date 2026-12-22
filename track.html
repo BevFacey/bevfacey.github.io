@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alberta CTS Credit Tracker</title>
+  <!-- Cytoscape.js & Dagre Layout -->
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+  <script src="https://unpkg.com/dagre@0.8.5/dist/dagre.min.js"></script>
+  <script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --btn-hover: #f1f5f9;
+      --active-bg: #0f172a;
+      --active-text: #ffffff;
+      --legend-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --btn-hover: #334155;
+      --active-bg: #3b82f6;
+      --active-text: #ffffff;
+      --legend-bg: rgba(30, 41, 59, 0.94);
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; transition: background 0.2s, color 0.2s; }
+
+    /* Top Header & Auth Bar */
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .auth-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .auth-bar input[type="email"],
+    .auth-bar input[type="text"] {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.875rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    button {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    button:hover { background: var(--btn-hover); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { filter: brightness(0.92); }
+    button.active { background: var(--active-bg); color: var(--active-text); border-color: var(--active-bg); }
+    button.danger { color: #dc2626; border-color: #fca5a5; }
+    body.dark button.danger { color: #f87171; border-color: #7f1d1d; }
+
+    /* Banner */
+    #banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      border-bottom: 1px solid #fcd34d;
+      text-align: center;
+      font-weight: 500;
+    }
+    #banner.success { background: #dcfce7; color: #166534; border-color: #86efac; }
+    body.dark #banner { background: #451a03; color: #fde68a; border-color: #92400e; }
+    body.dark #banner.success { background: #052e16; color: #86efac; border-color: #166534; }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      font-size: 0.85rem;
+      z-index: 9;
+    }
+    .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .filter-group span { font-weight: 600; color: var(--muted); margin-right: 4px; }
+    .stats { margin-left: auto; font-weight: 600; color: var(--text); display: flex; gap: 12px; align-items: center; }
+
+    /* Main Graph Area */
+    #cy-wrapper { position: relative; flex: 1; width: 100%; overflow: hidden; }
+    #cy { width: 100%; height: 100%; }
+    #empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Legend Overlay */
+    .legend {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: var(--legend-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .legend-row { display: flex; align-items: center; gap: 8px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid #475569; }
+    .tooltip {
+      position: absolute;
+      display: none;
+      background: #0f172a;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      pointer-events: none;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Course Detail Modal */
+    #modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    #modal {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px 24px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal-header h2 { margin: 4px 0 0; font-size: 1.2rem; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--border);
+      color: var(--text);
+      margin-right: 4px;
+    }
+    .section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+    .prereq-link {
+      display: inline-block;
+      margin: 2px 6px 2px 0;
+      padding: 3px 8px;
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+    .prereq-link:hover { background: rgba(59, 130, 246, 0.25); }
+    .override-group { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    ul.outcomes { margin: 4px 0 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.45; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">Alberta CTS Credit Tracker</div>
+    <div class="auth-bar">
+      <input type="email" id="emailInput" placeholder="Student email" />
+      <input type="text" id="idInput" placeholder="Student number" />
+      <label class="remember-label" title="Save email & student ID in localStorage">
+        <input type="checkbox" id="rememberMe" /> Remember me
+      </label>
+      <button class="primary" onclick="loadStudentRecord(true)">Log In</button>
+      <button class="danger" id="logoutBtn" style="display:none;" onclick="logOut()">Log Out</button>
+      <button onclick="resetLocalOverrides()" title="Clear all locally overridden statuses">Reset Local</button>
+      <button id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle dark mode">Dark</button>
+    </div>
+  </header>
+
+  <div id="banner"></div>
+
+  <div class="toolbar">
+    <div class="filter-group" id="streamFilters">
+      <span>Streams:</span>
+    </div>
+    <div class="filter-group" id="levelFilters">
+      <span>Levels:</span>
+    </div>
+    <div class="stats">
+      <span id="statCompleted">Completed: 0</span>
+      <span id="statInProgress">In Progress: 0</span>
+      <button onclick="cy && cy.fit(undefined, 30)">Fit View</button>
+    </div>
+  </div>
+
+  <div id="cy-wrapper">
+    <div id="cy"></div>
+    <div id="empty-state">Select a stream above or log in to automatically display streams with completed courses.</div>
+    <div id="tooltip" class="tooltip"></div>
+    <div class="legend">
+      <div class="legend-row"><div class="swatch" style="background:#bbf7d0; border-color:#16a34a;"></div> Completed</div>
+      <div class="legend-row"><div class="swatch" style="background:#fde68a; border-color:#d97706;"></div> In Progress</div>
+      <div class="legend-row"><div class="swatch" style="background:#ffffff; border-color:#334155;"></div> Unlocked</div>
+      <div class="legend-row"><div class="swatch" style="background:#e2e8f0; border-color:#94a3b8;"></div> Locked (Prereqs needed)</div>
+      <div class="legend-row"><div class="swatch" style="background:#fff; border-color:#dc2626; border-width:2px;"></div> Project / Practicum</div>
+      <div class="legend-row" style="margin-top:2px; color:var(--muted);">â–­ 1000 &nbsp; â—¯ 2000 &nbsp; â—‡ 3000</div>
+    </div>
+  </div>
+
+  <!-- Course Detail Modal -->
+  <div id="modal-backdrop" onclick="closeModal()">
+    <div id="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div id="modalBadges"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button onclick="closeModal()">âœ•</button>
+      </div>
+      <div class="section-title">Summary</div>
+      <p id="modalSummary" style="margin:0; font-size:0.9rem; line-height:1.5;"></p>
+
+      <div class="section-title">Prerequisites</div>
+      <div id="modalPrereqs"></div>
+
+      <div class="section-title">Outcomes</div>
+      <ul id="modalOutcomes" class="outcomes"></ul>
+
+      <div class="section-title">Local Status Override</div>
+      <div class="override-group" id="modalOverrideButtons"></div>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4towzLzT8h6ke9ZukeMn04DX3j4o1Xpnj2MKvJkveeaUU2-5Mhsx89H9DMMFOuPfUIQ/exec";
+    const STREAMS = ["CSE", "NET", "ELT", "INF", "DES", "COM"];
+    const LEVELS = [1000, 2000, 3000];
+
+    const COURSE_DATA = [
+    // CSE - 1000
+    { code: "CSE1010", name: "Computer Science 1", stream: "CSE", level: 1000, credits: 1, type: "standard", summary: "Introductory understanding of computer science, algorithms, and systems.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. identify and describe the nature, approaches and areas of interest of computer science"] },
+    { code: "CSE1110", name: "Structured Programming 1", stream: "CSE", level: 1000, credits: 1, type: "standard", summary: "Write simple structured algorithms and programs that input, process, and output data.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. demonstrate introductory structured programming skills by writing sequential algorithms"] },
+    { code: "CSE1120", name: "Structured Programming 2", stream: "CSE", level: 1000, credits: 1, type: "standard", summary: "Add selection and iteration control flow mechanisms and basic modularity.", prerequisites: ["CSE1110"], prerequisiteRule: "ALL", outcomes: ["1. use selection and iteration structures and processing idioms"] },
+    { code: "CSE1210", name: "Client-side Scripting 1", stream: "CSE", level: 1000, credits: 1, type: "standard", summary: "Introduction to Internet computing using markup scripting.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. demonstrate an understanding of the general architecture of the Internet as it pertains to client-side scripting"] },
+    { code: "CSE1220", name: "Client-side Scripting 2", stream: "CSE", level: 1000, credits: 1, type: "standard", summary: "More advanced markup techniques and introductory Web-specific scripting languages for dynamic client-side sites.", prerequisites: ["CSE1210"], prerequisiteRule: "ALL", outcomes: ["1. compare and contrast static and dynamic client-side scripting", "3. describe the general nature and purpose of Internet-oriented scripting languages"] },
+    { code: "CSE1910", name: "CSE Project A", stream: "CSE", level: 1000, credits: 1, type: "project", summary: "Introductory project design and management connecting to at least two CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. identify the connection between this project course and two or more CTS courses"] },
+
+    // CSE - 2000
+    { code: "CSE2010", name: "Computer Science 2", stream: "CSE", level: 2000, credits: 1, type: "standard", summary: "Explore machine-level architecture (von Neumann systems) and developments in computer technology.", prerequisites: ["CSE1010", "CSE1120"], prerequisiteRule: "ALL", outcomes: ["1. identify and describe past, present and potential developments in computer technology"] },
+    { code: "CSE2110", name: "Procedural Programming 1", stream: "CSE", level: 2000, credits: 1, type: "standard", summary: "Refine algorithms into discrete input, processing, and output modules.", prerequisites: ["CSE1120"], prerequisiteRule: "ALL", outcomes: ["1. analyze and refine modules into manageable submodules"] },
+    { code: "CSE2120", name: "Data Structures 1", stream: "CSE", level: 2000, credits: 1, type: "standard", summary: "Design, code, and debug programs using arrays and records.", prerequisites: ["CSE2110"], prerequisiteRule: "ALL", outcomes: ["1. analyze and represent the nature, structure and utility of fundamental data types"] },
+    { code: "CSE2130", name: "Files & File Structures 1", stream: "CSE", level: 2000, credits: 1, type: "standard", summary: "Store and retrieve data using external files on secondary storage devices.", prerequisites: ["CSE2120"], prerequisiteRule: "ALL", outcomes: ["1. organize data for efficient external file handling"] },
+    { code: "CSE2140", name: "Second Language Programming 1", stream: "CSE", level: 2000, credits: 1, type: "standard", summary: "Transition to a second, more demanding programming language.", prerequisites: ["CSE1120", "CSE2110"], prerequisiteRule: "ANY", outcomes: ["1. develop structured/modular skills in a second programming language"] },
+    { code: "CSE2210", name: "Client-side Scripting 3", stream: "CSE", level: 2000, credits: 1, type: "standard", summary: "Employ procedural programming techniques and fundamental data structures to create dynamic client-side sites.", prerequisites: ["CSE1220", "CSE1120"], prerequisiteRule: "ALL", outcomes: ["1. demonstrate basic procedural programming approaches for Internet scripting", "4. design scripts using subprograms and fundamental data structures"] },
+    { code: "CSE2910", name: "CSE Project B", stream: "CSE", level: 2000, credits: 1, type: "project", summary: "Intermediate project connecting to at least two CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. identify the connection between this project course and two or more CTS courses"] },
+
+    // CSE - 3000
+    { code: "CSE3010", name: "Computer Science 3", stream: "CSE", level: 3000, credits: 1, type: "standard", summary: "Advanced computer science concepts, social/ethical issues, and the information revolution.", prerequisites: ["CSE2010", "CSE2110"], prerequisiteRule: "ALL", outcomes: ["1. analyze and explain the historical roots and general nature of the information revolution"] },
+    { code: "CSE3020", name: "Computer Science 4", stream: "CSE", level: 3000, credits: 1, type: "standard", summary: "Study standard abstract data types and advanced algorithms.", prerequisites: ["CSE3010", "CSE3110"], prerequisiteRule: "ALL", outcomes: ["1. apply standard abstract data types"] },
+    { code: "CSE3110", name: "Iterative Algorithms 1", stream: "CSE", level: 3000, credits: 1, type: "standard", summary: "Analyze and implement common iterative search, sort, and merge algorithms.", prerequisites: ["CSE2120"], prerequisiteRule: "ALL", outcomes: ["1. compare and contrast search, sort and merge algorithms"] },
+    { code: "CSE3120", name: "Object-Oriented Programming 1", stream: "CSE", level: 3000, credits: 1, type: "standard", summary: "Introduction to classes, objects, encapsulation, and OOP design.", prerequisites: ["CSE2110"], prerequisiteRule: "ALL", outcomes: ["1. design and implement object-oriented programs"] },
+    { code: "CSE3130", name: "Object-Oriented Programming 2", stream: "CSE", level: 3000, credits: 1, type: "standard", summary: "UML design, abstract classes, templates, containment, and inheritance.", prerequisites: ["CSE3120"], prerequisiteRule: "ALL", outcomes: ["1. apply inheritance, containment, and UML design"] },
+    { code: "CSE3210", name: "Server-side Scripting 1", stream: "CSE", level: 3000, credits: 1, type: "standard", summary: "Craft dynamic Web sites using server-side scripting and databases.", prerequisites: ["CSE2210", "CSE2110", "CSE2120"], prerequisiteRule: "ALL", outcomes: ["1. demonstrate an understanding of the key features of server-side environments"] },
+    { code: "CSE3910", name: "CSE Project D", stream: "CSE", level: 3000, credits: 1, type: "project", summary: "Advanced project connecting to at least two CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. identify the connection between this project course and two or more CTS courses"] },
+    { code: "CSE3920", name: "CSE Project E", stream: "CSE", level: 3000, credits: 1, type: "project", summary: "Advanced project connecting to at least two CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. identify the connection between this project course and two or more CTS courses"] },
+
+    // NET
+    { code: "NET1010", name: "Digital Technology 1", stream: "NET", level: 1000, credits: 1, type: "standard", summary: "Introductory digital logic principles and lab safety procedures.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. follow lab safety and ESD precautions around IC chips"] },
+    { code: "NET2010", name: "Digital Technology 2", stream: "NET", level: 2000, credits: 1, type: "standard", summary: "Small-scale TTL and CMOS integrated technology and logic design.", prerequisites: ["NET1010"], prerequisiteRule: "ALL", outcomes: ["1. prototype combinational and sequential logic solutions"] },
+    { code: "NET2060", name: "Network Protocols", stream: "NET", level: 2000, credits: 1, type: "standard", summary: "Upper-layer protocol suites and TCP/IP client configuration.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. describe and compare standard networking protocol suites"] },
+    { code: "NET2070", name: "Local Area Networks", stream: "NET", level: 2000, credits: 1, type: "standard", summary: "Design, implement, and troubleshoot a small Ethernet LAN.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. apply a general strategy to design and troubleshoot a LAN"] },
+    { code: "NET3010", name: "Digital Technology 3", stream: "NET", level: 3000, credits: 1, type: "standard", summary: "Applications and prototypes of large-scale integrated circuits (LSICs).", prerequisites: ["NET2010"], prerequisiteRule: "ALL", outcomes: ["1. identify functions of integrated circuits and digital memories"] },
+    { code: "NET3030", name: "Microprocessors", stream: "NET", level: 3000, credits: 1, type: "standard", summary: "Compare internal architectures and program microprocessors using instruction sets.", prerequisites: ["NET2010"], prerequisiteRule: "ALL", outcomes: ["1. compare internal architecture between microprocessor families"] },
+    { code: "NET3040", name: "Microprocessor Interface", stream: "NET", level: 3000, credits: 1, type: "standard", summary: "Interface microprocessors/microcontrollers with real-world applications.", prerequisites: ["NET3030"], prerequisiteRule: "ALL", outcomes: ["1. safely interface computers to real-world applications"] },
+    { code: "NET3100", name: "Network Media & Devices, Security", stream: "NET", level: 3000, credits: 1, type: "standard", summary: "Connectivity strategies for linking computers and security devices on a LAN.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. apply cabling, connector, and network security standards"] },
+
+    // ELT
+    { code: "ELT1010", name: "Electro-assembly 1", stream: "ELT", level: 1000, credits: 1, type: "standard", summary: "Basic electronic assembly, soldering, and circuit safety.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. demonstrate safe soldering and assembly techniques"] },
+    { code: "ELT2010", name: "Robotics 1", stream: "ELT", level: 2000, credits: 1, type: "standard", summary: "Design, build, and program basic robotic systems.", prerequisites: ["ELT1010"], prerequisiteRule: "ALL", outcomes: ["1. assemble and control a basic robotic mechanism"] },
+    { code: "ELT3010", name: "Robotics 2", stream: "ELT", level: 3000, credits: 1, type: "standard", summary: "Advanced sensor integration and autonomous robotics.", prerequisites: ["ELT2010"], prerequisiteRule: "ALL", outcomes: ["1. integrate sensors and feedback loops into a robot"] },
+
+    // INF
+    { code: "INF1030", name: "Word Processing 1", stream: "INF", level: 1000, credits: 1, type: "standard", summary: "Create and format basic business and personal documents.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. format standard documents efficiently"] },
+    { code: "INF1050", name: "Database 1", stream: "INF", level: 1000, credits: 1, type: "standard", summary: "Flat-file database structure and management.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. design and use a basic flat-file database"] },
+    { code: "INF1910", name: "INF Project A", stream: "INF", level: 1000, credits: 1, type: "project", summary: "Introductory INF project connecting to at least two CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. connect project to at least two CTS courses"] },
+    { code: "INF2070", name: "Database 2", stream: "INF", level: 2000, credits: 1, type: "standard", summary: "Relational database structure and management.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. design and manage relational database tables"] },
+    { code: "INF2090", name: "Correspondence", stream: "INF", level: 2000, credits: 1, type: "standard", summary: "Formatting and etiquette for electronic and written correspondence.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. apply workstation routines and correspondence etiquette"] },
+    { code: "INF2910", name: "INF Project B", stream: "INF", level: 2000, credits: 1, type: "project", summary: "Intermediate INF project connecting to at least two CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. connect project to at least two CTS courses"] },
+    { code: "INF2920", name: "INF Project C", stream: "INF", level: 2000, credits: 1, type: "project", summary: "Intermediate project connecting at least two CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. connect project to at least two CTS courses"] },
+    { code: "INF2950", name: "INF Intermediate Practicum", stream: "INF", level: 2000, credits: 1, type: "practicum", summary: "Apply prior learning toward an external credential or articulation.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. demonstrate skills required by an external organization"] },
+    { code: "INF3010", name: "Hardware & Software Analysis", stream: "INF", level: 3000, credits: 1, type: "standard", summary: "Evaluate and analyze computer hardware and software configurations.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. evaluate hardware and software configurations"] },
+    { code: "INF3910", name: "INF Project D", stream: "INF", level: 3000, credits: 1, type: "project", summary: "Advanced INF project connecting to at least two CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. connect project to at least two CTS courses"] },
+
+    // DES
+    { code: "DES1010", name: "Sketch, Draw & Model", stream: "DES", level: 1000, credits: 1, type: "standard", summary: "Fundamental sketching, drawing, and modelling techniques for design.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. apply design process fundamentals"] },
+    { code: "DES2035", name: "Technical Design 1", stream: "DES", level: 2000, credits: 1, type: "standard", summary: "Create technical drawings and specifications using CAD tools.", prerequisites: ["DES1010"], prerequisiteRule: "ALL", outcomes: ["1. produce accurate technical drawings"] },
+    { code: "DES3910", name: "DES Project D", stream: "DES", level: 3000, credits: 1, type: "project", summary: "Advanced design project extending competencies from other CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. connect advanced project to two or more CTS courses"] },
+
+    // COM
+    { code: "COM1255", name: "E-Learning & LMS", stream: "COM", level: 1000, credits: 1, type: "standard", summary: "Explore elements of e-learning within a learning management system.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. navigate and manage content within an LMS"] },
+    { code: "COM2025", name: "Electronic Layout & Publishing 1", stream: "COM", level: 2000, credits: 1, type: "standard", summary: "Design and lay out multi-page electronic publications.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. apply typography and layout principles"] },
+    { code: "COM2055", name: "Web Design 2", stream: "COM", level: 2000, credits: 1, type: "standard", summary: "Develop structured, styled multi-page websites.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. build accessible web layouts"] },
+    { code: "COM2910", name: "COM Project B", stream: "COM", level: 2000, credits: 1, type: "project", summary: "Intermediate communications project extending other CTS courses.", prerequisites: [], prerequisiteRule: "ALL", outcomes: ["1. connect project to at least two CTS courses"] },
+    { code: "COM3025", name: "Electronic Layout & Publishing 2", stream: "COM", level: 3000, credits: 1, type: "standard", summary: "Advanced publication design and prepress production.", prerequisites: ["COM2025"], prerequisiteRule: "ALL", outcomes: ["1. produce complex electronic publications"] },
+    { code: "COM3085", name: "Content Management Systems", stream: "COM", level: 3000, credits: 1, type: "standard", summary: "Install, configure, and manage a web content management system.", prerequisites: ["COM2055"], prerequisiteRule: "ALL", outcomes: ["1. deploy and customize a CMS website"] }
+  ];
+
+    // LocalStorage Keys
+    const LS_STREAMS = "cts_active_streams";
+    const LS_OVERRIDES = "cts_local_overrides";
+    const LS_CREDS = "cts_saved_credentials";
+    const LS_DARK = "cts_dark_mode";
+
+    // State
+    const savedStreamsRaw = localStorage.getItem(LS_STREAMS);
+    let activeStreams = new Set(savedStreamsRaw ? JSON.parse(savedStreamsRaw) : []); // Default: NO streams shown
+    let activeLevels = new Set(LEVELS);
+    let serverData = { completed: new Set(), inProgress: new Set() };
+    let localOverrides = JSON.parse(localStorage.getItem(LS_OVERRIDES) || "{}");
+    let isDarkMode = localStorage.getItem(LS_DARK) === "true";
+    let cy;
+
+    // Dark Mode
+    function applyDarkMode() {
+      document.body.classList.toggle("dark", isDarkMode);
+      document.getElementById("darkModeBtn").textContent = isDarkMode ? "Light" : "Dark";
+    }
+    function toggleDarkMode() {
+      isDarkMode = !isDarkMode;
+      localStorage.setItem(LS_DARK, String(isDarkMode));
+      applyDarkMode();
+      renderGraph();
+    }
+
+    // Stream persistence & button sync
+    function saveActiveStreams() {
+      localStorage.setItem(LS_STREAMS, JSON.stringify([...activeStreams]));
+    }
+    function syncStreamButtons() {
+      document.querySelectorAll("#streamFilters button[data-stream]").forEach(btn => {
+        btn.classList.toggle("active", activeStreams.has(btn.dataset.stream));
+      });
+    }
+
+    // Helpers
+    function getStatus(code) {
+      if (localOverrides[code] === "completed") return "completed";
+      if (localOverrides[code] === "in_progress") return "in_progress";
+      if (localOverrides[code] === "none") return "none";
+      if (serverData.completed.has(code)) return "completed";
+      if (serverData.inProgress.has(code)) return "in_progress";
+      return "none";
+    }
+
+    function isUnlocked(course) {
+      if (!course.prerequisites.length) return true;
+      const done = course.prerequisites.map(p => getStatus(p) === "completed");
+      return course.prerequisiteRule === "ANY" ? done.some(Boolean) : done.every(Boolean);
+    }
+
+    function showBanner(msg, isSuccess = false) {
+      const b = document.getElementById("banner");
+      b.textContent = msg;
+      b.className = isSuccess ? "success" : "";
+      b.style.display = "block";
+    }
+
+    // Build Filters
+    function initFilters() {
+      const sContainer = document.getElementById("streamFilters");
+      STREAMS.forEach(s => {
+        const btn = document.createElement("button");
+        btn.textContent = s;
+        btn.dataset.stream = s;
+        btn.className = activeStreams.has(s) ? "active" : "";
+        btn.onclick = () => {
+          activeStreams.has(s) ? activeStreams.delete(s) : activeStreams.add(s);
+          btn.classList.toggle("active");
+          saveActiveStreams();
+          renderGraph();
+        };
+        sContainer.appendChild(btn);
+      });
+
+      const lContainer = document.getElementById("levelFilters");
+      LEVELS.forEach(l => {
+        const btn = document.createElement("button");
+        btn.textContent = l;
+        btn.className = "active";
+        btn.onclick = () => {
+          activeLevels.has(l) ? activeLevels.delete(l) : activeLevels.add(l);
+          btn.classList.toggle("active");
+          renderGraph();
+        };
+        lContainer.appendChild(btn);
+      });
+    }
+
+    // Render Cytoscape Graph with strict Level Y-banding (1000 above 2000 above 3000)
+    function renderGraph() {
+      const visibleCourses = COURSE_DATA.filter(c => activeStreams.has(c.stream) && activeLevels.has(c.level));
+      const emptyState = document.getElementById("empty-state");
+
+      if (!visibleCourses.length) {
+        if (cy) { cy.destroy(); cy = null; }
+        emptyState.style.display = "flex";
+        document.getElementById("statCompleted").textContent = "Completed: 0";
+        document.getElementById("statInProgress").textContent = "In Progress: 0";
+        return;
+      }
+      emptyState.style.display = "none";
+
+      const visibleCodes = new Set(visibleCourses.map(c => c.code));
+      const elements = [];
+      let compCr = 0, progCr = 0;
+
+      visibleCourses.forEach(c => {
+        const status = getStatus(c.code);
+        if (status === "completed") compCr += c.credits;
+        if (status === "in_progress") progCr += c.credits;
+
+        const unlocked = isUnlocked(c);
+        const shape = c.level === 1000 ? "rectangle" : c.level === 2000 ? "ellipse" : "diamond";
+        const isOverride = Boolean(localOverrides[c.code]);
+
+        let bg = isDarkMode ? "#1e293b" : "#ffffff";
+        let border = isDarkMode ? "#94a3b8" : "#334155";
+        let textColor = isDarkMode ? "#f1f5f9" : "#0f172a";
+
+        if (status === "completed") {
+          bg = isDarkMode ? "#166534" : "#bbf7d0";
+          border = isDarkMode ? "#4ade80" : "#16a34a";
+          textColor = isDarkMode ? "#dcfce7" : "#052e16";
+        } else if (status === "in_progress") {
+          bg = isDarkMode ? "#92400e" : "#fde68a";
+          border = isDarkMode ? "#fbbf24" : "#d97706";
+          textColor = isDarkMode ? "#fef3c7" : "#451a03";
+        } else if (!unlocked) {
+          bg = isDarkMode ? "#0f172a" : "#e2e8f0";
+          border = isDarkMode ? "#475569" : "#94a3b8";
+          textColor = isDarkMode ? "#64748b" : "#475569";
+        }
+
+        if (c.type === "project" || c.type === "practicum") border = "#dc2626";
+
+        elements.push({
+          data: {
+            id: c.code,
+            label: c.name, // Always display full course name
+            level: c.level,
+            bg, border, textColor, shape,
+            borderStyle: isOverride ? "dashed" : "solid",
+            borderWidth: (c.type === "project" || c.type === "practicum" || isOverride) ? 2.5 : 1.5
+          }
+        });
+
+        c.prerequisites.forEach(p => {
+          if (visibleCodes.has(p)) {
+            elements.push({ data: { id: `req-${p}-${c.code}`, source: p, target: c.code, type: "prereq" } });
+          }
+        });
+      });
+
+      document.getElementById("statCompleted").textContent = `Completed: ${compCr}`;
+      document.getElementById("statInProgress").textContent = `In Progress: ${progCr}`;
+
+      if (cy) cy.destroy();
+      cy = cytoscape({
+        container: document.getElementById("cy"),
+        elements,
+        style: [
+          {
+            selector: "node",
+            style: {
+              "label": "data(label)",
+              "text-wrap": "wrap",
+              "text-max-width": "108px",
+              "text-valign": "center",
+              "text-halign": "center",
+              "font-size": "10px",
+              "color": "data(textColor)",
+              "background-color": "data(bg)",
+              "border-color": "data(border)",
+              "border-width": "data(borderWidth)",
+              "border-style": "data(borderStyle)",
+              "shape": "data(shape)",
+              "width": "130px",
+              "height": "54px",
+              "padding": "6px"
+            }
+          },
+          {
+            selector: 'edge[type="prereq"]',
+            style: {
+              "width": 1.6,
+              "line-color": isDarkMode ? "#94a3b8" : "#475569",
+              "target-arrow-color": isDarkMode ? "#94a3b8" : "#475569",
+              "target-arrow-shape": "triangle",
+              "curve-style": "bezier"
+            }
+          },
+          {
+            selector: ".dimmed",
+            style: { "opacity": 0.18 }
+          }
+        ],
+        layout: {
+          name: "dagre",
+          rankDir: "TB",
+          nodeSep: 35,
+          rankSep: 60
+        }
+      });
+
+      // Enforce strict vertical bands: 1000 above 2000 above 3000
+      // Project & practicum nodes align with the furthest-down row of their level
+      let currentY = 0;
+      const rowGap = 95;
+      const levelGap = 130;
+
+      LEVELS.forEach(lvl => {
+        const nodes = cy.nodes().filter(n => n.data("level") === lvl);
+        if (!nodes.length) return;
+
+        const standardNodes = nodes.filter(n => {
+          const c = COURSE_DATA.find(x => x.code === n.id());
+          return !c || (c.type !== "project" && c.type !== "practicum");
+        });
+        const projectNodes = nodes.difference(standardNodes);
+
+        let maxLevelY = currentY;
+        if (standardNodes.length) {
+          const ys = [...new Set(standardNodes.map(n => Math.round(n.position("y"))))].sort((a, b) => a - b);
+          standardNodes.forEach(n => {
+            const rankIdx = ys.indexOf(Math.round(n.position("y")));
+            const targetY = currentY + rankIdx * rowGap;
+            n.position("y", targetY);
+            if (targetY > maxLevelY) maxLevelY = targetY;
+          });
+        }
+
+        // Place project & practicum courses parallel to the furthest-down row of this level
+        projectNodes.forEach(n => n.position("y", maxLevelY));
+
+        currentY = maxLevelY + levelGap;
+      });
+
+      // Separate nodes that Dagre placed on different rows before banding.
+      const rows = new Map();
+      cy.nodes().forEach(n => {
+        const y = n.position("y");
+        if (!rows.has(y)) rows.set(y, []);
+        rows.get(y).push(n);
+      });
+      rows.forEach(nodes => {
+        nodes.sort((a, b) => a.position("x") - b.position("x"));
+        let rightEdge = -Infinity;
+        nodes.forEach(n => {
+          const box = n.boundingBox({ includeLabels: true, includeOverlays: false });
+          const shift = Math.max(0, rightEdge + 35 - box.x1);
+          if (shift) n.position("x", n.position("x") + shift);
+          rightEdge = box.x2 + shift;
+        });
+      });
+      cy.fit(undefined, 30);
+
+      // Tooltip & Hover path highlight
+      const tooltip = document.getElementById("tooltip");
+      cy.on("mouseover", "node", (e) => {
+        const node = e.target;
+        const c = COURSE_DATA.find(x => x.code === node.id());
+        const statusLabel =
+          status === "completed" ? " (Completed)" :
+          status === "in_progress" ? " (In Progress)" : "";
+        tooltip.textContent = `${c.code}: ${c.name}${statusLabel}`;
+        //tooltip.textContent = `${c.code}: ${c.name} (${getStatus(c.code)})`;
+        tooltip.style.display = "block";
+        const path = node.predecessors().union(node.successors()).union(node);
+        cy.elements().not(path).addClass("dimmed");
+      });
+      cy.on("mousemove", "node", (e) => {
+        tooltip.style.left = (e.renderedPosition.x + 14) + "px";
+        tooltip.style.top = (e.renderedPosition.y + 14) + "px";
+      });
+      cy.on("mouseout", "node", () => {
+        tooltip.style.display = "none";
+        cy.elements().removeClass("dimmed");
+      });
+
+      cy.on("tap", "node", (e) => openModal(e.target.id()));
+      cy.on("cxttap", "node", (e) => {
+        const code = e.target.id();
+        const curr = getStatus(code);
+        const next = curr === "none" ? "completed" : curr === "completed" ? "in_progress" : "none";
+        setOverride(code, next);
+      });
+    }
+
+    // Override helpers
+    function setOverride(code, status) {
+      if (status === "reset") delete localOverrides[code];
+      else localOverrides[code] = status;
+      localStorage.setItem(LS_OVERRIDES, JSON.stringify(localOverrides));
+      renderGraph();
+    }
+
+    function resetLocalOverrides() {
+      localOverrides = {};
+      localStorage.removeItem(LS_OVERRIDES);
+      renderGraph();
+      showBanner("Local overrides cleared.", true);
+    }
+
+    // Modal
+    function openModal(code) {
+      const c = COURSE_DATA.find(x => x.code === code);
+      if (!c) return;
+      document.getElementById("modalTitle").textContent = `${c.code}: ${c.name}`;
+      document.getElementById("modalBadges").innerHTML =
+        `<span class="badge">${c.stream}</span><span class="badge">${c.level}</span><span class="badge">${c.credits} cr</span>` +
+        (c.type !== "standard" ? `<span class="badge" style="background:#fee2e2;color:#b91c1c;">${c.type}</span>` : "");
+      document.getElementById("modalSummary").textContent = c.summary;
+
+      const prereqEl = document.getElementById("modalPrereqs");
+      if (!c.prerequisites.length) {
+        prereqEl.innerHTML = "<span style='font-size:0.85rem;color:var(--muted);'>None</span>";
+      } else {
+        const note = c.prerequisiteRule === "ANY" ? "<div style='font-size:0.78rem;color:var(--muted);margin-bottom:4px;'>Any one of:</div>" : "";
+        prereqEl.innerHTML = note + c.prerequisites.map(p => `<a class="prereq-link" onclick="openModal('${p}')">${p}</a>`).join("");
+      }
+
+      document.getElementById("modalOutcomes").innerHTML = c.outcomes.map(o => `<li>${o}</li>`).join("");
+
+      const ovEl = document.getElementById("modalOverrideButtons");
+      ovEl.innerHTML = "";
+      [
+        ["completed", "Mark Completed"],
+        ["in_progress", "Mark In Progress"],
+        ["none", "Not Started"],
+        ["reset", "Use Sheet Default"]
+      ].forEach(([val, label]) => {
+        const btn = document.createElement("button");
+        btn.textContent = label;
+        btn.onclick = () => { setOverride(c.code, val); closeModal(); };
+        ovEl.appendChild(btn);
+      });
+
+      document.getElementById("modal-backdrop").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").style.display = "none";
+    }
+
+    // Auth & Auto-enable streams with completed courses
+    async function loadStudentRecord(isManualLogin = false) {
+      const email = document.getElementById("emailInput").value.trim();
+      const studentNumber = document.getElementById("idInput").value.trim();
+      const remember = document.getElementById("rememberMe").checked;
+
+      if (!email || !studentNumber) {
+        showBanner("Enter both email and student numberâ€”currently using local mode.");
+        return;
+      }
+
+      if (remember) {
+        localStorage.setItem(LS_CREDS, JSON.stringify({ email, studentNumber }));
+      } else {
+        localStorage.removeItem(LS_CREDS);
+      }
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ email, studentNumber })
+        });
+        const data = await res.json();
+
+        if (!data.found) {
+          serverData = { completed: new Set(), inProgress: new Set() };
+          showBanner("No record found, using local mode.");
+        } else {
+          serverData = {
+            completed: new Set(data.completed || []),
+            inProgress: new Set(data.inProgress || [])
+          };
+          document.getElementById("logoutBtn").style.display = "inline-block";
+
+          // Automatically toggle on any streams that have completed courses
+          if (isManualLogin || activeStreams.size === 0) {
+            serverData.completed.forEach(code => {
+              const course = COURSE_DATA.find(c => c.code === code);
+              if (course) activeStreams.add(course.stream);
+              else {
+                // Fallback: infer stream prefix if course code isn't in catalog yet
+                const prefix = code.replace(/[0-9]/g, "").toUpperCase();
+                if (STREAMS.includes(prefix)) activeStreams.add(prefix);
+              }
+            });
+            saveActiveStreams();
+            syncStreamButtons();
+          }
+
+          showBanner(`Record loaded${data.lastUpdated ? " (Updated: " + data.lastUpdated + ")" : ""}.`, true);
+        }
+        renderGraph();
+      } catch (err) {
+        showBanner("Could not reach serverâ€”using local mode.");
+      }
+    }
+
+    function logOut() {
+      localStorage.removeItem(LS_CREDS);
+      serverData = { completed: new Set(), inProgress: new Set() };
+      activeStreams.clear();
+      saveActiveStreams();
+      syncStreamButtons();
+      document.getElementById("emailInput").value = "";
+      document.getElementById("idInput").value = "";
+      document.getElementById("rememberMe").checked = false;
+      document.getElementById("logoutBtn").style.display = "none";
+      showBanner("Logged out.", true);
+      renderGraph();
+    }
+
+    // Init
+    applyDarkMode();
+    initFilters();
+    const savedCredsRaw = localStorage.getItem(LS_CREDS);
+    if (savedCredsRaw) {
+      const saved = JSON.parse(savedCredsRaw);
+      document.getElementById("emailInput").value = saved.email || "";
+      document.getElementById("idInput").value = saved.studentNumber || "";
+      document.getElementById("rememberMe").checked = true;
+      loadStudentRecord(false);
+    } else {
+      renderGraph();
+    }
+  </script>
+</body>
+</html>
