@@ -680,6 +680,9 @@
         ]
       }
     ];
+    (function(){const all=Object.fromEntries(CURRICULUM.flatMap(u=>u.tasks).concat([{"id": "n2err", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "Bugs and Clean Exits", "description": "Find errors and keep your loops tidy.", "purpose": "Find errors and keep your loops tidy.", "questions": [["Your code divides by zero and stops while running. What kind of error is it?", "Run-time error|Logic error|No error"], ["A loop should count 1 to 10 but stops at 9. What kind of error?", "Logic error|Syntax error|Linker error"], ["A missing bracket stops the program from starting. What kind of error?", "Syntax error|Logic error|No error"], ["What is the clearest way to end a loop?", "Let its condition become false|Jump out from the middle|Close the browser"]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}, {"id": "n2team", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "Team Up and Stay Safe", "description": "Work with a partner: one types (driver), one checks (navigator). Swap every 10 minutes.", "purpose": "Work with a partner: one types (driver), one checks (navigator). Swap every 10 minutes.", "questions": [["Your partner is stuck. What helps most?", "Ask what they expected to happen|Grab the keyboard|Ignore it"], ["Which is a safe habit?", "Take breaks, sit well and never share passwords|Share one login|Run unknown downloads"], ["Tell what you did to help your team, and one thing you will do better."]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}, {"id": "n2path", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "Your Pathway", "description": "Connect this course to you.", "purpose": "Connect this course to you.", "questions": [["Name two interests (games, music, sports, art...) and one value that matters to you."], ["Name a job that mixes coding with one of those interests. Why might it suit you?"], ["What have you already learned or done that would help you there?"]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}]).map(t=>[t.id,t]));
+      const names={"u2_c1": "Game Rank Decisions", "u2_c2": "Who Gets the Discount?", "u3_c2": "Add Up Your Streak"};let n=0;
+      CURRICULUM.splice(0,CURRICULUM.length,...[["Make Decisions", "u2_l1 u2_l2 u2_c1 u2_c2 u2_c3"], ["Repeat Actions", "u3_l1 u3_c1 u3_c2 u3_c3 u3_c4 u4_c2"], ["Build in Parts and Debug", "u4_l1 u4_c1 n2err u4_c3"], ["You and Your Team", "n2team n2path"]].map(([unit,ids],x)=>({unit:`Unit ${x+1}: ${unit}`,tasks:ids.split(" ").map(i=>{const t=all[i];n++;t.title=`${n}. ${names[i]||t.title.replace(/^[^:]+: /,"")}`;return t})})));})();
     const ALL_TASKS = CURRICULUM.flatMap(u => u.tasks.map(t => ({ ...t, unit: u.unit })));
 
     /* ==========================================================================
@@ -1328,6 +1331,20 @@
       document.getElementById("designGoBlocksBtn")?.addEventListener("click", () => setCenterTab("blocks"));
     }
 
+    function renderCards(task,panel){
+      const a=state.activityAnswers[task.id]||(state.activityAnswers[task.id]={});
+      panel.innerHTML=task.questions.map((q,i)=>{
+        const o=q[1]&&q[1].split("|"), r=o&&o.map((_,k)=>o[(k+i+1)%o.length]);
+        const f=o?`<select data-k="q${i}" class="w-full p-2 rounded border bg-white dark:bg-slate-800"><option value="">Choose...</option>${r.map(x=>`<option ${a["q"+i]===x?"selected":""}>${escapeHtml(x)}</option>`).join("")}</select>`
+          :`<textarea data-k="q${i}" rows="3" class="w-full p-2 rounded border bg-white dark:bg-slate-800">${escapeHtml(a["q"+i]||"")}</textarea>`;
+        return `<label class="block mb-3 text-sm"><span class="block mb-1 whitespace-pre-wrap">${i+1}. ${escapeHtml(q[0])}</span>${f}</label>`}).join("");
+      panel.querySelectorAll("[data-k]").forEach(e=>e.oninput=()=>{a[e.dataset.k]=e.value;saveState()});
+    }
+    function checkCards(task){
+      const a=state.activityAnswers[task.id]||{};
+      finishInteractiveChecks(task,task.questions.map((q,i)=>{const v=(a["q"+i]||"").trim(),e=q[1]?q[1].split("|")[0]:"At least 8 words";
+        return {label:"Question "+(i+1),ok:q[1]?v===e:v.split(/\s+/).length>=8,expected:q[1]?"Correct choice":e,actual:v||"(blank)"}}),"Nice work! Task complete.");
+    }
     function renderInteractivePanel(task) {
       const panel = document.getElementById("interactivePanel");
       if (!panel) return;
@@ -1336,6 +1353,7 @@
         return;
       }
 
+      if (task.activityType === "cards") return renderCards(task,panel);
       const saved = state.activityAnswers[task.id] || {};
 
       if (task.activityType === "module_design") {
@@ -1696,6 +1714,7 @@
     }
 
     function verifyInteractiveTask(task) {
+      if (task.activityType === "cards") return checkCards(task);
       const ans = state.activityAnswers[task.id] || {};
       const consoleEl = document.getElementById("consoleOutput");
       const checkMsgEl = document.getElementById("checkMessage");
