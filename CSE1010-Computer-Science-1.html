@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer Science 1</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <!-- Google Fonts: Inter and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <!-- Google Blockly Core, Blocks, Generators, and English Messages -->
+  <script src="https://unpkg.com/blockly@10.4.3/blockly_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@10.4.3/blocks_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@10.4.3/javascript_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@10.4.3/python_compressed.js"></script>
+  <script src="https://unpkg.com/blockly@10.4.3/msg/en.js"></script>
+  <!-- QRious for fast canvas QR code generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    code,
+    pre,
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Ensure Blockly fills its container cleanly */
+    .blocklySvg {
+      background-color: #f8fafc !important;
+    }
+
+    .blocklyToolboxDiv {
+      background-color: #f1f5f9 !important;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    #blocklyDiv img,
+    #blocklyDiv svg {
+      max-width: none;
+    }
+
+    #blocklyDiv .blocklyFlyout[style*="display: none"]~.blocklyFlyoutScrollbar,
+    #blocklyDiv .blocklyFlyout[style*="display:none"]~.blocklyFlyoutScrollbar,
+    #blocklyDiv.flyout-closed .blocklyFlyoutScrollbar {
+      display: none !important;
+    }
+
+    /* Dark Mode Blockly Overrides */
+    html.dark .blocklySvg {
+      background-color: #0f172a !important;
+    }
+
+    html.dark .blocklyToolboxDiv {
+      background-color: #1e293b !important;
+      border-right: 1px solid #334155;
+      color: #e2e8f0;
+    }
+
+    html.dark .blocklyTreeLabel {
+      color: #e2e8f0;
+    }
+
+    html.dark .blocklyTreeRow:not(.blocklyTreeSelected):hover {
+      background-color: #334155 !important;
+    }
+
+    html.dark .blocklyFlyoutBackground {
+      fill: #1e293b;
+      fill-opacity: 0.95;
+    }
+
+    html.dark .blocklyScrollbarHandle {
+      fill: #475569;
+    }
+
+    html.dark #blocklyDiv pattern[id^="blocklyGridPattern"] line {
+      stroke: #1e293b !important;
+    }
+
+    html.dark .blocklyZoom image,
+    html.dark .blocklyTrash image {
+      filter: invert(0.85) brightness(1.1);
+    }
+
+    /* Syntax Highlighting Tokens (Light and Dark) */
+    .tok-keyword {
+      color: #7c3aed;
+      font-weight: 500;
+    }
+
+    .tok-constant {
+      color: #c2410c;
+      font-weight: 500;
+    }
+
+    .tok-builtin {
+      color: #0284c7;
+    }
+
+    .tok-function {
+      color: #2563eb;
+    }
+
+    .tok-string {
+      color: #15803d;
+    }
+
+    .tok-number {
+      color: #d97706;
+    }
+
+    .tok-operator {
+      color: #0f766e;
+    }
+
+    .tok-punctuation {
+      color: #64748b;
+    }
+
+    .tok-comment {
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    html.dark .tok-keyword {
+      color: #c084fc;
+    }
+
+    html.dark .tok-constant {
+      color: #fb923c;
+    }
+
+    html.dark .tok-builtin {
+      color: #38bdf8;
+    }
+
+    html.dark .tok-function {
+      color: #60a5fa;
+    }
+
+    html.dark .tok-string {
+      color: #4ade80;
+    }
+
+    html.dark .tok-number {
+      color: #fbbf24;
+    }
+
+    html.dark .tok-operator {
+      color: #2dd4bf;
+    }
+
+    html.dark .tok-punctuation {
+      color: #94a3b8;
+    }
+
+    html.dark .tok-comment {
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors">
+
+  <!-- Top Header Bar -->
+  <header
+    class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+    <div class="flex items-center gap-4">
+      <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">Computer Science 1</h1>
+      <span id="progressPill"
+        class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+        0 of 9 complete
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <label for="studentEmail" class="sr-only">Email Address</label>
+      <input id="studentEmail" type="email" placeholder="Enter your email"
+        class="px-3 py-1.5 text-sm border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent w-56 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500" />
+      <button id="openTransferBtn" type="button"
+        class="px-3 py-1.5 text-sm font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+        Save or Load
+      </button>
+      <button id="openBadgeBtn" type="button"
+        class="px-3 py-1.5 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+        Completion Badge
+      </button>
+      <button id="themeToggleBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false"
+        title="Toggle dark mode"
+        class="px-2.5 py-1.5 text-sm font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition inline-flex items-center gap-1.5">
+        <svg id="themeIconMoon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+        </svg>
+        <svg id="themeIconSun" class="w-4 h-4 hidden text-amber-400" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m15.02 6.36l-.7-.7M6.34 6.34l-.7-.7m12.72 0l-.7.7M6.34 17.66l-.7.7M12 8a4 4 0 100 8 4 4 0 000-8z" />
+        </svg>
+        <span id="themeToggleLabel" class="text-xs font-semibold">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Three Column Learning Workspace -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-0 lg:min-h-0 overflow-hidden">
+
+    <!-- Left Sidebar: Curriculum Units and Tasks -->
+    <aside
+      class="lg:col-span-3 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 lg:min-h-0 overflow-y-auto flex flex-col gap-5">
+      <div class="rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/30 p-3 space-y-2 text-xs">
+        <h2 class="font-bold text-blue-900 dark:text-blue-200">CSE1010: Course Information</h2>
+        <dl class="space-y-1 text-slate-700 dark:text-slate-300">
+          <div><dt class="inline font-semibold">Level:</dt> <dd class="inline">Introductory</dd></div>
+          <div><dt class="inline font-semibold">Prerequisite:</dt> <dd class="inline">None</dd></div>
+        </dl>
+        <p class="text-slate-600 dark:text-slate-400"><strong>Description:</strong> Explore how computers work, how to plan algorithms, and where computer science can take you.</p>
+      </div>
+      <div id="curriculumNav" class="space-y-5"></div>
+    </aside>
+
+    <!-- Center Column: Task Prompt and Workspace -->
+    <section
+      class="lg:col-span-5 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 min-h-[540px] lg:min-h-0">
+      <!-- Task Instructions Banner -->
+      <div
+        class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 p-4 flex flex-col gap-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <span id="taskUnitLabel"
+            class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Unit 1</span>
+          <span id="taskStatusBadge"
+            class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Open</span>
+        </div>
+        <h2 id="taskTitle" class="text-base font-bold text-slate-900 dark:text-slate-100">Lesson 1: Sequence and Output
+        </h2>
+        <p id="taskDescription" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          Print Hello World and print the sum of 7 plus 5. Connect the two print blocks in order.
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button id="runCodeBtn" type="button"
+              class="px-4 py-1.5 text-sm font-semibold bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition shadow-sm">
+              Run Code
+            </button>
+            <button id="resetBlocksBtn" type="button"
+              class="px-3 py-1.5 text-sm font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+              Reset
+            </button>
+          </div>
+
+          <!-- Workspace Mode Tabs -->
+          <div
+            class="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5">
+            <button id="tabDesignBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              Plan &amp; Design
+            </button>
+            <button id="tabBlocksBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition">
+              Blocks
+            </button>
+            <button id="tabDocsBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              Docs &amp; Debug
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional test input bar for tasks that accept learner-supplied values -->
+        <div id="customInputBar" class="hidden pt-1 flex items-center gap-2">
+          <label for="customTestInputs" class="text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">Test
+            Inputs:</label>
+          <input id="customTestInputs" type="text" placeholder="e.g. 10, 20, 30, 40"
+            class="flex-1 px-2.5 py-1 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded-md bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+      </div>
+
+      <!-- Tab 1: Algorithm Analysis, IPO Chart, Pseudocode and Flowchart -->
+      <div id="designPanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+      <!-- Tab 2: Blockly Injection Container -->
+      <div id="blocklyContainer" class="relative flex-1 w-full min-h-[420px] lg:min-h-0 overflow-hidden">
+        <div id="blocklyDiv" class="absolute inset-0"></div>
+      </div>
+
+      <!-- Tab 2 Alt: Interactive Concept / Analysis Lab (Non-Blockly Tasks) -->
+      <div id="interactivePanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+      <!-- Tab 3: Internal/External Documentation and Formal Debugging/Error Classification -->
+      <div id="docsDebugPanel" class="hidden flex-1 overflow-y-auto p-4 space-y-4"></div>
+    </section>
+
+    <!-- Right Column: Live Generated Code and Output Console -->
+    <section class="lg:col-span-4 flex flex-col bg-white dark:bg-slate-900 lg:min-h-0 overflow-y-auto">
+      <!-- Top Half: Live Code Viewer -->
+      <div class="flex-1 flex flex-col border-b border-slate-200 dark:border-slate-800 min-h-[250px] lg:min-h-0">
+        <div
+          class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Generated
+            Code</span>
+          <div
+            class="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+            <button id="langPythonBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition">
+              Python
+            </button>
+            <button id="langJsBtn" type="button"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              JavaScript
+            </button>
+          </div>
+        </div>
+        <pre id="codePreview"
+          class="flex-1 p-4 text-xs text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-950 overflow-auto leading-relaxed"></pre>
+      </div>
+
+      <!-- Bottom Half: Program Output and Verification Feedback -->
+      <div class="flex-1 flex flex-col min-h-[260px] lg:min-h-0">
+        <div
+          class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Program
+            Output</span>
+          <button id="clearConsoleBtn" type="button"
+            class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+            Clear
+          </button>
+        </div>
+
+        <!-- Console Output Box -->
+        <div id="consoleOutput"
+          class="flex-1 p-4 font-mono text-sm bg-white dark:bg-slate-950 text-emerald-700 dark:text-emerald-400 overflow-auto space-y-1">
+          <div class="text-slate-500 dark:text-slate-400 text-xs">Click Run Code to see output.</div>
+        </div>
+
+        <!-- Verification Feedback Box -->
+        <div id="checkFeedback"
+          class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Check
+            Result</div>
+          <p id="checkMessage" class="text-sm text-slate-700 dark:text-slate-300">Run your blocks to check your answer.
+          </p>
+          <div id="checkDetails"
+            class="mt-2 hidden text-xs font-mono bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 space-y-1 text-slate-700 dark:text-slate-200">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal 1: Save or Load Progress (File + QR Code + Link) -->
+  <div id="transferModal"
+    class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/70 hidden items-center justify-center p-4 z-50">
+    <div
+      class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Save or Load Progress</h3>
+        <button id="closeTransferBtn" type="button"
+          class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 px-2 py-1">Close</button>
+      </div>
+
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        This browser saves your work. Use a file or QR code to move it to another device.
+      </p>
+
+      <!-- File Export and Import -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="downloadSaveBtn" type="button"
+          class="px-4 py-2.5 text-sm font-semibold bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition text-center">
+          Download Save File
+        </button>
+        <label
+          class="px-4 py-2.5 text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition text-center cursor-pointer">
+          Upload Save File
+          <input id="uploadSaveInput" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+
+      <!-- QR Code and Transfer Link -->
+      <div class="border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-col sm:flex-row items-center gap-4">
+        <canvas id="transferQrCanvas"
+          class="border border-slate-200 dark:border-slate-700 rounded-xl p-2 bg-white shrink-0"></canvas>
+        <div class="space-y-2 flex-1 text-center sm:text-left">
+          <div class="text-sm font-semibold text-slate-900 dark:text-slate-100">QR Code Transfer</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">
+            Scan this QR code with another device, or copy the link below.
+          </p>
+          <button id="copyLinkBtn" type="button"
+            class="px-3.5 py-2 text-xs font-semibold bg-slate-900 dark:bg-slate-700 text-white rounded-lg hover:bg-slate-800 dark:hover:bg-slate-600 transition">
+            Copy Transfer Link
+          </button>
+          <div id="transferNotice" class="text-xs font-medium text-emerald-700 dark:text-emerald-400 hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Verifiable Completion Badge (PNG) -->
+  <div id="badgeModal"
+    class="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/70 hidden items-center justify-center p-4 z-50">
+    <div
+      class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">Verifiable Completion Badge</h3>
+        <button id="closeBadgeBtn" type="button"
+          class="text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 px-2 py-1">Close</button>
+      </div>
+
+      <div id="badgeLockAlert"
+        class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm">
+        Complete all tasks and enter your email to unlock the badge. A preview is shown below.
+      </div>
+
+      <div
+        class="flex justify-center bg-slate-100 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 overflow-auto">
+        <canvas id="badgeCanvas" width="760" height="420"
+          class="rounded-lg shadow-md max-w-full h-auto bg-white"></canvas>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <span id="badgeVerifySummary" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span>
+        <button id="downloadBadgeBtn" type="button"
+          class="px-5 py-2.5 text-sm font-semibold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition disabled:opacity-40 disabled:cursor-not-allowed">
+          Download PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       GOOGLE FORMS LOGGING CONFIGURATION (PLACEHOLDERS)
+       Create a Google Form with five Short Answer fields: Email, Course, Task, Status, and Verification Code.
+       Open the live form, inspect the page source, and copy the form action URL ending in formResponse.
+       Replace these constants with your Google Form action URL and entry IDs.
+       https://docs.google.com/forms/d/e/1FAIpQLSel36JX9lKoLKvW-fR8MGGVqhuaOSNK-_iEqzLQuzlijwQDMQ/formResponse?entry.1777485918=example@example.com&entry.713519468=course&entry.895581626=task&entry.524582597=status&entry.986487523=code
+       ========================================================================== */
+    const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSel36JX9lKoLKvW-fR8MGGVqhuaOSNK-_iEqzLQuzlijwQDMQ/formResponse";
+    const ENTRY_EMAIL = "entry.1777485918";
+    const ENTRY_COURSE = "entry.713519468";
+    const ENTRY_TASK = "entry.895581626";
+    const ENTRY_STATUS = "entry.524582597";
+    const ENTRY_CODE_HASH = "entry.986487523";
+    const BADGE_SALT = "AB_CTS_CSE1010";
+
+    /* ==========================================================================
+       STRUCTURED PROGRAMMING 1 CURRICULUM
+       ========================================================================== */
+    const CURRICULUM = [{"unit": "Unit 1: What Is Computer Science?", "tasks": [{"id": "a", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "1. What Is Computer Science?", "description": "Computer science studies how to solve problems with algorithms, then tests them on computers using code.", "purpose": "Computer science studies how to solve problems with algorithms, then tests them on computers using code.", "questions": [["What is the main goal?", "Solve problems using computation|Learn office apps|Repair phones"], ["A playlist app sorts songs. Which area is this?", "Algorithms and data structures|Computer architecture|Visual rendering"], ["Which area asks what computers can ever solve?", "Theory of computation|Interfacing|Information technology"], ["A simple machine moving between states, like a vending machine, is studied in:", "Automata|Auditory rendering|Databases"], ["Match the area: a game draws shadows.", "Visual rendering|Artificial intelligence|Automata"], ["A phone recognizes your face. Which area?", "Artificial intelligence|Theory only|Spreadsheets"], ["A touchscreen is an example of:", "Human-machine interfacing|Automata|Compilers"], ["Designing a new programming language belongs to:", "Programming methodology and languages|Hardware repair|Sales"], ["Building a school sign-up app is mainly:", "Developing an IT application|Automata theory|Chip design"]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}, {"id": "b", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "2. Myths and Real Life", "description": "Compare three fields and bust some myths.", "purpose": "Compare three fields and bust some myths.", "questions": [["Who mostly designs circuit boards and chips?", "Computer engineer|Computer scientist|IT support"], ["Who mostly sets up and supports a school network?", "IT specialist|Computer scientist|Game tester"], ["Which is most theoretical and exploratory?", "Computer science|Information technology|Help desk work"], ["Which statement is true?", "Computer science is more than programming|Computer scientists always work alone|It is just learning apps"], ["How does computer science affect daily life in an information society? Give an example."]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}]}, {"unit": "Unit 2: Algorithms and Code", "tasks": [{"id": "c", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "3. Plan Before You Code", "description": "An algorithm is a clear list of steps. IPO means input, process, output.", "purpose": "An algorithm is a clear list of steps. IPO means input, process, output.", "questions": [["For a phone bill splitter, which is the process?", "Divide the bill by the people|Type the bill|Show each share"], ["Which flowchart shape shows a decision?", "Diamond|Rectangle|Oval"], ["Which model builds in small repeated cycles with feedback?", "Iterative and incremental|Waterfall|Neither"], ["Which model finishes each stage before the next?", "Waterfall|Iterative|Random"], ["Write IPO and pseudocode for finding the cost of 3 movie tickets."]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}, {"id": "d", "type": "Challenge", "title": "4. Score Stats", "description": "Your three game scores are 7, 12 and 5. Use blocks to print the total, the mean, the lowest and the highest, in that order.", "purpose": "Practise accumulation, mean, minimum and maximum.", "expectedOutput": ["24", "8", "5", "12"], "ipo": {"input": ["7, 12, 5"], "process": ["Add, divide, compare"], "output": ["24, 8, 5, 12"]}, "pseudocode": ["SET total = 0", "ADD each score to total", "mean = total / 3", "Compare scores for min and max", "OUTPUT total, mean, min, max"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Calculate"}, {"type": "io", "text": "Print results"}, {"type": "end", "text": "End"}]}, {"id": "e", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "5. Structured Programming", "description": "Clear code uses three structures: sequence, decision and iteration (loops).", "purpose": "Clear code uses three structures: sequence, decision and iteration (loops).", "questions": [["Checking if a battery is low is:", "Decision|Sequence|Iteration"], ["Playing every song in a list is:", "Iteration|Decision|Input only"], ["Why avoid GOTO jumps?", "They make code hard to follow and fix|They use more electricity|They only work on phones"], ["Why use structured programming?", "Code is easier to read, test and change|It removes all bugs|It needs no planning"]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}]}, {"unit": "Unit 3: Languages and Machines", "tasks": [{"id": "f", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "6. Languages and Data", "description": "Programming languages are simplified, precise languages that grew along with hardware.", "purpose": "Programming languages are simplified, precise languages that grew along with hardware.", "questions": [["What is binary 1010 in decimal?", "10|5|1010"], ["What is hexadecimal F in decimal?", "15|16|6"], ["Best data type for a price like 4.99?", "Real number|Integer|Character"], ["How is a character stored?", "As a number code in bits|As a tiny picture only|As a sound"], ["Which came first?", "Machine code|Python|JavaScript"], ["In code, name = input() is which IPO step?", "Input|Process|Output"]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}, {"id": "g", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "7. Inside the Computer", "description": "In a von Neumann computer, programs and data share memory. Draw this: Input \u2192 CPU (control unit + ALU) \u21c4 Memory \u2192 Output, plus Storage.", "purpose": "In a von Neumann computer, programs and data share memory. Draw this: Input \u2192 CPU (control unit + ALU) \u21c4 Memory \u2192 Output, plus Storage.", "questions": [["Which part does the math?", "ALU|Control unit|Monitor"], ["Which part directs the steps of a program?", "Control unit|Keyboard|Speaker"], ["Which is an input device?", "Microphone|Monitor|Printer"], ["Which keeps files when power is off?", "Storage drive|RAM|CPU register"], ["Trace what happens when you press a key and a letter appears."]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}]}, {"unit": "Unit 4: You and Your Team", "tasks": [{"id": "csteam", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "8. Team Up and Stay Safe", "description": "Work with a partner: one types (driver), one checks (navigator). Swap every 10 minutes.", "purpose": "Work with a partner: one types (driver), one checks (navigator). Swap every 10 minutes.", "questions": [["Your partner is stuck. What helps most?", "Ask what they expected to happen|Grab the keyboard|Ignore it"], ["Which is a safe habit?", "Take breaks, sit well and never share passwords|Share one login|Run unknown downloads"], ["Tell what you did to help your team, and one thing you will do better."]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}, {"id": "cspath", "type": "Lesson", "mode": "interactive", "activityType": "cards", "title": "9. Your Pathway", "description": "Connect this course to you.", "purpose": "Connect this course to you.", "questions": [["Name two interests (games, music, sports, art...) and one value that matters to you."], ["Name a job that mixes coding with one of those interests. Why might it suit you?"], ["What have you already learned or done that would help you there?"]], "ipo": {"input": ["Your ideas and what you know"], "process": ["Think, choose, explain"], "output": ["Checked answers"]}, "pseudocode": ["READ each question", "ANSWER it", "CHECK and improve"], "flowchart": [{"type": "start", "text": "Start"}, {"type": "process", "text": "Answer and check"}, {"type": "end", "text": "End"}]}]}];
+
+    const ALL_TASKS = CURRICULUM.flatMap(u => u.tasks.map(t => ({ ...t, unit: u.unit })));
+
+    /* ==========================================================================
+       CLEAN STRUCTURED PROGRAMMING TOOLBOX (XML)
+       ========================================================================== */
+    const TOOLBOX_XML = `
+      <xml id="toolbox" style="display: none">
+        <category name="Output and Text" colour="#16a34a">
+          <block type="text_print">
+            <value name="TEXT"><shadow type="text"><field name="TEXT">Hello</field></shadow></value>
+          </block>
+          <block type="text"><field name="TEXT"></field></block>
+          <block type="text_join"></block>
+          <block type="text_interpolate_greeting">
+            <value name="VALUE"><shadow type="text"><field name="TEXT">Ada</field></shadow></value>
+          </block>
+          <block type="text_prompt_ext">
+            <mutation type="NUMBER"></mutation>
+            <field name="TYPE">NUMBER</field>
+            <value name="TEXT"><shadow type="text"><field name="TEXT">Enter number</field></shadow></value>
+          </block>
+          <block type="text_prompt_ext">
+            <mutation type="TEXT"></mutation>
+            <field name="TYPE">TEXT</field>
+            <value name="TEXT"><shadow type="text"><field name="TEXT">Enter text</field></shadow></value>
+          </block>
+        </category>
+        <category name="Types &amp; Constants" colour="#b45309">
+          <block type="declare_constant">
+            <field name="NAME">TAX_RATE</field>
+            <field name="TYPE">float</field>
+            <value name="VALUE"><shadow type="math_number"><field name="NUM">0.05</field></shadow></value>
+          </block>
+          <block type="get_constant">
+            <field name="NAME">TAX_RATE</field>
+          </block>
+          <block type="declare_typed_var">
+            <field name="TYPE">int</field>
+            <value name="VALUE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+          </block>
+          <block type="type_cast">
+            <field name="TYPE">int</field>
+            <value name="VALUE"><shadow type="text"><field name="TEXT">10</field></shadow></value>
+          </block>
+        </category>
+        <category name="Variables" colour="#d97706" custom="VARIABLE"></category>
+        <category name="Math" colour="#2563eb">
+          <block type="math_number"><field name="NUM">0</field></block>
+          <block type="math_arithmetic">
+            <value name="A"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+          </block>
+        </category>
+        <category name="Documentation" colour="#475569">
+          <block type="code_comment">
+            <field name="TEXT">Explain what this step does and why</field>
+          </block>
+        </category>
+      </xml>
+    `;
+
+    /* ==========================================================================
+       APPLICATION STATE and LOCAL STORAGE
+       ========================================================================== */
+    const STORAGE_KEY = "cs1_blockly_progress_v1";
+
+    let state = {
+      email: "",
+      currentTaskId: ALL_TASKS[0].id,
+      completed: [],
+      workspaces: {},
+      docs: {},
+      activityAnswers: {},
+      testLogs: {},
+      codeLang: "python",
+      darkMode: false,
+      completionDate: null
+    };
+
+    function applyTheme() {
+      const isDark = Boolean(state.darkMode);
+      document.documentElement.classList.toggle("dark", isDark);
+
+      const toggleBtn = document.getElementById("themeToggleBtn");
+      const moonIcon = document.getElementById("themeIconMoon");
+      const sunIcon = document.getElementById("themeIconSun");
+      const label = document.getElementById("themeToggleLabel");
+
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-pressed", String(isDark));
+        toggleBtn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+      }
+      if (moonIcon) moonIcon.classList.toggle("hidden", isDark);
+      if (sunIcon) sunIcon.classList.toggle("hidden", !isDark);
+      if (label) label.textContent = isDark ? "Light" : "Dark";
+    }
+
+    function updateLangButtons() {
+      const pyBtn = document.getElementById("langPythonBtn");
+      const jsBtn = document.getElementById("langJsBtn");
+      if (!pyBtn || !jsBtn) return;
+
+      const activeCls = "px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition";
+      const inactiveCls = "px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+
+      if (state.codeLang === "python") {
+        pyBtn.className = activeCls;
+        jsBtn.className = inactiveCls;
+      } else {
+        jsBtn.className = activeCls;
+        pyBtn.className = inactiveCls;
+      }
+    }
+
+    let workspace = null;
+    let isLoadingTask = false;
+
+    function loadState() {
+      // First check URL hash for QR or transfer link state
+      if (window.location.hash && window.location.hash.startsWith("#state=")) {
+        try {
+          const encoded = window.location.hash.slice(7);
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+          if (decoded && Array.isArray(decoded.completed)) {
+            state.email = decoded.email || "";
+            state.completed = decoded.completed || [];
+            state.workspaces = decoded.workspaces || {};
+            state.completionDate = decoded.completionDate || null;
+            normalizeTaskProgress();
+            saveState();
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            return;
+          }
+        } catch (err) {
+          console.warn("Invalid hash state ignored.");
+        }
+      }
+
+      // Otherwise load from localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (err) {
+        console.warn("Could not read localStorage.");
+      }
+
+      state.docs = state.docs || {};
+      state.activityAnswers = state.activityAnswers || {};
+      state.testLogs = state.testLogs || {};
+      normalizeTaskProgress();
+      if (!ALL_TASKS.some(t => t.id === state.currentTaskId)) {
+        state.currentTaskId = ALL_TASKS[0].id;
+      }
+    }
+
+    function normalizeTaskProgress() {
+      const taskIds = new Set(ALL_TASKS.map(task => task.id));
+      state.completed = Array.isArray(state.completed)
+        ? [...new Set(state.completed.filter(id => taskIds.has(id)))]
+        : [];
+      [state.workspaces, state.docs, state.activityAnswers, state.testLogs].forEach(entries => {
+        if (!entries || typeof entries !== "object" || Array.isArray(entries)) return;
+        Object.keys(entries).forEach(id => {
+          if (!taskIds.has(id)) delete entries[id];
+        });
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Could not write localStorage.");
+      }
+      updateProgressUI();
+    }
+
+    /* ==========================================================================
+       DETERMINISTIC VERIFICATION HASH (EMAIL + COMPLETION + SALT)
+       ========================================================================== */
+    function computeVerificationCode(email, completedIds, dateStr) {
+      const cleanEmail = (email || "student").trim().toLowerCase();
+      const sortedTasks = [...completedIds].sort().join(",");
+      const payload = `${cleanEmail}|${sortedTasks}|${dateStr || ""}|${BADGE_SALT}`;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < payload.length; i++) {
+        const c = payload.charCodeAt(i);
+        h1 ^= c;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (c + i);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      const partA = (h1 >>> 0).toString(16).toUpperCase().padStart(8, "0");
+      const partB = (h2 >>> 0).toString(16).toUpperCase().padStart(8, "0");
+      return `${partA}${partB}`.slice(0, 12);
+    }
+
+    /* ==========================================================================
+       GOOGLE FORM SILENT BACKGROUND LOGGER
+       ========================================================================== */
+    function logToGoogleForm(taskTitle, statusLabel) {
+      const emailVal = (state.email || "").trim();
+      if (!emailVal || !GOOGLE_FORM_ACTION_URL || GOOGLE_FORM_ACTION_URL.includes("YOUR_FORM_ID_PLACEHOLDER")) {
+        return;
+      }
+      try {
+        const formData = new URLSearchParams();
+        const codeHash = computeVerificationCode(emailVal, state.completed, state.completionDate || new Date().toISOString().slice(0, 10));
+        formData.append(ENTRY_EMAIL, emailVal);
+        formData.append(ENTRY_COURSE, "Computer Science 1");
+        formData.append(ENTRY_TASK, taskTitle);
+        formData.append(ENTRY_STATUS, statusLabel);
+        formData.append(ENTRY_CODE_HASH, codeHash);
+
+        fetch(GOOGLE_FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData.toString()
+        }).catch(() => { });
+      } catch (err) {
+        // Silent failure if offline
+      }
+    }
+
+    /* ==========================================================================
+       BLOCKLY INITIALIZATION and TASK SWITCHING
+       ========================================================================== */
+    let blocklyResizeRaf = null;
+    function resizeBlockly() {
+      if (!workspace) return;
+      if (blocklyResizeRaf !== null) {
+        cancelAnimationFrame(blocklyResizeRaf);
+      }
+      blocklyResizeRaf = requestAnimationFrame(() => {
+        blocklyResizeRaf = null;
+        if (workspace) Blockly.svgResize(workspace);
+      });
+    }
+
+    function syncFlyoutScrollbar() {
+      const blocklyDiv = document.getElementById("blocklyDiv");
+      if (!blocklyDiv || !workspace) return;
+      const toolbox = typeof workspace.getToolbox === "function" ? workspace.getToolbox() : null;
+      const flyout = toolbox && typeof toolbox.getFlyout === "function"
+        ? toolbox.getFlyout()
+        : (typeof workspace.getFlyout === "function" ? workspace.getFlyout() : null);
+      const flyoutEl = blocklyDiv.querySelector(".blocklyFlyout");
+      const elVisible = flyoutEl ? getComputedStyle(flyoutEl).display !== "none" : false;
+      const apiVisible = flyout && typeof flyout.isVisible === "function" ? flyout.isVisible() : elVisible;
+      blocklyDiv.classList.toggle("flyout-closed", !(apiVisible && elVisible));
+    }
+
+    let isExecutingRun = false;
+    let activeCenterTab = "blocks";
+
+    function registerCustomBlocks() {
+      if (Blockly.Blocks["code_comment"]) return;
+
+      const pyOrderNone = (python.Order && python.Order.NONE !== undefined) ? python.Order.NONE : 99;
+      const pyOrderAtomic = (python.Order && python.Order.ATOMIC !== undefined) ? python.Order.ATOMIC : 0;
+      const jsOrderNone = (javascript.Order && javascript.Order.NONE !== undefined) ? javascript.Order.NONE : 99;
+      const jsOrderAtomic = (javascript.Order && javascript.Order.ATOMIC !== undefined) ? javascript.Order.ATOMIC : 0;
+
+      Blockly.Blocks["code_comment"] = {
+        init: function () {
+          this.appendDummyInput()
+            .appendField("# comment")
+            .appendField(new Blockly.FieldTextInput("Explain why this step runs"), "TEXT");
+          this.setPreviousStatement(true, null);
+          this.setNextStatement(true, null);
+          this.setColour("#475569");
+          this.setTooltip("A comment that explains the code.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["code_comment"] = function (block) {
+        const text = (block.getFieldValue("TEXT") || "").replace(/\n/g, " ");
+        return `# ${text}\n`;
+      };
+
+      javascript.javascriptGenerator.forBlock["code_comment"] = function (block) {
+        const text = (block.getFieldValue("TEXT") || "").replace(/\n/g, " ");
+        return `// ${text}\n`;
+      };
+
+      Blockly.Blocks["text_interpolate_greeting"] = {
+        init: function () {
+          this.appendValueInput("VALUE").appendField("interpolated greeting for");
+          this.setOutput(true, null);
+          this.setColour("#16a34a");
+          this.setTooltip("Build a greeting using text and the selected language.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["text_interpolate_greeting"] = function (block) {
+        const value = python.pythonGenerator.valueToCode(block, "VALUE", pyOrderNone) || "''";
+        return [`f"Hello, {${value}}!"`, pyOrderAtomic];
+      };
+
+      javascript.javascriptGenerator.forBlock["text_interpolate_greeting"] = function (block) {
+        const value = javascript.javascriptGenerator.valueToCode(block, "VALUE", jsOrderNone) || "''";
+        return ["`Hello, ${" + value + "}!`", jsOrderAtomic];
+      };
+
+      Blockly.Blocks["declare_constant"] = {
+        init: function () {
+          this.appendValueInput("VALUE")
+            .appendField("const")
+            .appendField(new Blockly.FieldTextInput("TAX_RATE"), "NAME")
+            .appendField(":")
+            .appendField(new Blockly.FieldDropdown([
+              ["Integer (int)", "int"],
+              ["Real (float)", "float"],
+              ["Character (char)", "char"],
+              ["String (str)", "str"]
+            ]), "TYPE")
+            .appendField("=");
+          this.setPreviousStatement(true, null);
+          this.setNextStatement(true, null);
+          this.setColour("#b45309");
+          this.setTooltip("Make a typed value that cannot change.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["declare_constant"] = function (block) {
+        const rawName = (block.getFieldValue("NAME") || "CONST_VAL").trim().replace(/[^A-Za-z0-9_]/g, "_").toUpperCase();
+        const dtype = block.getFieldValue("TYPE");
+        const val = python.pythonGenerator.valueToCode(block, "VALUE", pyOrderNone) || "0";
+        return `${rawName} = ${val}  # constant (${dtype})\n`;
+      };
+
+      javascript.javascriptGenerator.forBlock["declare_constant"] = function (block) {
+        const rawName = (block.getFieldValue("NAME") || "CONST_VAL").trim().replace(/[^A-Za-z0-9_]/g, "_").toUpperCase();
+        const dtype = block.getFieldValue("TYPE");
+        const val = javascript.javascriptGenerator.valueToCode(block, "VALUE", jsOrderNone) || "0";
+        if (isExecutingRun) {
+          return `var ${rawName} = window.__sp1CheckType(${JSON.stringify(rawName)}, ${JSON.stringify(dtype)}, ${val}, true);\n`;
+        }
+        return `const ${rawName} = ${val}; // ${dtype}\n`;
+      };
+
+      Blockly.Blocks["get_constant"] = {
+        init: function () {
+          this.appendDummyInput()
+            .appendField("const")
+            .appendField(new Blockly.FieldTextInput("TAX_RATE"), "NAME");
+          this.setOutput(true, null);
+          this.setColour("#b45309");
+          this.setTooltip("Read the value of a declared constant.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["get_constant"] = function (block) {
+        const rawName = (block.getFieldValue("NAME") || "CONST_VAL").trim().replace(/[^A-Za-z0-9_]/g, "_").toUpperCase();
+        return [rawName, pyOrderAtomic];
+      };
+
+      javascript.javascriptGenerator.forBlock["get_constant"] = function (block) {
+        const rawName = (block.getFieldValue("NAME") || "CONST_VAL").trim().replace(/[^A-Za-z0-9_]/g, "_").toUpperCase();
+        return [rawName, jsOrderAtomic];
+      };
+
+      Blockly.Blocks["declare_typed_var"] = {
+        init: function () {
+          this.appendValueInput("VALUE")
+            .appendField("var")
+            .appendField(new Blockly.FieldVariable("item"), "VAR")
+            .appendField(":")
+            .appendField(new Blockly.FieldDropdown([
+              ["Integer (int)", "int"],
+              ["Real (float)", "float"],
+              ["Character (char)", "char"],
+              ["String (str)", "str"]
+            ]), "TYPE")
+            .appendField("=");
+          this.setPreviousStatement(true, null);
+          this.setNextStatement(true, null);
+          this.setColour("#d97706");
+          this.setTooltip("Make a variable with a set data type.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["declare_typed_var"] = function (block) {
+        const varName = python.pythonGenerator.getVariableName(block.getFieldValue("VAR"));
+        const dtype = block.getFieldValue("TYPE");
+        const val = python.pythonGenerator.valueToCode(block, "VALUE", pyOrderNone) || "0";
+        const pyType = dtype === "char" ? "str  # char" : dtype;
+        return `${varName}: ${pyType} = ${val}\n`;
+      };
+
+      javascript.javascriptGenerator.forBlock["declare_typed_var"] = function (block) {
+        const varName = javascript.javascriptGenerator.getVariableName(block.getFieldValue("VAR"));
+        const dtype = block.getFieldValue("TYPE");
+        const val = javascript.javascriptGenerator.valueToCode(block, "VALUE", jsOrderNone) || "0";
+        if (isExecutingRun) {
+          return `${varName} = window.__sp1CheckType(${JSON.stringify(varName)}, ${JSON.stringify(dtype)}, ${val}, false);\n`;
+        }
+        return `let ${varName} = ${val}; // ${dtype}\n`;
+      };
+
+      Blockly.Blocks["type_cast"] = {
+        init: function () {
+          this.appendValueInput("VALUE")
+            .appendField("to")
+            .appendField(new Blockly.FieldDropdown([
+              ["Integer (int)", "int"],
+              ["Real (float)", "float"],
+              ["String (str)", "str"]
+            ]), "TYPE");
+          this.setOutput(true, null);
+          this.setColour("#2563eb");
+          this.setTooltip("Change a value to a whole number, decimal, or text.");
+        }
+      };
+
+      python.pythonGenerator.forBlock["type_cast"] = function (block) {
+        const dtype = block.getFieldValue("TYPE");
+        const val = python.pythonGenerator.valueToCode(block, "VALUE", pyOrderNone) || "0";
+        return [`${dtype}(${val})`, pyOrderAtomic];
+      };
+
+      javascript.javascriptGenerator.forBlock["type_cast"] = function (block) {
+        const dtype = block.getFieldValue("TYPE");
+        const val = javascript.javascriptGenerator.valueToCode(block, "VALUE", jsOrderNone) || "0";
+        if (dtype === "int") return [`parseInt(${val}, 10)`, jsOrderAtomic];
+        if (dtype === "float") return [`Number(${val})`, jsOrderAtomic];
+        return [`String(${val})`, jsOrderAtomic];
+      };
+
+      const origVarSet = javascript.javascriptGenerator.forBlock["variables_set"];
+      if (origVarSet) {
+        javascript.javascriptGenerator.forBlock["variables_set"] = function (block, generator) {
+          const code = origVarSet.call(this, block, generator);
+          if (!isExecutingRun) return code;
+          const varName = generator.getVariableName(block.getFieldValue("VAR"));
+          return code + `window.__sp1AssertMutable(${JSON.stringify(varName)}, ${varName});\n`;
+        };
+      }
+    }
+
+    function initBlockly() {
+      registerCustomBlocks();
+      const container = document.createElement("div");
+      container.innerHTML = TOOLBOX_XML;
+      document.body.appendChild(container.firstElementChild);
+
+      workspace = Blockly.inject("blocklyDiv", {
+        toolbox: document.getElementById("toolbox"),
+        media: "https://unpkg.com/blockly@10.4.3/media/",
+        scrollbars: true,
+        trashcan: true,
+        comments: true,
+        grid: {
+          spacing: 20,
+          length: 3,
+          colour: "#e2e8f0",
+          snap: true
+        },
+        zoom: {
+          controls: true,
+          wheel: false,
+          startScale: 0.95,
+          maxScale: 1.5,
+          minScale: 0.6
+        }
+      });
+
+      workspace.addChangeListener(() => {
+        syncFlyoutScrollbar();
+        requestAnimationFrame(syncFlyoutScrollbar);
+        if (isLoadingTask) return;
+        updateGeneratedCode();
+        saveCurrentWorkspaceXml();
+      });
+
+      const flyoutEl = document.querySelector("#blocklyDiv .blocklyFlyout");
+      if (flyoutEl && typeof MutationObserver !== "undefined") {
+        const flyoutObserver = new MutationObserver(() => syncFlyoutScrollbar());
+        flyoutObserver.observe(flyoutEl, { attributes: true, attributeFilter: ["style", "class", "display"] });
+      }
+      syncFlyoutScrollbar();
+
+      const blocklyContainer = document.getElementById("blocklyContainer");
+      if (blocklyContainer && typeof ResizeObserver !== "undefined") {
+        const observer = new ResizeObserver(() => resizeBlockly());
+        observer.observe(blocklyContainer);
+      }
+
+      window.addEventListener("resize", resizeBlockly);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(resizeBlockly);
+      }
+      resizeBlockly();
+    }
+
+    function saveCurrentWorkspaceXml() {
+      if (!workspace) return;
+      const xmlDom = Blockly.Xml.workspaceToDom(workspace);
+      const xmlText = Blockly.Xml.domToText(xmlDom);
+      state.workspaces[state.currentTaskId] = xmlText;
+      saveState();
+    }
+
+    function setCenterTab(tabName) {
+      activeCenterTab = tabName;
+      const task = ALL_TASKS.find(t => t.id === state.currentTaskId) || ALL_TASKS[0];
+      const isInteractive = task.mode === "interactive";
+
+      const designPanel = document.getElementById("designPanel");
+      const blocklyContainer = document.getElementById("blocklyContainer");
+      const interactivePanel = document.getElementById("interactivePanel");
+      const docsDebugPanel = document.getElementById("docsDebugPanel");
+
+      designPanel.classList.toggle("hidden", tabName !== "design");
+      docsDebugPanel.classList.toggle("hidden", tabName !== "docs");
+
+      if (tabName === "blocks") {
+        blocklyContainer.classList.toggle("hidden", isInteractive);
+        interactivePanel.classList.toggle("hidden", !isInteractive);
+        if (!isInteractive) {
+          resizeBlockly();
+          syncFlyoutScrollbar();
+        }
+      } else {
+        blocklyContainer.classList.add("hidden");
+        interactivePanel.classList.add("hidden");
+      }
+
+      const activeCls = "px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white transition";
+      const inactiveCls = "px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+
+      const tabDesignBtn = document.getElementById("tabDesignBtn");
+      const tabBlocksBtn = document.getElementById("tabBlocksBtn");
+      const tabDocsBtn = document.getElementById("tabDocsBtn");
+
+      tabDesignBtn.className = tabName === "design" ? activeCls : inactiveCls;
+      tabBlocksBtn.className = tabName === "blocks" ? activeCls : inactiveCls;
+      tabDocsBtn.className = tabName === "docs" ? activeCls : inactiveCls;
+      tabBlocksBtn.textContent = isInteractive ? "Activity" : "Blocks";
+    }
+
+    function renderDesignPanel(task) {
+      const panel = document.getElementById("designPanel");
+      if (!panel) return;
+
+      const ipo = task.ipo || { input: [], process: [], output: [] };
+      const pseudocode = task.pseudocode || [];
+      const flowchart = task.flowchart || [];
+
+      const flowHtml = flowchart.map((node, idx) => {
+        let badge = "PROCESS";
+        let boxCls = "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 rounded-lg";
+        let badgeCls = "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300";
+
+        if (node.type === "start" || node.type === "end") {
+          badge = node.type === "start" ? "START" : "END";
+          boxCls = "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 rounded-full";
+          badgeCls = "bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300";
+        } else if (node.type === "io") {
+          badge = "I/O";
+          boxCls = "bg-sky-50 dark:bg-sky-950/30 border-sky-300 dark:border-sky-800 rounded-lg -skew-x-6";
+          badgeCls = "bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 skew-x-6";
+        } else if (node.type === "decision") {
+          badge = "DECISION";
+          boxCls = "bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800 rounded-xl";
+          badgeCls = "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300";
+        }
+
+        const innerSkew = node.type === "io" ? "skew-x-6" : "";
+        const arrow = idx < flowchart.length - 1
+          ? `<div class="flex justify-center py-1 text-slate-400 dark:text-slate-500 text-xs font-bold">&#8595;</div>`
+          : "";
+
+        return `
+          <div class="border px-3 py-2 text-xs flex items-center gap-2 ${boxCls}">
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${badgeCls}">${badge}</span>
+            <span class="text-slate-800 dark:text-slate-200 font-medium ${innerSkew}">${escapeHtml(node.text)}</span>
+          </div>
+          ${arrow}
+        `;
+      }).join("");
+
+      panel.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Purpose and Plan</h3>
+            <button type="button" id="designGoBlocksBtn"
+              class="px-2.5 py-1 text-xs font-semibold bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+              ${task.mode === "interactive" ? "Open Activity" : "Open Blocks"}
+            </button>
+          </div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${task.purpose ? escapeHtml(task.purpose) : formatDescription(task.description)}</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">IPO Chart: Input, Process, Output</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Input</div>
+              <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
+                ${ipo.input.map(i => `<li>${escapeHtml(i)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Processing</div>
+              <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
+                ${ipo.process.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-slate-700 dark:text-slate-200 mb-1">Output</div>
+              <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
+                ${ipo.output.map(o => `<li>${escapeHtml(o)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pseudocode</h3>
+            <pre class="text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-slate-800 dark:text-slate-200 overflow-x-auto leading-relaxed">${escapeHtml(pseudocode.join("\n"))}</pre>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Flowchart</h3>
+            <div class="space-y-0.5">${flowHtml}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("designGoBlocksBtn")?.addEventListener("click", () => setCenterTab("blocks"));
+    }
+
+    function renderCards(task,panel){
+      const a=state.activityAnswers[task.id]||(state.activityAnswers[task.id]={});
+      panel.innerHTML=task.questions.map((q,i)=>{
+        const o=q[1]&&q[1].split("|"), r=o&&o.map((_,k)=>o[(k+i+1)%o.length]);
+        const f=o?`<select data-k="q${i}" class="w-full p-2 rounded border bg-white dark:bg-slate-800"><option value="">Choose...</option>${r.map(x=>`<option ${a["q"+i]===x?"selected":""}>${escapeHtml(x)}</option>`).join("")}</select>`
+          :`<textarea data-k="q${i}" rows="3" class="w-full p-2 rounded border bg-white dark:bg-slate-800">${escapeHtml(a["q"+i]||"")}</textarea>`;
+        return `<label class="block mb-3 text-sm"><span class="block mb-1 whitespace-pre-wrap">${i+1}. ${escapeHtml(q[0])}</span>${f}</label>`}).join("");
+      panel.querySelectorAll("[data-k]").forEach(e=>e.oninput=()=>{a[e.dataset.k]=e.value;saveState()});
+    }
+    function checkCards(task){
+      const a=state.activityAnswers[task.id]||{};
+      finishInteractiveChecks(task,task.questions.map((q,i)=>{const v=(a["q"+i]||"").trim(),e=q[1]?q[1].split("|")[0]:"At least 8 words";
+        return {label:"Question "+(i+1),ok:q[1]?v===e:v.split(/\s+/).length>=8,expected:q[1]?"Correct choice":e,actual:v||"(blank)"}}),"Nice work! Task complete.");
+    }
+    function renderInteractivePanel(task) {
+      const panel = document.getElementById("interactivePanel");
+      if (!panel) return;
+      if (task.mode !== "interactive") {
+        panel.innerHTML = "";
+        return;
+      }
+
+      if (task.activityType === "cards") return renderCards(task,panel);
+      const saved = state.activityAnswers[task.id] || {};
+
+      if (task.activityType === "dev_env") {
+        const roles = [
+          { key: "editor", label: "1. Write and format code" },
+          { key: "compiler", label: "2. Change a whole program into machine code before it runs" },
+          { key: "interpreter", label: "3. Change and run source code one line at a time" },
+          { key: "linker", label: "4. Join code files and libraries into one executable" },
+          { key: "debugger", label: "5. Step through code and inspect variables and errors" }
+        ];
+        const options = ["", "Source Code Editor", "Compiler", "Interpreter", "Linker", "Debugger"];
+
+        panel.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Programming Environment Steps</h3>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Source Code Editor</span>
+              <span class="text-slate-400">&#8594;</span>
+              <span class="px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-200">Compiler / Interpreter</span>
+              <span class="text-slate-400">&#8594;</span>
+              <span class="px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200">Linker</span>
+              <span class="text-slate-400">&#8594;</span>
+              <span class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200">Debugger &amp; Console</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Compiled languages like C/C++ use a <strong>Compiler</strong> to make code files. A <strong>Linker</strong> joins these files and libraries into one executable. Interpreted languages like Python and JavaScript use an <strong>Interpreter</strong> to run code directly.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Match Each Part to Its Job</h3>
+            <div class="space-y-2.5">
+              ${roles.map(r => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                  <span class="text-xs text-slate-700 dark:text-slate-200 font-medium">${r.label}</span>
+                  <select data-act-key="${r.key}"
+                    class="act-input px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 shrink-0">
+                    ${options.map(opt => `<option value="${opt}" ${saved[r.key] === opt ? "selected" : ""}>${opt || "-- Select component --"}</option>`).join("")}
+                  </select>
+                </div>
+              `).join("")}
+            </div>
+            <div class="pt-1 text-xs text-slate-500 dark:text-slate-400">
+              Click <strong>Check Answer</strong> above once all 5 components are matched.
+            </div>
+          </div>
+        `;
+      } else if (task.activityType === "algorithm_foundations") {
+        const options = (key, values, placeholder) => `
+          <select data-act-key="${key}"
+            class="act-input w-full px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+            <option value="">${placeholder}</option>
+            ${values.map(([value, label]) => `<option value="${value}" ${saved[key] === value ? "selected" : ""}>${label}</option>`).join("")}
+          </select>
+        `;
+        panel.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Study Two Algorithms</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">An algorithm is a list of clear steps for solving a problem. Both examples use ordered IPO steps.</p>
+            <pre class="text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-slate-800 dark:text-slate-200 leading-relaxed">Algorithm A
+INPUT hours, rate
+SET pay = hours * rate
+OUTPUT pay
+
+Algorithm B
+INPUT length, width
+SET perimeter = 2 * (length + width)
+OUTPUT perimeter</pre>
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">What best describes an algorithm?</span>
+              ${options("definition", [
+                ["ordered_steps", "A list of clear steps in the right order"],
+                ["computer_only", "A set of steps that must use one language"],
+                ["random_steps", "A collection of steps that can be performed in any order"]
+              ], "-- Select a definition --")}
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block text-xs space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Algorithm A performs what task?</span>
+                ${options("purposeA", [
+                  ["gross_pay", "Calculates gross pay from hours and rate"],
+                  ["perimeter", "Calculates a rectangle's perimeter"],
+                  ["greeting", "Prints a greeting without using input"]
+                ], "-- Select the purpose --")}
+              </label>
+              <label class="block text-xs space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Algorithm B performs what task?</span>
+                ${options("purposeB", [
+                  ["area", "Calculates a rectangle's area"],
+                  ["perimeter", "Calculates a rectangle's perimeter"],
+                  ["gross_pay", "Calculates gross pay from hours and rate"]
+                ], "-- Select the purpose --")}
+              </label>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Break a Problem into IPO Parts</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">A product costs $4. The price is already known; the program must ask the user for a quantity, calculate the total, and display it.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Data already available</span>
+                ${options("knownData", [["unit_price", "The $4 unit price"], ["quantity", "The user-entered quantity"]], "-- Select known data --")}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Data to input</span>
+                ${options("inputData", [["quantity", "The quantity"], ["total", "The calculated total"]], "-- Select input data --")}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Processing</span>
+                ${options("processing", [["multiply", "Multiply $4 by quantity"], ["add", "Add $4 to quantity"]], "-- Select processing --")}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Output</span>
+                ${options("outputData", [["total", "Display the calculated total"], ["quantity", "Display only the input quantity"]], "-- Select output --")}
+              </label>
+            </div>
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">Write the algorithm in pseudocode, one step per line, in the correct IPO order.</span>
+              <textarea data-act-key="pseudocode" rows="4" placeholder="INPUT quantity&#10;SET total = 4 * quantity&#10;OUTPUT total"
+                class="act-input w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100">${escapeHtml(saved.pseudocode || "")}</textarea>
+            </label>
+          </div>
+        `;
+      } else if (task.activityType === "ide_compare") {
+        const choices = (key, values) => `
+          <select data-act-key="${key}"
+            class="act-input w-full px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+            <option value="">-- Select --</option>
+            ${values.map(([value, label]) => `<option value="${value}" ${saved[key] === value ? "selected" : ""}>${label}</option>`).join("")}
+          </select>
+        `;
+        panel.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Compare the Two Approaches</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900">
+                <strong>Integrated development environment (IDE)</strong>
+                <p class="mt-1 text-slate-600 dark:text-slate-300">One app has the editor, translator, run controls, and debugger.</p>
+              </div>
+              <div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+                <strong>Separately assembled tools</strong>
+                <p class="mt-1 text-slate-600 dark:text-slate-300">You choose separate apps, such as a text editor, compiler, terminal, and debugger.</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">A single application provides editing, running, and debugging controls. Which approach?</span>
+                ${choices("integratedWorkflow", [["ide", "IDE"], ["separate", "Separate tools"]])}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">A programmer selects a text editor, runs a compiler in a terminal, and opens a separate debugger. Which approach?</span>
+                ${choices("separateWorkflow", [["ide", "IDE"], ["separate", "Separately assembled tools"]])}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Which is a typical benefit of an IDE?</span>
+                ${choices("ideBenefit", [["integrated", "Tools work together in one app"], ["manual", "Every tool must be set up and opened on its own"]])}
+              </label>
+              <label class="block text-xs space-y-1"><span class="font-semibold text-slate-700 dark:text-slate-200">Which can be an advantage of separate tools?</span>
+                ${choices("separateBenefit", [["choice", "Choose tools for the way you prefer to work"], ["automatic", "All tools are set up by themselves"]])}
+              </label>
+            </div>
+          </div>
+        `;
+      } else if (task.activityType === "algo_design") {
+        panel.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Analyze This Algorithm Before Coding</h3>
+            <pre class="text-xs font-mono bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-slate-800 dark:text-slate-200 leading-relaxed">INPUT price, quantity
+SET total = price * quantity
+OUTPUT total</pre>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Step 1: Purpose and Trace</h3>
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">What task does this algorithm perform?</span>
+              <select data-act-key="purpose"
+                class="act-input w-full px-2.5 py-1.5 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                <option value="">-- Choose the best description --</option>
+                <option value="total" ${saved.purpose === "total" ? "selected" : ""}>Calculates the total cost from a unit price and quantity</option>
+                <option value="avg" ${saved.purpose === "avg" ? "selected" : ""}>Calculates the average price across multiple items</option>
+                <option value="tax" ${saved.purpose === "tax" ? "selected" : ""}>Adds a fixed tax without using the quantity</option>
+              </select>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block text-xs space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Trace 1: price = 20, quantity = 3 &#8594; Output?</span>
+                <input type="text" data-act-key="trace1" value="${escapeHtml(saved.trace1 || "")}" placeholder="Enter output number"
+                  class="act-input w-full px-2.5 py-1.5 text-xs font-mono rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" />
+              </label>
+              <label class="block text-xs space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Trace 2: price = 10, quantity = 2 &#8594; Output?</span>
+                <input type="text" data-act-key="trace2" value="${escapeHtml(saved.trace2 || "")}" placeholder="Enter output number"
+                  class="act-input w-full px-2.5 py-1.5 text-xs font-mono rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100" />
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Step 2: Complete the IPO Chart</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <label class="block space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Input</span>
+                <select data-act-key="ipoIn"
+                  class="act-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                  <option value="">-- Select --</option>
+                  <option value="pq" ${saved.ipoIn === "pq" ? "selected" : ""}>price, quantity</option>
+                  <option value="ft" ${saved.ipoIn === "ft" ? "selected" : ""}>total</option>
+                </select>
+              </label>
+              <label class="block space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Processing</span>
+                <select data-act-key="ipoProc"
+                  class="act-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                  <option value="">-- Select --</option>
+                  <option value="multiply" ${saved.ipoProc === "multiply" ? "selected" : ""}>Multiply price * quantity</option>
+                  <option value="add_only" ${saved.ipoProc === "add_only" ? "selected" : ""}>Add price + quantity</option>
+                </select>
+              </label>
+              <label class="block space-y-1">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Output</span>
+                <select data-act-key="ipoOut"
+                  class="act-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100">
+                  <option value="">-- Select --</option>
+                  <option value="total" ${saved.ipoOut === "total" ? "selected" : ""}>total</option>
+                  <option value="price" ${saved.ipoOut === "price" ? "selected" : ""}>price</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        `;
+      }
+
+      panel.querySelectorAll(".act-input").forEach(el => {
+        const handler = (e) => {
+          const key = e.target.getAttribute("data-act-key");
+          if (!state.activityAnswers[task.id]) state.activityAnswers[task.id] = {};
+          state.activityAnswers[task.id][key] = e.target.value;
+          saveState();
+        };
+        el.addEventListener("change", handler);
+        el.addEventListener("input", handler);
+      });
+    }
+
+    function getCommentBlockCount() {
+      if (!workspace) return 0;
+      return workspace.getAllBlocks(false).filter(b => b.type === "code_comment").length;
+    }
+
+    function renderDocsDebugPanel(task) {
+      const panel = document.getElementById("docsDebugPanel");
+      if (!panel) return;
+
+      const docEntry = state.docs[task.id] || { summary: "", userGuide: "" };
+      const commentCount = getCommentBlockCount();
+      const logs = state.testLogs[task.id] || [];
+
+      const rowsHtml = logs.length > 0
+        ? logs.map(r => {
+          const badgeCls = r.classification === "Pass"
+            ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
+            : r.classification === "Logic Error"
+              ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300"
+              : "bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300";
+          return `
+            <tr class="border-t border-slate-200 dark:border-slate-800">
+              <td class="py-1.5 pr-2 font-medium">${escapeHtml(r.label)}</td>
+              <td class="py-1.5 pr-2 font-mono">${escapeHtml(r.inputs)}</td>
+              <td class="py-1.5 pr-2 font-mono">${escapeHtml(r.expected)}</td>
+              <td class="py-1.5 pr-2 font-mono">${escapeHtml(r.actual)}</td>
+              <td class="py-1.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badgeCls}">${escapeHtml(r.classification)}</span></td>
+            </tr>
+          `;
+        }).join("")
+        : `<tr><td colspan="5" class="py-3 text-center text-slate-500 dark:text-slate-400">Run your program to add test results.</td></tr>`;
+
+      panel.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Code and User Documentation</h3>
+            ${task.mode !== "interactive" ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"># comments: ${commentCount}</span>` : ""}
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">
+            <strong>Inside the code:</strong> Use <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800"># comment</code> blocks to explain why the code works.
+            <strong>Outside the code:</strong> Summarize the program and write a user guide below.
+          </p>
+          <div class="space-y-2.5">
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">Program Summary</span>
+              <textarea id="docSummaryInput" rows="2" placeholder="Describe the program's goal, inputs, and results..."
+                class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600">${escapeHtml(docEntry.summary || "")}</textarea>
+            </label>
+            <label class="block text-xs space-y-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">User Guide</span>
+              <textarea id="docUserGuideInput" rows="2" placeholder="Explain how to run and use this program..."
+                class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600">${escapeHtml(docEntry.userGuide || "")}</textarea>
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Error Types and Test Data</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+            <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
+              <div class="font-bold text-rose-800 dark:text-rose-300">Syntax Error</div>
+              <div class="text-rose-700 dark:text-rose-200">The code is written in a way the program cannot read or finish.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900">
+              <div class="font-bold text-orange-800 dark:text-orange-300">Run-Time Error</div>
+              <div class="text-orange-700 dark:text-orange-200">The program stops because of a bad value or wrong data type.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+              <div class="font-bold text-amber-800 dark:text-amber-300">Logic Error</div>
+              <div class="text-amber-700 dark:text-amber-200">The program runs, but it gives the wrong answer for valid test data.</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-slate-700 dark:text-slate-300">
+              <thead>
+                <tr class="text-[11px] uppercase text-slate-500 dark:text-slate-400">
+                  <th class="pb-1.5 pr-2">Case</th>
+                  <th class="pb-1.5 pr-2">Inputs</th>
+                  <th class="pb-1.5 pr-2">Expected</th>
+                  <th class="pb-1.5 pr-2">Actual</th>
+                  <th class="pb-1.5">Classification</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const sumEl = document.getElementById("docSummaryInput");
+      const guideEl = document.getElementById("docUserGuideInput");
+      const saveDocs = () => {
+        state.docs[task.id] = {
+          summary: sumEl ? sumEl.value : "",
+          userGuide: guideEl ? guideEl.value : ""
+        };
+        saveState();
+      };
+      if (sumEl) sumEl.addEventListener("input", saveDocs);
+      if (guideEl) guideEl.addEventListener("input", saveDocs);
+
+    }
+
+    function loadTask(taskId) {
+      const task = ALL_TASKS.find(t => t.id === taskId) || ALL_TASKS[0];
+      state.currentTaskId = task.id;
+      saveState();
+
+      document.getElementById("taskUnitLabel").textContent = task.unit;
+      document.getElementById("taskTitle").textContent = task.title;
+      document.getElementById("taskDescription").innerHTML = formatDescription(task.description);
+
+      const isDone = state.completed.includes(task.id);
+      const statusBadge = document.getElementById("taskStatusBadge");
+      statusBadge.textContent = isDone ? "Done" : "Open";
+      statusBadge.className = isDone
+        ? "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
+        : "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+
+      const isInteractive = task.mode === "interactive";
+      document.getElementById("runCodeBtn").textContent = isInteractive ? "Check Answer" : "Run Code";
+      document.getElementById("resetBlocksBtn").textContent = isInteractive ? "Reset Activity" : "Reset Blocks";
+
+      const customInputBar = document.getElementById("customInputBar");
+      const customInputEl = document.getElementById("customTestInputs");
+      if (!isInteractive && task.allowCustomInputs) {
+        customInputBar.classList.remove("hidden");
+        customInputEl.value = "";
+      } else {
+        customInputBar.classList.add("hidden");
+        customInputEl.value = "";
+      }
+
+      if (!isInteractive) {
+        isLoadingTask = true;
+        workspace.clear();
+        const xmlString = state.workspaces[task.id] || task.starterXml || `<xml xmlns="https://developers.google.com/blockly/xml"></xml>`;
+        try {
+          const xmlDom = Blockly.utils.xml.textToDom(xmlString);
+          Blockly.Xml.domToWorkspace(xmlDom, workspace);
+        } catch (err) {
+          console.error("Failed to parse workspace XML:", err);
+        }
+        isLoadingTask = false;
+      }
+
+      // Reset console and check panels
+      document.getElementById("consoleOutput").innerHTML = isInteractive
+        ? `<div class="text-slate-500 dark:text-slate-400 text-xs">Complete the activity and click Check Answer.</div>`
+        : `<div class="text-slate-500 dark:text-slate-400 text-xs">Click Run Code to see output.</div>`;
+      const checkDetails = document.getElementById("checkDetails");
+      checkDetails.classList.add("hidden");
+      checkDetails.innerHTML = "";
+      document.getElementById("checkMessage").textContent = isDone
+        ? "Task completed. You can test or review anytime."
+        : (isInteractive ? "Complete the activity and click Check Answer." : "Run your blocks to check your answer.");
+      document.getElementById("checkMessage").className = isDone
+        ? "text-sm font-medium text-emerald-700 dark:text-emerald-400"
+        : "text-sm text-slate-700 dark:text-slate-300";
+
+      renderDesignPanel(task);
+      renderInteractivePanel(task);
+      renderDocsDebugPanel(task);
+      setCenterTab("blocks");
+      updateGeneratedCode();
+      renderCurriculumNav();
+      if (!isInteractive) {
+        Blockly.svgResize(workspace);
+        resizeBlockly();
+        syncFlyoutScrollbar();
+      }
+    }
+
+    const PY_KEYWORDS = new Set([
+      "and", "as", "assert", "async", "await", "break", "class", "continue",
+      "def", "del", "elif", "else", "except", "finally", "for", "from",
+      "global", "if", "import", "in", "is", "lambda", "nonlocal", "not",
+      "or", "pass", "raise", "return", "try", "while", "with", "yield"
+    ]);
+    const PY_CONSTANTS = new Set(["True", "False", "None"]);
+    const PY_BUILTINS = new Set([
+      "abs", "all", "any", "bool", "dict", "enumerate", "float", "input",
+      "int", "len", "list", "max", "min", "print", "range", "round",
+      "set", "str", "sum", "tuple", "type", "zip"
+    ]);
+
+    const JS_KEYWORDS = new Set([
+      "async", "await", "break", "case", "catch", "class", "const", "continue",
+      "debugger", "default", "delete", "do", "else", "export", "extends",
+      "finally", "for", "function", "if", "import", "in", "instanceof", "let",
+      "new", "of", "return", "super", "switch", "this", "throw", "try",
+      "typeof", "var", "void", "while", "with", "yield"
+    ]);
+    const JS_CONSTANTS = new Set(["true", "false", "null", "undefined", "NaN", "Infinity"]);
+    const JS_BUILTINS = new Set([
+      "alert", "Array", "Boolean", "console", "document", "isNaN", "JSON",
+      "Math", "Number", "Object", "parseFloat", "parseInt", "prompt", "String", "window"
+    ]);
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Descriptions support inline code using single backticks, not full Markdown.
+    function formatDescription(description) {
+      return escapeHtml(description).replace(/`([^`\n]+)`/g, '<code class="font-mono bg-slate-100 dark:bg-slate-800 rounded px-1">$1</code>');
+    }
+
+    function highlightCode(code, lang) {
+      const isPython = lang === "python";
+      const tokenRegex = isPython
+        ? /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b0[xXoObB][0-9a-fA-F_]+\b|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|(\b[A-Za-z_][A-Za-z0-9_]*\b)|(==|!=|<=|>=|\*\*|\/\/|[+\-*/%=<>!&|^~]+)|([()\[\]{},.:;])/g
+        : /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\b0[xXoObB][0-9a-fA-F_]+\b|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|(\b[A-Za-z_$][A-Za-z0-9_$]*\b)|(===|!==|==|!=|<=|>=|&&|\|\||\+\+|--|=>|[+\-*/%=<>!&|^~?:]+)|([()\[\]{},.;])/g;
+
+      let result = "";
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(code)) !== null) {
+        if (match.index > lastIndex) {
+          result += escapeHtml(code.slice(lastIndex, match.index));
+        }
+
+        const [full, comment, str, num, ident, op, punct] = match;
+        let cls = "";
+
+        if (comment) {
+          cls = "tok-comment";
+        } else if (str) {
+          cls = "tok-string";
+        } else if (num) {
+          cls = "tok-number";
+        } else if (ident) {
+          if (isPython) {
+            if (PY_KEYWORDS.has(ident)) cls = "tok-keyword";
+            else if (PY_CONSTANTS.has(ident)) cls = "tok-constant";
+            else if (PY_BUILTINS.has(ident)) cls = "tok-builtin";
+            else if (code[tokenRegex.lastIndex] === "(") cls = "tok-function";
+          } else {
+            if (JS_KEYWORDS.has(ident)) cls = "tok-keyword";
+            else if (JS_CONSTANTS.has(ident)) cls = "tok-constant";
+            else if (JS_BUILTINS.has(ident)) cls = "tok-builtin";
+            else if (code[tokenRegex.lastIndex] === "(") cls = "tok-function";
+          }
+        } else if (op) {
+          cls = "tok-operator";
+        } else if (punct) {
+          cls = "tok-punctuation";
+        }
+
+        const safe = escapeHtml(full);
+        result += cls ? `<span class="${cls}">${safe}</span>` : safe;
+        lastIndex = tokenRegex.lastIndex;
+      }
+
+      if (lastIndex < code.length) {
+        result += escapeHtml(code.slice(lastIndex));
+      }
+
+      return result;
+    }
+
+    function updateGeneratedCode() {
+      const task = ALL_TASKS.find(t => t.id === state.currentTaskId);
+      if (task && task.mode === "interactive") {
+        let sample = "";
+        if (task.activityType === "dev_env") {
+          sample = state.codeLang === "python"
+            ? "# Python uses an Interpreter (line-by-line execution)\n# Source Code Editor -> Interpreter -> Console Output\nprint('Environment ready')"
+            : "// Compiled vs Interpreted Build Pipeline\n// Editor -> Compiler -> Linker -> Executable\n// Browser JS runs in an Interpreter/JIT Engine\nconsole.log('Environment ready');";
+        } else if (task.activityType === "algorithm_foundations") {
+          sample = state.codeLang === "python"
+            ? "# Sequential IPO example\nquantity = int(input('Quantity: '))\ntotal = 4 * quantity\nprint(total)"
+            : "// Sequential IPO example\nconst quantity = Number(prompt('Quantity:'));\nconst total = 4 * quantity;\nconsole.log(total);";
+        } else if (task.activityType === "ide_compare") {
+          sample = state.codeLang === "python"
+            ? "# IDE: common tools work together\n# Separate workflow: choose and connect tools yourself"
+            : "// IDE: common tools work together\n// Separate workflow: choose and connect tools yourself";
+        } else if (task.activityType === "algo_design") {
+          sample = state.codeLang === "python"
+            ? "# Reference Algorithm (translated from Pseudocode)\nprice = float(input('Price: '))\nquantity = int(input('Qty: '))\ntotal = price * quantity\nprint(total)"
+            : "// Reference Algorithm (translated from Pseudocode)\nlet price = Number(window.prompt('Price:'));\nlet quantity = Number(window.prompt('Qty:'));\nlet total = price * quantity;\nwindow.alert(total);";
+        }
+        document.getElementById("codePreview").innerHTML = highlightCode(sample, state.codeLang);
+        return;
+      }
+
+      if (!workspace) return;
+      let code = "";
+      const emptyPlaceholder = state.codeLang === "python"
+        ? "# Drag blocks into the workspace"
+        : "// Drag blocks into the workspace";
+
+      try {
+        isExecutingRun = false;
+        if (state.codeLang === "python") {
+          code = python.pythonGenerator.workspaceToCode(workspace);
+        } else {
+          code = javascript.javascriptGenerator.workspaceToCode(workspace);
+        }
+      } catch (err) {
+        code = state.codeLang === "python"
+          ? "# Unable to generate code"
+          : "// Unable to generate code";
+      }
+
+      const displayCode = code.trim() || emptyPlaceholder;
+      document.getElementById("codePreview").innerHTML = highlightCode(displayCode, state.codeLang);
+    }
+
+    function markTaskComplete(task) {
+      const newlyCompleted = !state.completed.includes(task.id);
+      if (newlyCompleted) {
+        state.completed.push(task.id);
+        if (state.completed.length === ALL_TASKS.length && !state.completionDate) {
+          state.completionDate = new Date().toISOString().slice(0, 10);
+        }
+        saveState();
+        logToGoogleForm(task.title, "Complete");
+        if (state.completed.length === ALL_TASKS.length) {
+          logToGoogleForm("Course Complete", "Badge Earned");
+        }
+      }
+      renderCurriculumNav();
+      const statusBadge = document.getElementById("taskStatusBadge");
+      statusBadge.textContent = "Done";
+      statusBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300";
+    }
+
+    function finishInteractiveChecks(task, checks, successMessage) {
+      const consoleEl = document.getElementById("consoleOutput");
+      const checkMsgEl = document.getElementById("checkMessage");
+      const checkDetailsEl = document.getElementById("checkDetails");
+      const failed = checks.filter(check => !check.ok);
+
+      consoleEl.innerHTML = "";
+      checks.forEach(check => {
+        const line = document.createElement("div");
+        line.className = check.ok ? "text-xs" : "text-xs text-amber-600 dark:text-amber-400";
+        line.textContent = `${check.label}: ${check.ok ? "Correct" : "Needs review"}`;
+        consoleEl.appendChild(line);
+      });
+
+      state.testLogs[task.id] = checks.map(check => ({
+        label: check.label,
+        inputs: "-",
+        expected: check.expected,
+        actual: check.actual,
+        classification: check.ok ? "Pass" : "Logic Error"
+      }));
+      saveState();
+      renderDocsDebugPanel(task);
+
+      if (failed.length === 0) {
+        checkMsgEl.textContent = successMessage;
+        checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
+        checkDetailsEl.classList.add("hidden");
+        markTaskComplete(task);
+      } else {
+        checkMsgEl.textContent = `Try again. Review ${failed.length} item(s).`;
+        checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+        checkDetailsEl.classList.remove("hidden");
+        checkDetailsEl.innerHTML = `<div><span class="font-semibold">Needs review:</span> ${escapeHtml(failed.map(check => check.label).join(", "))}</div>`;
+      }
+    }
+
+    function verifyInteractiveTask(task) {
+      if (task.activityType === "cards") return checkCards(task);
+      const ans = state.activityAnswers[task.id] || {};
+      const consoleEl = document.getElementById("consoleOutput");
+      const checkMsgEl = document.getElementById("checkMessage");
+      const checkDetailsEl = document.getElementById("checkDetails");
+      consoleEl.innerHTML = "";
+
+      if (task.activityType === "dev_env") {
+        const expected = {
+          editor: "Source Code Editor",
+          compiler: "Compiler",
+          interpreter: "Interpreter",
+          linker: "Linker",
+          debugger: "Debugger"
+        };
+        const keys = Object.keys(expected);
+        const results = keys.map(k => ({
+          key: k,
+          ok: ans[k] === expected[k],
+          actual: ans[k] || "Unanswered",
+          expected: expected[k]
+        }));
+        const allOk = results.every(r => r.ok);
+
+        results.forEach(r => {
+          const line = document.createElement("div");
+          line.className = r.ok ? "text-xs" : "text-xs text-amber-600 dark:text-amber-400";
+          line.textContent = `${r.key.toUpperCase()}: ${r.actual} (${r.ok ? "Correct" : "Check role"})`;
+          consoleEl.appendChild(line);
+        });
+
+        state.testLogs[task.id] = results.map((r, idx) => ({
+          label: `Item ${idx + 1}`,
+          inputs: r.key,
+          expected: r.expected,
+          actual: r.actual,
+          classification: r.ok ? "Pass" : "Logic Error"
+        }));
+        saveState();
+        renderDocsDebugPanel(task);
+
+        if (allOk) {
+          checkMsgEl.textContent = "Pass. All 5 environment parts matched.";
+          checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
+          checkDetailsEl.classList.add("hidden");
+          markTaskComplete(task);
+        } else {
+          const wrongCount = results.filter(r => !r.ok).length;
+          checkMsgEl.textContent = `Try again. Review ${wrongCount} matched part(s).`;
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        }
+        return;
+      }
+
+      if (task.activityType === "algorithm_foundations") {
+        const lines = String(ans.pseudocode || "")
+          .replace(/\r/g, "")
+          .split("\n")
+          .map(line => line.trim())
+          .filter(line => line && !line.startsWith("#"));
+        const pseudocodeOk = lines.length === 3 &&
+          /^INPUT\s+quantity$/i.test(lines[0]) &&
+          /^SET\s+total\s*=\s*(?:4\s*\*\s*quantity|quantity\s*\*\s*4)$/i.test(lines[1]) &&
+          /^OUTPUT\s+total$/i.test(lines[2]);
+        const checks = [
+          { label: "Algorithm definition", ok: ans.definition === "ordered_steps", expected: "A list of clear steps in the right order", actual: ans.definition || "Unanswered" },
+          { label: "Algorithm A purpose", ok: ans.purposeA === "gross_pay", expected: "Gross pay from hours and rate", actual: ans.purposeA || "Unanswered" },
+          { label: "Algorithm B purpose", ok: ans.purposeB === "perimeter", expected: "Rectangle perimeter", actual: ans.purposeB || "Unanswered" },
+          { label: "Known data", ok: ans.knownData === "unit_price", expected: "The $4 unit price", actual: ans.knownData || "Unanswered" },
+          { label: "Input data", ok: ans.inputData === "quantity", expected: "The user-entered quantity", actual: ans.inputData || "Unanswered" },
+          { label: "Processing", ok: ans.processing === "multiply", expected: "Multiply $4 by quantity", actual: ans.processing || "Unanswered" },
+          { label: "Output", ok: ans.outputData === "total", expected: "Display the calculated total", actual: ans.outputData || "Unanswered" },
+          { label: "Pseudocode sequence", ok: pseudocodeOk, expected: "INPUT quantity; SET total = 4 * quantity; OUTPUT total", actual: lines.join("; ") || "Unanswered" }
+        ];
+        finishInteractiveChecks(task, checks, "Pass. Algorithm analysis, IPO decomposition, and pseudocode verified.");
+        return;
+      }
+
+      if (task.activityType === "ide_compare") {
+        const checks = [
+          { label: "Integrated workflow", ok: ans.integratedWorkflow === "ide", expected: "IDE", actual: ans.integratedWorkflow || "Unanswered" },
+          { label: "Separate workflow", ok: ans.separateWorkflow === "separate", expected: "Separately assembled tools", actual: ans.separateWorkflow || "Unanswered" },
+          { label: "IDE benefit", ok: ans.ideBenefit === "integrated", expected: "Tools work together in one app", actual: ans.ideBenefit || "Unanswered" },
+          { label: "Separate-tools benefit", ok: ans.separateBenefit === "choice", expected: "Choose tools for your preferred workflow", actual: ans.separateBenefit || "Unanswered" }
+        ];
+        finishInteractiveChecks(task, checks, "Pass. IDE and separate-tool workflows compared.");
+        return;
+      }
+
+      if (task.activityType === "algo_design") {
+        const checks = [
+          { label: "Purpose", ok: ans.purpose === "total", expected: "Total cost = price * quantity", actual: ans.purpose || "Unanswered" },
+          { label: "Trace 1 (20 x 3)", ok: String(ans.trace1 || "").trim() === "60", expected: "60", actual: String(ans.trace1 || "").trim() || "Blank" },
+          { label: "Trace 2 (10 x 2)", ok: String(ans.trace2 || "").trim() === "20", expected: "20", actual: String(ans.trace2 || "").trim() || "Blank" },
+          { label: "IPO Input", ok: ans.ipoIn === "pq", expected: "price, quantity", actual: ans.ipoIn || "Unanswered" },
+          { label: "IPO Processing", ok: ans.ipoProc === "multiply", expected: "Multiply price * quantity", actual: ans.ipoProc || "Unanswered" },
+          { label: "IPO Output", ok: ans.ipoOut === "total", expected: "total", actual: ans.ipoOut || "Unanswered" }
+        ];
+
+        checks.forEach(c => {
+          const line = document.createElement("div");
+          line.className = c.ok ? "text-xs" : "text-xs text-amber-600 dark:text-amber-400";
+          line.textContent = `${c.label}: ${c.ok ? "Correct" : "Needs review"}`;
+          consoleEl.appendChild(line);
+        });
+
+        state.testLogs[task.id] = checks.map(c => ({
+          label: c.label,
+          inputs: "-",
+          expected: c.expected,
+          actual: c.actual,
+          classification: c.ok ? "Pass" : "Logic Error"
+        }));
+        saveState();
+        renderDocsDebugPanel(task);
+
+        if (checks.every(c => c.ok)) {
+          checkMsgEl.textContent = "Pass. The algorithm analysis, trace, and IPO chart are correct.";
+          checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
+          checkDetailsEl.classList.add("hidden");
+          markTaskComplete(task);
+        } else {
+          const failed = checks.filter(c => !c.ok).map(c => c.label);
+          checkMsgEl.textContent = "Try again. Review your analysis, traces, or IPO selections.";
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.remove("hidden");
+          checkDetailsEl.innerHTML = `<div><span class="font-semibold">Needs review:</span> ${escapeHtml(failed.join(", "))}</div>`;
+        }
+      }
+    }
+
+    /* ==========================================================================
+       SAFE CODE EXECUTION and AUTOMATED VERIFICATION
+       ========================================================================== */
+    function runAndVerify() {
+      const task = ALL_TASKS.find(t => t.id === state.currentTaskId);
+      if (!task) return;
+
+      if (task.mode === "interactive") {
+        verifyInteractiveTask(task);
+        return;
+      }
+
+      const consoleEl = document.getElementById("consoleOutput");
+      consoleEl.innerHTML = "";
+      const checkMsgEl = document.getElementById("checkMessage");
+      const checkDetailsEl = document.getElementById("checkDetails");
+
+      const topBlocks = workspace.getTopBlocks(false);
+      if (topBlocks.length === 0) {
+        consoleEl.innerHTML = `<div class="text-rose-600 dark:text-rose-400 text-xs">Syntax / Structural Error: Workspace has no blocks.</div>`;
+        checkMsgEl.textContent = "Syntax Error: Add blocks to the workspace before running.";
+        checkMsgEl.className = "text-sm font-semibold text-rose-700 dark:text-rose-400";
+        checkDetailsEl.classList.add("hidden");
+        state.testLogs[task.id] = [{
+          label: "Workspace",
+          inputs: "-",
+          expected: (task.expectedOutput || []).join(" | ") || "-",
+          actual: "No blocks",
+          classification: "Syntax Error"
+        }];
+        saveState();
+        renderDocsDebugPanel(task);
+        return;
+      }
+
+      const customInputRaw = (document.getElementById("customTestInputs")?.value || "").trim();
+      const customInputs = customInputRaw
+        ? customInputRaw.split(",").map(s => s.trim()).filter(s => s.length > 0)
+        : [];
+
+      const casesToRun = task.testCases && task.testCases.length > 0
+        ? task.testCases
+        : [{ label: "Run 1", inputs: customInputs, expectedOutput: task.expectedOutput || [] }];
+
+      const originalAlert = window.alert;
+      const originalPrompt = window.prompt;
+
+      // Compile runner once with runtime type/constant instrumentation enabled
+      let runner = null;
+      let compileError = null;
+      try {
+        isExecutingRun = true;
+        javascript.javascriptGenerator.INFINITE_LOOP_TRAP =
+          'if (--window.__loopTrap <= 0) throw new Error("Loop limit reached");\n';
+        const jsCode = javascript.javascriptGenerator.workspaceToCode(workspace);
+        runner = new Function(jsCode);
+      } catch (err) {
+        compileError = err;
+      } finally {
+        isExecutingRun = false;
+        javascript.javascriptGenerator.INFINITE_LOOP_TRAP = null;
+      }
+
+      if (compileError) {
+        const msg = compileError.message || "Invalid syntax";
+        consoleEl.innerHTML = `<div class="text-rose-600 dark:text-rose-400 text-xs">Syntax Error: ${escapeHtml(msg)}</div>`;
+        checkMsgEl.textContent = `Syntax Error: ${msg}`;
+        checkMsgEl.className = "text-sm font-semibold text-rose-700 dark:text-rose-400";
+        checkDetailsEl.classList.add("hidden");
+        state.testLogs[task.id] = [{
+          label: "Parse",
+          inputs: "-",
+          expected: (casesToRun[0].expectedOutput || []).join(" | "),
+          actual: msg,
+          classification: "Syntax Error"
+        }];
+        saveState();
+        renderDocsDebugPanel(task);
+        return;
+      }
+
+      const runResults = [];
+      let firstFailure = null;
+
+      casesToRun.forEach((tc, tcIdx) => {
+        const outputs = [];
+        let inputCursor = 0;
+        let runtimeErr = null;
+
+        window.__loopTrap = 2000;
+        window.__sp1Constants = new Set();
+        window.__sp1VarTypes = {};
+        window.__sp1CheckType = function (name, dtype, value, isConst) {
+          if (isConst && window.__sp1Constants.has(name)) {
+            throw new TypeError(`Constant '${name}' cannot be reassigned.`);
+          }
+          if (!isConst && window.__sp1Constants.has(name)) {
+            throw new TypeError(`Cannot redeclare constant '${name}' as a variable.`);
+          }
+          if (dtype === "int" && (typeof value !== "number" || !Number.isInteger(value))) {
+            throw new TypeError(`Integer '${name}' must be a whole number (got ${JSON.stringify(value)}).`);
+          }
+          if (dtype === "float" && (typeof value !== "number" || Number.isNaN(value) || !Number.isFinite(value))) {
+            throw new TypeError(`Real (float) '${name}' must be a valid number (got ${JSON.stringify(value)}).`);
+          }
+          if (dtype === "char" && (typeof value !== "string" || value.length !== 1)) {
+            throw new TypeError(`Character '${name}' must be exactly 1 character (got ${JSON.stringify(value)}).`);
+          }
+          if (dtype === "str" && typeof value !== "string") {
+            throw new TypeError(`String '${name}' must be text (got ${JSON.stringify(value)}).`);
+          }
+          if (isConst) window.__sp1Constants.add(name);
+          window.__sp1VarTypes[name] = dtype;
+          return value;
+        };
+        window.__sp1AssertMutable = function (name, value) {
+          if (window.__sp1Constants.has(name)) {
+            throw new TypeError(`Constant '${name}' cannot be reassigned.`);
+          }
+          const expectedType = window.__sp1VarTypes[name];
+          if (expectedType) {
+            window.__sp1CheckType(name, expectedType, value, false);
+          }
+        };
+
+        window.alert = function (msg) {
+          outputs.push(String(msg));
+        };
+        window.prompt = function () {
+          if (tc.inputs && inputCursor < tc.inputs.length) {
+            return String(tc.inputs[inputCursor++]);
+          }
+          return "0";
+        };
+
+        try {
+          runner();
+        } catch (err) {
+          runtimeErr = err;
+        } finally {
+          window.alert = originalAlert;
+          window.prompt = originalPrompt;
+          delete window.__sp1CheckType;
+          delete window.__sp1AssertMutable;
+        }
+
+        const expected = (tc.expectedOutput || []).map(s => String(s).trim());
+        const actual = outputs.map(s => String(s).trim());
+        const matches = !runtimeErr && expected.length === actual.length && expected.every((v, i) => v === actual[i]);
+
+        let classification = "Pass";
+        if (runtimeErr) {
+          classification = runtimeErr instanceof SyntaxError ? "Syntax Error" : "Run-Time Error";
+        } else if (!matches) {
+          classification = "Logic Error";
+        }
+
+        runResults.push({
+          label: tc.label || `Test ${tcIdx + 1}`,
+          inputs: tc.inputs && tc.inputs.length ? tc.inputs.join(", ") : "-",
+          expected: expected.join(" | "),
+          actual: runtimeErr ? runtimeErr.message : (actual.length ? actual.join(" | ") : "None"),
+          classification,
+          outputs,
+          runtimeErr,
+          matches
+        });
+
+        if (classification !== "Pass" && !firstFailure) {
+          firstFailure = runResults[runResults.length - 1];
+        }
+      });
+
+      // Display console output (all lines for single run, or per-case summary for multi-test)
+      if (casesToRun.length === 1) {
+        const r = runResults[0];
+        if (r.outputs.length === 0 && !r.runtimeErr) {
+          consoleEl.innerHTML = `<div class="text-slate-500 dark:text-slate-400 text-xs">No output produced. Use a print block.</div>`;
+        } else {
+          r.outputs.forEach(line => {
+            const div = document.createElement("div");
+            div.textContent = line;
+            consoleEl.appendChild(div);
+          });
+        }
+        if (r.runtimeErr) {
+          const errDiv = document.createElement("div");
+          errDiv.className = "text-rose-600 dark:text-rose-400 text-xs mt-1";
+          errDiv.textContent = `${r.classification}: ${r.runtimeErr.message || "Execution error"}`;
+          consoleEl.appendChild(errDiv);
+        }
+      } else {
+        runResults.forEach(r => {
+          const row = document.createElement("div");
+          row.className = r.classification === "Pass"
+            ? "text-xs"
+            : (r.classification === "Logic Error" ? "text-xs text-amber-600 dark:text-amber-400" : "text-xs text-rose-600 dark:text-rose-400");
+          row.textContent = `[${r.label}] (${r.inputs}) -> ${r.actual} [${r.classification}]`;
+          consoleEl.appendChild(row);
+        });
+      }
+
+      state.testLogs[task.id] = runResults.map(r => ({
+        label: r.label,
+        inputs: r.inputs,
+        expected: r.expected,
+        actual: r.actual,
+        classification: r.classification
+      }));
+      saveState();
+      renderDocsDebugPanel(task);
+
+      // Check structural, block, and documentation requirements
+      const allBlocks = workspace.getAllBlocks(false);
+      const allBlockTypes = allBlocks.map(b => b.type);
+
+      let missingRequiredBlock = false;
+      if (task.requireBlocks && task.requireBlocks.length > 0) {
+        missingRequiredBlock = task.requireBlocks.some(reqType => !allBlockTypes.includes(reqType));
+      }
+
+      let missingTypes = [];
+      if (task.requireTypes && task.requireTypes.length > 0) {
+        const declaredTypes = new Set(
+          allBlocks
+            .filter(b => b.type === "declare_constant" || b.type === "declare_typed_var")
+            .map(b => b.getFieldValue("TYPE"))
+        );
+        missingTypes = task.requireTypes.filter(t => !declaredTypes.has(t));
+      }
+
+      const commentCount = getCommentBlockCount();
+      const missingComments = task.requireMinComments && commentCount < task.requireMinComments;
+
+      const docEntry = state.docs[task.id] || { summary: "", userGuide: "" };
+      const missingDocs = task.requireExternalDocs && (
+        (docEntry.summary || "").trim().length < 15 ||
+        (docEntry.userGuide || "").trim().length < 15
+      );
+
+      const allTestsPassed = !firstFailure;
+
+      if (allTestsPassed && !missingRequiredBlock && missingTypes.length === 0 && !missingComments && !missingDocs) {
+        checkMsgEl.textContent = casesToRun.length > 1
+          ? `Pass. All ${casesToRun.length} test cases matched.`
+          : "Pass. Output matches expected result.";
+        checkMsgEl.className = "text-sm font-semibold text-emerald-700 dark:text-emerald-400";
+        checkDetailsEl.classList.add("hidden");
+        markTaskComplete(task);
+      } else {
+        if (firstFailure) {
+          checkMsgEl.textContent = `${firstFailure.classification} (${firstFailure.label}): ${firstFailure.classification === "Logic Error" ? "Output does not match expected result." : firstFailure.actual}`;
+          checkMsgEl.className = firstFailure.classification === "Logic Error"
+            ? "text-sm font-semibold text-amber-700 dark:text-amber-400"
+            : "text-sm font-semibold text-rose-700 dark:text-rose-400";
+          checkDetailsEl.classList.remove("hidden");
+          checkDetailsEl.innerHTML = `
+            <div><span class="font-semibold">Classification:</span> ${escapeHtml(firstFailure.classification)}</div>
+            <div><span class="font-semibold">Expected:</span> ${escapeHtml(firstFailure.expected)}</div>
+            <div><span class="font-semibold">Actual:</span> ${escapeHtml(firstFailure.actual)}</div>
+          `;
+        } else if (missingRequiredBlock) {
+          checkMsgEl.textContent = "Try again. Use the required programming blocks for this task.";
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        } else if (missingTypes.length > 0) {
+          checkMsgEl.textContent = `Include explicit declarations for all required types: ${missingTypes.join(", ")}.`;
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        } else if (missingComments) {
+          checkMsgEl.textContent = `Add at least ${task.requireMinComments} '# comment' blocks (Documentation category) explaining your logic.`;
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        } else if (missingDocs) {
+          checkMsgEl.textContent = "Complete the Program Summary and User Guide in the Docs and Debug tab.";
+          checkMsgEl.className = "text-sm font-semibold text-amber-700 dark:text-amber-400";
+          checkDetailsEl.classList.add("hidden");
+        }
+      }
+    }
+
+    /* ==========================================================================
+       UI RENDERING (CURRICULUM SIDEBAR and PROGRESS)
+       ========================================================================== */
+    function renderCurriculumNav() {
+      const nav = document.getElementById("curriculumNav");
+      nav.innerHTML = "";
+
+      CURRICULUM.forEach(unitObj => {
+        const section = document.createElement("div");
+        section.className = "space-y-1.5";
+
+        const heading = document.createElement("h3");
+        heading.className = "text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2";
+        heading.textContent = unitObj.unit;
+        section.appendChild(heading);
+
+        const list = document.createElement("div");
+        list.className = "space-y-1";
+
+        unitObj.tasks.forEach(task => {
+          const isCurrent = task.id === state.currentTaskId;
+          const isDone = state.completed.includes(task.id);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `w-full text-left px-3 py-2 rounded-xl text-sm flex items-center justify-between gap-2 transition ${isCurrent
+            ? "bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-200 font-semibold border border-blue-200 dark:border-blue-800"
+            : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-transparent"
+            }`;
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "truncate";
+          titleSpan.textContent = task.title;
+
+          const badgeSpan = document.createElement("span");
+          badgeSpan.className = isDone
+            ? "shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
+            : "shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400";
+          badgeSpan.textContent = isDone ? "Done" : "Open";
+
+          btn.appendChild(titleSpan);
+          btn.appendChild(badgeSpan);
+          btn.addEventListener("click", () => loadTask(task.id));
+          list.appendChild(btn);
+        });
+
+        section.appendChild(list);
+        nav.appendChild(section);
+      });
+    }
+
+    function updateProgressUI() {
+      const count = state.completed.length;
+      const total = ALL_TASKS.length;
+      const pill = document.getElementById("progressPill");
+      pill.textContent = `${count} of ${total} complete`;
+      if (count === total) {
+        pill.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+      } else {
+        pill.className = "px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
+      }
+    }
+
+    /* ==========================================================================
+       SAVE / LOAD MODAL (JSON FILE + QR CODE + TRANSFER URL)
+       ========================================================================== */
+    function buildTransferPayload() {
+      // Compact payload with email and completed IDs so QR code remains easy to scan
+      return {
+        email: state.email,
+        completed: state.completed,
+        completionDate: state.completionDate
+      };
+    }
+
+    function buildTransferUrl() {
+      const compactJson = JSON.stringify(buildTransferPayload());
+      const encoded = btoa(unescape(encodeURIComponent(compactJson)));
+      const baseUrl = window.location.href.split("#")[0];
+      return `${baseUrl}#state=${encoded}`;
+    }
+
+    function openTransferModal() {
+      const modal = document.getElementById("transferModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("transferNotice").classList.add("hidden");
+
+      const transferUrl = buildTransferUrl();
+      try {
+        new QRious({
+          element: document.getElementById("transferQrCanvas"),
+          value: transferUrl,
+          size: 160,
+          level: "L"
+        });
+      } catch (err) {
+        console.warn("QR generation fallback.");
+      }
+    }
+
+    function downloadProgressJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "progress.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function handleUploadProgressJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && Array.isArray(imported.completed)) {
+            state.email = imported.email || state.email;
+            state.completed = imported.completed;
+            state.workspaces = imported.workspaces || state.workspaces;
+            state.docs = imported.docs || state.docs;
+            state.activityAnswers = imported.activityAnswers || state.activityAnswers;
+            state.testLogs = imported.testLogs || state.testLogs;
+            state.completionDate = imported.completionDate || state.completionDate;
+            document.getElementById("studentEmail").value = state.email;
+            saveState();
+            loadTask(state.currentTaskId);
+            const notice = document.getElementById("transferNotice");
+            notice.textContent = "Progress restored from file.";
+            notice.classList.remove("hidden");
+          }
+        } catch (err) {
+          const notice = document.getElementById("transferNotice");
+          notice.textContent = "Invalid save file.";
+          notice.classList.remove("hidden");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    /* ==========================================================================
+       VERIFIABLE COMPLETION BADGE (HTML5 CANVAS -> PNG)
+       ========================================================================== */
+    function renderBadgeCanvas() {
+      const canvas = document.getElementById("badgeCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const isComplete = state.completed.length === ALL_TASKS.length;
+      const emailDisplay = state.email.trim() || "Email required";
+      const dateDisplay = state.completionDate || new Date().toISOString().slice(0, 10);
+      const verifyCode = computeVerificationCode(emailDisplay, state.completed, dateDisplay);
+
+      // Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      // Outer border
+      ctx.strokeStyle = isComplete ? "#1d4ed8" : "#94a3b8";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(16, 16, w - 32, h - 32);
+
+      // Inner accent border
+      ctx.strokeStyle = isComplete ? "#93c5fd" : "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(28, 28, w - 56, h - 56);
+
+      // Left Emblem Circle
+      ctx.fillStyle = isComplete ? "#eff6ff" : "#f1f5f9";
+      ctx.beginPath();
+      ctx.arc(135, 195, 72, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = isComplete ? "#2563eb" : "#94a3b8";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = isComplete ? "#1e3a8a" : "#475569";
+      ctx.font = "bold 24px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("CSE1010", 135, 190);
+      ctx.font = "600 13px Inter, sans-serif";
+      ctx.fillText("VERIFIED", 135, 214);
+
+      // Main Text Block
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#2563eb";
+      ctx.font = "bold 14px Inter, sans-serif";
+      ctx.fillText("ALBERTA CTS COMPUTING SCIENCE", 240, 82);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 32px Inter, sans-serif";
+      ctx.fillText("Computer Science 1", 240, 124);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "500 16px Inter, sans-serif";
+      ctx.fillText("Certificate of Completion", 240, 154);
+
+      // Student Details
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText("STUDENT EMAIL", 240, 200);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 18px Inter, sans-serif";
+      ctx.fillText(emailDisplay, 240, 224);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText("COMPLETION", 240, 266);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "600 16px Inter, sans-serif";
+      ctx.fillText(`${state.completed.length} of ${ALL_TASKS.length} Tasks on ${dateDisplay}`, 240, 288);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText("VERIFICATION CODE", 240, 330);
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "bold 18px JetBrains Mono, monospace";
+      ctx.fillText(verifyCode, 240, 354);
+
+      // Generate QR code on offscreen canvas and stamp onto bottom right
+      const qrCanvas = document.createElement("canvas");
+      const verifyPayload = `SP1|${emailDisplay}|${dateDisplay}|${verifyCode}`;
+      new QRious({
+        element: qrCanvas,
+        value: verifyPayload,
+        size: 112,
+        level: "M"
+      });
+      ctx.drawImage(qrCanvas, w - 165, h - 165, 112, 112);
+
+      // Watermark if locked
+      if (!isComplete || !state.email.trim()) {
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(-0.22);
+        ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
+        ctx.font = "bold 54px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("PREVIEW ONLY", 0, 18);
+        ctx.restore();
+      }
+
+      document.getElementById("badgeVerifySummary").textContent = `Code: ${verifyCode}`;
+      const downloadBtn = document.getElementById("downloadBadgeBtn");
+      const lockAlert = document.getElementById("badgeLockAlert");
+      lockAlert.textContent = `Complete all ${ALL_TASKS.length} tasks and enter your email to unlock the badge. A preview is shown below.`;
+      if (isComplete && state.email.trim()) {
+        downloadBtn.disabled = false;
+        lockAlert.classList.add("hidden");
+      } else {
+        downloadBtn.disabled = true;
+        lockAlert.classList.remove("hidden");
+      }
+    }
+
+    function openBadgeModal() {
+      const modal = document.getElementById("badgeModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      renderBadgeCanvas();
+    }
+
+    function downloadBadgePng() {
+      const canvas = document.getElementById("badgeCanvas");
+      const link = document.createElement("a");
+      link.download = "completion_badge.png";
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS and STARTUP
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyTheme();
+      updateLangButtons();
+
+      const emailInput = document.getElementById("studentEmail");
+      emailInput.value = state.email || "";
+      emailInput.addEventListener("input", (e) => {
+        state.email = e.target.value;
+        saveState();
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.darkMode = !state.darkMode;
+        applyTheme();
+        saveState();
+      });
+
+      initBlockly();
+      renderCurriculumNav();
+      updateProgressUI();
+      loadTask(state.currentTaskId);
+
+      // Workspace Actions and Tabs
+      document.getElementById("tabDesignBtn").addEventListener("click", () => setCenterTab("design"));
+      document.getElementById("tabBlocksBtn").addEventListener("click", () => setCenterTab("blocks"));
+      document.getElementById("tabDocsBtn").addEventListener("click", () => {
+        const task = ALL_TASKS.find(t => t.id === state.currentTaskId) || ALL_TASKS[0];
+        renderDocsDebugPanel(task);
+        setCenterTab("docs");
+      });
+
+      document.getElementById("runCodeBtn").addEventListener("click", runAndVerify);
+      document.getElementById("resetBlocksBtn").addEventListener("click", () => {
+        const task = ALL_TASKS.find(t => t.id === state.currentTaskId);
+        if (task && task.mode === "interactive") {
+          delete state.activityAnswers[task.id];
+          delete state.testLogs[task.id];
+        } else {
+          delete state.workspaces[state.currentTaskId];
+        }
+        saveState();
+        loadTask(state.currentTaskId);
+      });
+      document.getElementById("clearConsoleBtn").addEventListener("click", () => {
+        document.getElementById("consoleOutput").innerHTML = "";
+      });
+
+      // Language Toggle
+      const pyBtn = document.getElementById("langPythonBtn");
+      const jsBtn = document.getElementById("langJsBtn");
+      pyBtn.addEventListener("click", () => {
+        state.codeLang = "python";
+        updateLangButtons();
+        saveState();
+        updateGeneratedCode();
+      });
+      jsBtn.addEventListener("click", () => {
+        state.codeLang = "javascript";
+        updateLangButtons();
+        saveState();
+        updateGeneratedCode();
+      });
+
+      // Transfer Modal
+      document.getElementById("openTransferBtn").addEventListener("click", openTransferModal);
+      document.getElementById("closeTransferBtn").addEventListener("click", () => {
+        document.getElementById("transferModal").classList.add("hidden");
+        document.getElementById("transferModal").classList.remove("flex");
+      });
+      document.getElementById("downloadSaveBtn").addEventListener("click", downloadProgressJson);
+      document.getElementById("uploadSaveInput").addEventListener("change", handleUploadProgressJson);
+      document.getElementById("copyLinkBtn").addEventListener("click", () => {
+        const url = buildTransferUrl();
+        const tempInput = document.createElement("input");
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        const notice = document.getElementById("transferNotice");
+        notice.textContent = "Transfer link copied.";
+        notice.classList.remove("hidden");
+      });
+
+      // Badge Modal
+      document.getElementById("openBadgeBtn").addEventListener("click", openBadgeModal);
+      document.getElementById("closeBadgeBtn").addEventListener("click", () => {
+        document.getElementById("badgeModal").classList.add("hidden");
+        document.getElementById("badgeModal").classList.remove("flex");
+      });
+      document.getElementById("downloadBadgeBtn").addEventListener("click", downloadBadgePng);
+
+      // Setup Modal
+      document.getElementById("openSetupBtn")?.addEventListener("click", () => {
+        document.getElementById("setupModal")?.classList.remove("hidden");
+        document.getElementById("setupModal")?.classList.add("flex");
+      });
+      document.getElementById("closeSetupBtn")?.addEventListener("click", () => {
+        document.getElementById("setupModal")?.classList.add("hidden");
+        document.getElementById("setupModal")?.classList.remove("flex");
+      });
+    });
+  </script>
+</body>
+
+</html>
