@@ -449,7 +449,7 @@
       <div class="legend-row">
         <div class="swatch" style="background:#fff; border-color:#dc2626; border-width:2px;"></div> Project / Practicum
       </div>
-      <div class="legend-row" style="margin-top:2px; color:var(--muted);">â–­ 1000 &nbsp; â—¯ 2000 &nbsp; â—‡ 3000</div>
+      <div class="legend-row" style="margin-top:2px; color:var(--muted);">1000 &nbsp; 2000 &nbsp; 3000</div>
     </div>
   </div>
 
@@ -1107,7 +1107,7 @@
       const remember = document.getElementById("rememberMe").checked;
 
       if (!email || !studentNumber) {
-        showBanner("Enter both email and student numberâ€”currently using local mode.");
+        showBanner("Enter both email and student number, currently using local mode.");
         return;
       }
 
@@ -1154,7 +1154,7 @@
         }
         renderGraph();
       } catch (err) {
-        showBanner("Could not reach serverâ€”using local mode.");
+        showBanner("Could not reach server, using local mode.");
       }
     }
 
